@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "mode": "event",
+  "topic": { "title": "测试主题", "subtitle": "2022.2.24 - 至今" },
+  "groups": [
+    {
+      "label": "2022年2月24日",
+      "events": [
+        {
+          "time": "凌晨",
+          "category": "军事",
+          "major": true,
+          "title": "测试事件",
+          "content": "测试内容",
+          "sources": [ { "url": "https://example.com/a", "name": "示例源", "level": 1 } ]
+        }
+      ]
+    }
+  ],
+  "stats": [ { "key": "duration", "label": "持续天数", "value": "100", "sources": [ { "url": "https://example.com/s", "name": "示例源" } ] } ]
+}
