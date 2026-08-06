@@ -208,7 +208,8 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | 字段 | 要求 |
 |---|---|
 | `version` / `mode` | `"1.0"` / `event`、`person` 或 `concept`（mode 只存在于 timeline.json） |
-| `topic` | `title` + `subtitle`；可选 `intro`（人物/概念模式的简介文字）与 `image`（头像/封面图 URL，可选） |
+| `topic` | `title` + `subtitle`；可选 `intro`（人物/概念模式的简介文字）与 `image`（**仅人物模式**的头像 URL，可选） |
+| `topic.image` | **必须当场实测验证**：URL 返回 HTTP 200 且 Content-Type 为 image/* 才可写入；验证失败一律留空（模板自动显示首字圆形占位）。**教训：示例曾放过未验证的维基图片 URL（实际 404/400），违反"URL 必须真实可访问"原则，此类 URL 不得再入数据** |
 | `groups` | 事件模式分组 label="YYYY年M月D日"（R2）；人物=人生阶段（如"1955-2009 归国贡献"）；概念=发展阶段（如"成熟 1915"） |
 | 每条 event | `time`（三模式格式约定见第 6 节）、`category`（必须 ∈ config.categories，R6）、`major`（布尔）、`title`、`content`、`sources` |
 | `sources` | 每项 `{ url, name, level }`，level ∈ {0,1,2}（R4） |

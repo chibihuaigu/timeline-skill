@@ -3094,7 +3094,7 @@ function setSort(order, btn) {
         const mode = data.mode || 'event';
         const topic = data.topic || {};
 
-        // 人物/概念模式且有简介 → 渲染简介卡（头像 + 简介文字 + 数据徽章）
+        // 人物/概念模式且有简介 → 渲染简介卡（人物模式带头像，概念模式仅文字+徽章）
         if ((mode === 'person' || mode === 'concept') && topic.intro) {
             const badges = stats.map((s, i) => {
                 const srcJson = JSON.stringify(s.sources || []).replace(/"/g, '&quot;');
@@ -3103,9 +3103,12 @@ function setSort(order, btn) {
                     <b>${s.value}</b><em>${s.label}</em>
                 </span>`;
             }).join('');
-            const avatarHtml = topic.image
-                ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="bioAvatarFallback(this)">`
-                : `<span class="bio-avatar bio-fallback">${(topic.title || '?').charAt(0)}</span>`;
+            // 头像仅人物模式渲染：有可用图片显示真图，否则首字圆形占位；概念模式不渲染头像
+            const avatarHtml = mode === 'person'
+                ? (topic.image
+                    ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="bioAvatarFallback(this)">`
+                    : `<span class="bio-avatar bio-fallback">${(topic.title || '?').charAt(0)}</span>`)
+                : '';
             container.innerHTML = `
                 <div class="bio-card">
                     ${avatarHtml}
