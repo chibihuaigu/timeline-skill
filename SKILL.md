@@ -1,5 +1,5 @@
 ---
-name: timeline
+name: timeline-skill
 description: |
   通用时间轴生成器 Skill：任何主题（事件/人物/概念）一键生成里程碑时间轴。
   触发："建XX时间线" / "生成XX年表" / "做XX大事记" / "人物生平时间轴" / "概念发展史" 等。

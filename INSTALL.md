@@ -77,8 +77,9 @@
    ```bash
    export GITHUB_TOKEN=你的令牌
    ```
-3. 从本文件夹（Skill 仓库根目录）运行：
+3. 先进入本 Skill 文件夹，再从文件夹内运行（先 `cd` 到 `timeline-skill` 文件夹，例如你装在 `~/.claude/skills/` 下就运行下面第一行；路径以你实际的安装位置为准）：
    ```bash
+   cd ~/.claude/skills/timeline-skill
    python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
    ```
    （`--dir` 指向主题文件夹；会推送 timeline.json / config.json / index.html 三个文件，失败自动重试。）
