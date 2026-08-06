@@ -3,7 +3,9 @@
   "mode": "person",
   "topic": {
     "title": "钱学森",
-    "subtitle": "1911-2009 · 中国航天事业奠基人"
+    "subtitle": "1911-2009 · 中国航天事业奠基人",
+    "intro": "钱学森（1911-2009），中国空气动力学家、系统科学家，中国航天事业奠基人。早年赴美师从冯·卡门，28岁成名；1955年冲破阻挠回国，先后主持中科院力学所与国防部第五研究院，领导两弹结合试验与东方红一号工程，被誉为\"中国航天之父\"。",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Qian_Xuesen_1940s.jpg/220px-Qian_Xuesen_1940s.jpg"
   },
   "groups": [
     {
@@ -16,8 +18,16 @@
           "title": "钱学森出生于上海",
           "content": "钱学森出生于上海一个书香门第，父亲钱均夫曾任浙江省教育厅厅长。1929年他考入交通大学机械工程学院，主修铁道机械工程，1934年以优异成绩毕业并获得公费留学资格，1935年8月赴美国麻省理工学院航空系深造。少年时期的工程训练为他日后转向航空动力学研究打下基础。",
           "sources": [
-            { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 },
-            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 }
+            {
+              "url": "https://www.britannica.com/biography/Qian-Xuesen",
+              "name": "大英百科全书",
+              "level": 1
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
+              "name": "维基百科",
+              "level": 1
+            }
           ]
         },
         {
@@ -27,7 +37,11 @@
           "title": "赴美留学，师从航空大师",
           "content": "钱学森于1935年8月抵达美国，先入麻省理工学院获航空工程硕士学位，1936年转入加州理工学院攻读博士学位，师从世界著名空气动力学大师西奥多·冯·卡门，此后十年两人合作开创了高速空气动力学与火箭技术研究的多个新方向。这段师承关系被视为他日后成为世界级科学家的重要转折点。",
           "sources": [
-            { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 }
+            {
+              "url": "https://www.britannica.com/biography/Qian-Xuesen",
+              "name": "大英百科全书",
+              "level": 1
+            }
           ]
         }
       ]
@@ -42,8 +56,16 @@
           "title": "参与创建喷气推进实验室（JPL）",
           "content": "钱学森与冯·卡门、马利纳等加州理工学院师生共同创立喷气推进实验室（JPL）前身——古根海姆航空实验室的火箭研究小组，该机构后来发展为美国航天局（NASA）旗下最重要的深空探测机构。钱学森在组内承担火箭弹道理论与空气动力学核心计算工作，1940年代与冯·卡门合著的论文为超声速飞行奠定了理论基础。",
           "sources": [
-            { "url": "https://www.jpl.nasa.gov/about/history", "name": "NASA喷气推进实验室", "level": 1 },
-            { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 }
+            {
+              "url": "https://www.jpl.nasa.gov/about/history",
+              "name": "NASA喷气推进实验室",
+              "level": 1
+            },
+            {
+              "url": "https://www.britannica.com/biography/Qian-Xuesen",
+              "name": "大英百科全书",
+              "level": 1
+            }
           ]
         },
         {
@@ -54,9 +76,21 @@
           "title": "麦卡锡时期遭调查并被软禁五年",
           "content": "美方口径：1950年美国联邦调查局以钱学森涉嫌共产活动为由取消其安全许可，移民局援引1940年《外侨登记法》扣留其出境手续，美司法部门称此举出于国家安全考虑。中方口径：钱学森及中国政府认为这是政治迫害，目的在于阻挠他回国效力；他在美期间被限制离境、监视居住长达五年，直至1955年日内瓦中美大使级会谈中，中方以释放美军战俘为条件换得其获准离境。双方对事件性质的定性截然相反，但对\"钱学森1950年被限制离境、1955年获准回国\"的基本事实并无争议。",
           "sources": [
-            { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 },
-            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 },
-            { "url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2 }
+            {
+              "url": "https://www.britannica.com/biography/Qian-Xuesen",
+              "name": "大英百科全书",
+              "level": 1
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
+              "name": "维基百科",
+              "level": 1
+            },
+            {
+              "url": "https://www.bbc.com/news/stories-54695598",
+              "name": "BBC",
+              "level": 2
+            }
           ]
         },
         {
@@ -66,7 +100,11 @@
           "title": "历经波折，回国效力",
           "content": "依据内置知识，未经联网核验。1950年代中期，钱学森在被美方限制离境数年后冲破重重阻力，携家人乘船回到祖国。此后他将全部精力投入新中国国防科技事业，这一事件被视为新中国航天事业起步的标志性节点。",
           "sources": [
-            { "url": "", "name": "内置知识", "level": 0 }
+            {
+              "url": "",
+              "name": "内置知识",
+              "level": 0
+            }
           ]
         }
       ]
@@ -81,8 +119,16 @@
           "title": "提交《建立我国国防航空工业的意见书》",
           "content": "钱学森回国后受命筹建中国科学院力学研究所并任所长，1956年2月向中央提交《建立我国国防航空工业的意见书》，系统提出导弹与火箭事业的规划方案，这份文件被公认为中国导弹航天事业的顶层设计蓝图。同年10月国防部第五研究院成立，他出任首任院长，中国导弹研制自此正式起步。",
           "sources": [
-            { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 },
-            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 }
+            {
+              "url": "https://www.britannica.com/biography/Qian-Xuesen",
+              "name": "大英百科全书",
+              "level": 1
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
+              "name": "维基百科",
+              "level": 1
+            }
           ]
         },
         {
@@ -92,8 +138,16 @@
           "title": "两弹结合试验成功",
           "content": "1966年10月27日，中国在本国境内成功进行导弹核武器两弹结合飞行试验，核弹头随中近程导弹飞行约900公里后命中罗布泊靶区并成功起爆，标志着中国具备了实战威慑能力。钱学森作为技术总负责人全程坐镇指挥，这次试验的成功使他主持的导弹工程体系经受住了最严峻的实战检验。",
           "sources": [
-            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 },
-            { "url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2 }
+            {
+              "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
+              "name": "维基百科",
+              "level": 1
+            },
+            {
+              "url": "https://www.bbc.com/news/stories-54695598",
+              "name": "BBC",
+              "level": 2
+            }
           ]
         }
       ]
@@ -105,7 +159,10 @@
       "label": "归国年份",
       "value": "1955年",
       "sources": [
-        { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书" }
+        {
+          "url": "https://www.britannica.com/biography/Qian-Xuesen",
+          "name": "大英百科全书"
+        }
       ]
     },
     {
@@ -113,7 +170,10 @@
       "label": "两弹一星功勋奖章",
       "value": "23位获奖元勋之一（1999年授勋）",
       "sources": [
-        { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科" }
+        {
+          "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
+          "name": "维基百科"
+        }
       ]
     }
   ]

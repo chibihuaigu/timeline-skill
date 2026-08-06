@@ -208,9 +208,9 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | 字段 | 要求 |
 |---|---|
 | `version` / `mode` | `"1.0"` / `event`、`person` 或 `concept`（mode 只存在于 timeline.json） |
-| `topic` | `title` + `subtitle`（如"2022.2.24 - 至今"） |
+| `topic` | `title` + `subtitle`；可选 `intro`（人物/概念模式的简介文字）与 `image`（头像/封面图 URL，可选） |
 | `groups` | 事件模式分组 label="YYYY年M月D日"（R2）；人物=人生阶段（如"1955-2009 归国贡献"）；概念=发展阶段（如"成熟 1915"） |
-| 每条 event | `time`（时间标签，见第 6 节）、`category`（必须 ∈ config.categories，R6）、`major`（布尔）、`title`、`content`、`sources` |
+| 每条 event | `time`（三模式格式约定见第 6 节）、`category`（必须 ∈ config.categories，R6）、`major`（布尔）、`title`、`content`、`sources` |
 | `sources` | 每项 `{ url, name, level }`，level ∈ {0,1,2}（R4） |
 | `star` | 重要节点 `star: true`；**AI 判断"该不该标"**——战争类严格按 `references/war-topic-reference.md` §3 的 6 类必标标准与去重/密度约束执行 |
 | `disputed` | 争议事件：`disputed: true` + content 两边口径都写 + sources ≥2 且含双方来源 |
@@ -358,7 +358,10 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 | 中东时间（GMT+3） | +5 小时 |
 | 印度标准时间 IST（UTC+5:30） | +2.5 小时 |
 
-- **时间标签枚举**（`time` 字段只能取以下值之一，按 config 时区）：
+- **`time` 字段三模式格式约定**：
+  - **事件模式**：只能用下方时间段标签（凌晨/上午/中午/下午/傍晚/晚上/全天）
+  - **人物/概念模式**：必须用**带年份**的日期写法——`"YYYY年M月"`（如"1929年9月"）或 `"YYYY年M月D日"`（如"1915年11月25日"），精度按来源能确认到哪一级；**禁止无年份写法**（如"12月11日"）；跨年事件可写 `"YYYY年"`（如"1939年"）
+- **时间标签枚举**（事件模式 `time` 字段只能取以下值之一，按 config 时区）：
 
 | 标签 | 时间段 |
 |---|---|
