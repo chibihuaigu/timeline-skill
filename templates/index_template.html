@@ -3038,11 +3038,11 @@ function setSort(order, btn) {
             var hasMatch = false;
 
             allEvents.forEach(function(event) {
-                // 移除之前的高亮
-                var titleEl = event.querySelector('.event-title');
+                // 移除之前的高亮（只操作标题文本与正文，不触碰 category-tag/star-badge/disputed-badge 等子元素）
+                var titleTextEl = event.querySelector('.event-title-text');
                 var contentEl = event.querySelector('.event-content');
 
-                if (titleEl) titleEl.innerHTML = titleEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
+                if (titleTextEl) titleTextEl.innerHTML = titleTextEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
                 if (contentEl) contentEl.innerHTML = contentEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
 
                 if (keyword === '') {
@@ -3051,7 +3051,7 @@ function setSort(order, btn) {
                     return;
                 }
 
-                var titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+                var titleText = titleTextEl ? titleTextEl.textContent.toLowerCase() : '';
                 var contentText = contentEl ? contentEl.textContent.toLowerCase() : '';
 
                 if (titleText.includes(keyword) || contentText.includes(keyword)) {
@@ -3059,10 +3059,10 @@ function setSort(order, btn) {
                     event.classList.add('search-match');
                     hasMatch = true;
 
-                    // 高亮匹配文本
-                    if (titleEl) {
+                    // 高亮匹配文本（标题高亮只作用于 .event-title-text，避免破坏角标与类别标签）
+                    if (titleTextEl) {
                         var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-                        titleEl.innerHTML = titleEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
+                        titleTextEl.innerHTML = titleTextEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
                     }
                     if (contentEl) {
                         var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
@@ -3200,7 +3200,7 @@ function setSort(order, btn) {
                     <div class="event-title">
                         <span class="category-tag" ${tagColorStyle}>${event.category}</span>
                         ${event.star ? '<span class="star-badge" title="关键事件">★</span>' : ''}
-                        ${event.title}
+                        <span class="event-title-text">${event.title}</span>
                         ${disputedBadge}
                     </div>
                     ${anchorId ? `<button class="event-share" onclick="shareEvent('${anchorId}')" title="分享此事件">🔗</button>` : ''}
