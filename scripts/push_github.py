@@ -42,19 +42,20 @@ def push_files(repo, token, files, api_base='https://api.github.com'):
     for path, local in files.items():
         with open(local, 'rb') as f:
             content = base64.b64encode(f.read()).decode('utf-8')
-        sha = None
-        # 先 GET 已有文件拿 sha（404 表示新文件）
-        status, _ = _http_request(_build_url(repo, path, api_base), 'GET', token)
-        if status == '200':
-            try:
-                sha = json.loads(_http_request(_build_url(repo, path, api_base), 'GET', token)[1])['sha']
-            except Exception:
-                sha = None
-        body = {'message': f'update {path}', 'content': content}
-        if sha:
-            body['sha'] = sha
         ok = False
+        # GET+PUT 包进同一个重试循环：每轮先 GET 拿 sha（404 表示新文件）再 PUT。
+        # 修复前 GET 只探一次，瞬时失败时 sha 拿不到，PUT 不带 sha 必 422，后续重试全白打
         for attempt in range(3):
+            sha = None
+            status, resp = _http_request(_build_url(repo, path, api_base), 'GET', token)
+            if status == '200':
+                try:
+                    sha = json.loads(resp)['sha']
+                except Exception:
+                    sha = None
+            body = {'message': f'update {path}', 'content': content}
+            if sha:
+                body['sha'] = sha
             status, resp = _http_request(_build_url(repo, path, api_base), 'PUT', token, body)
             if status.startswith('2'):
                 ok = True
