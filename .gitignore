@@ -12,3 +12,7 @@ __pycache__/
 # 浏览器自动化产物
 .playwright-mcp/
 screenshots/
+
+# 开发流程内部文件（不入库）
+.superpowers/
+docs/superpowers/plans/
