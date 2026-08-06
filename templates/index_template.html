@@ -3260,7 +3260,7 @@ function setSort(order, btn) {
         const data = window.TIMELINE_DATA;
         const container = document.querySelector('.stats');
         if (!container) return;
-        const cards = (data.stats || []).map((s, i) => {
+        const cards = (data.stats || []).filter(s => s.key !== 'lastUpdated').map((s, i) => {
             const srcs = (s.sources || []).map(src =>
                 `<a class="source-link" href="${src.url}" target="_blank">${src.name}</a>`).join(' ');
             return `
