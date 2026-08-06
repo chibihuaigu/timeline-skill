@@ -329,24 +329,49 @@
             font-weight: 600;
             line-height: 1.3;
         }
-        .stat-sources {
-            font-size: 10px;
-            color: rgba(255,255,255,0.85);
-            margin-top: 2px;
-            line-height: 1.4;
+
+        /* 统计卡片右上角图标区（ⓘ 来源 / ⚠️ 多口径） */
+        .stat-item {
+            position: relative;
+        }
+        .stat-icons {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            font-size: 12px;
+        }
+        .stat-info-icon {
+            cursor: pointer;
+            opacity: 0.75;
+            font-weight: 700;
+            transition: opacity 0.2s;
+            color: rgba(255,255,255,0.9);
+        }
+        .stat-info-icon:hover {
+            opacity: 1;
+        }
+        .stat-info-icon.active {
+            opacity: 1;
+            color: #fff;
+            text-shadow: 0 0 4px rgba(255,255,255,0.5);
         }
 
-        /* 搜索与筛选工具栏 */
+        /* 搜索与筛选工具栏（独立工具条容器，与统计卡片区明确分离） */
         .toolbar {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            padding: 8px 0;
-            margin-bottom: 16px;
+            padding: 10px 14px;
+            margin: 6px 0 20px;
             z-index: 200;
-            background: transparent;
-            border-bottom: 1px solid transparent;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px var(--shadow);
         }
         .toolbar.is-stuck {
             position: fixed;
@@ -356,16 +381,16 @@
             width: 100%;
             max-width: 900px;
             margin: 0;
-            padding: 8px 0;
+            padding: 10px 14px;
             border-bottom-color: transparent;
-            box-shadow: none;
+            box-shadow: 0 2px 10px var(--shadow);
         }
         .toolbar-spacer {
             display: none;
         }
         .toolbar-spacer.active {
             display: block;
-            height: 53px;
+            height: 58px;
         }
         .toolbar .search-box {
             flex: 1 1 220px;
@@ -727,7 +752,7 @@
 
         .timeline {
             position: relative;
-            padding-left: 120px;
+            padding-left: 180px;
         }
 
         .timeline::before {
@@ -928,6 +953,9 @@
             padding: 4px 10px;
             border-radius: 12px;
             white-space: nowrap;
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis;
             position: absolute;
             left: -40px;
             top: 16px;
@@ -1215,6 +1243,80 @@
         }
         .dispute-popover-body {
             color: rgba(255, 255, 255, 0.95);
+        }
+        .dispute-popover-note {
+            color: #ffd54f;
+            margin-bottom: 6px;
+        }
+        .dispute-popover-src a {
+            color: #90caf9;
+            text-decoration: none;
+            display: block;
+            padding: 2px 0;
+        }
+        .dispute-popover-src a:hover {
+            text-decoration: underline;
+        }
+
+        /* 人物/概念模式简介卡（替代统计卡片网格） */
+        .bio-card {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .bio-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            flex-shrink: 0;
+        }
+        .bio-text {
+            flex: 1;
+            min-width: 200px;
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        .bio-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+        }
+        .bio-badge {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .bio-badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .bio-badge b {
+            font-size: 15px;
+            color: #fff;
+        }
+        .bio-badge em {
+            font-style: normal;
+            opacity: 0.85;
         }
         .category-tag {
             display: inline-block;
@@ -2097,6 +2199,7 @@
             </div>
             <!-- 统计卡片由 renderStats() 从 TIMELINE_DATA.stats 动态渲染 -->
             <div class="stats"></div>
+        </div>
 
         <!-- 搜索与筛选工具栏 -->
         <div class="toolbar" id="mainToolbar">
@@ -2115,7 +2218,6 @@
                 <button class="toc-toggle" onclick="toggleToc()">收起</button>
             </div>
             <div class="toc-links" id="tocLinks"></div>
-            </div>
         </div>
 
         <div class="no-results" id="noResults">
@@ -2556,14 +2658,14 @@ function setSort(order, btn) {
         }
 
         // Toast 提示功能
-        function showDisputeTip(iconEl, text) {
+        function showDisputeTip(iconEl, text, title) {
             // 关闭已有的气泡
             var existing = document.querySelector('.dispute-popover');
             if (existing) existing.remove();
 
             var pop = document.createElement('div');
             pop.className = 'dispute-popover';
-            pop.innerHTML = '<div class="dispute-popover-title">数据存在争议</div><div class="dispute-popover-body">' + text + '</div>';
+            pop.innerHTML = '<div class="dispute-popover-title">' + (title || '数据存在争议') + '</div><div class="dispute-popover-body">' + text + '</div>';
             document.body.appendChild(pop);
 
             // 定位在图标旁
@@ -2585,9 +2687,24 @@ function setSort(order, btn) {
             }, 0);
         }
 
-        // 统计卡片 ⚠️ 图标：读取 data-tip 展示多口径/争议说明
+        // 统计卡片图标（ⓘ 来源 / ⚠️ 多口径）：data-sources 渲染来源链接，data-note/data-tip 追加说明
         function showStatTip(el) {
-            showDisputeTip(el, el.getAttribute('data-tip') || '存在争议');
+            var html = '';
+            var srcsRaw = el.getAttribute('data-sources');
+            if (srcsRaw) {
+                try {
+                    var srcs = JSON.parse(srcsRaw);
+                    html = srcs.map(function(s) {
+                        var u = s.url || '#';
+                        return '<div class="dispute-popover-src"><a href="' + u + '" target="_blank" rel="noopener">' + s.name + '</a></div>';
+                    }).join('');
+                } catch (e) { /* 忽略解析失败 */ }
+            }
+            var note = el.getAttribute('data-note') || el.getAttribute('data-tip') || '';
+            if (note) html = '<div class="dispute-popover-note">' + note + '</div>' + html;
+            if (!html) html = '存在争议';
+            var hasSrcs = !!el.getAttribute('data-sources');
+            showDisputeTip(el, html, hasSrcs ? '数据来源' : '说明');
         }
 
         function showToast(message) {
@@ -2987,14 +3104,42 @@ function setSort(order, btn) {
         const data = window.TIMELINE_DATA;
         const container = document.querySelector('.stats');
         if (!container) return;
-        const cards = (data.stats || []).filter(s => s.key !== 'lastUpdated').map((s, i) => {
-            const srcs = (s.sources || []).map(src =>
-                `<a class="source-link" href="${src.url}" target="_blank">${src.name}</a>`).join(' ');
+        const stats = (data.stats || []).filter(s => s.key !== 'lastUpdated');
+        const mode = data.mode || 'event';
+        const topic = data.topic || {};
+
+        // 人物/概念模式且有简介 → 渲染简介卡（头像 + 简介文字 + 数据徽章）
+        if ((mode === 'person' || mode === 'concept') && topic.intro) {
+            const badges = stats.map((s, i) => {
+                const srcJson = JSON.stringify(s.sources || []).replace(/"/g, '&quot;');
+                return `
+                <span class="bio-badge" id="stat-${i}" data-sources="${srcJson}" data-note="${s.note || ''}" onclick="showStatTip(this)">
+                    <b>${s.value}</b><em>${s.label}</em>
+                </span>`;
+            }).join('');
+            container.innerHTML = `
+                <div class="bio-card">
+                    ${topic.image ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="this.style.display='none'">` : ''}
+                    <div class="bio-text">${topic.intro}</div>
+                    <div class="bio-badges">${badges}</div>
+                </div>`;
+            return;
+        }
+
+        // 事件模式（或无简介）→ 统计卡片网格（来源 ⓘ / 多口径 ⚠️ 图标置右上角）
+        const cards = stats.map((s, i) => {
+            const srcJson = JSON.stringify(s.sources || []).replace(/"/g, '&quot;');
+            const icons = [];
+            if (s.sources && s.sources.length) {
+                icons.push(`<span class="stat-info-icon" data-sources="${srcJson}" data-note="${s.note || ''}" onclick="showStatTip(this)" title="来源：${s.sources.map(x => x.name).join('、')}">ⓘ</span>`);
+            } else if (s.note) {
+                icons.push(`<span class="disputed-icon" data-tip="${s.note}" onclick="showStatTip(this)">⚠️</span>`);
+            }
             return `
             <div class="stat-item" id="stat-${i}">
+                ${icons.length ? `<div class="stat-icons">${icons.join('')}</div>` : ''}
                 <div class="stat-label">${s.label}</div>
-                <div class="stat-value">${s.value}${s.note ? '<span class="disputed-icon" data-tip="' + s.note + '" onclick="showStatTip(this)">⚠️</span>' : ''}</div>
-                <div class="stat-sources">${srcs}</div>
+                <div class="stat-value">${s.value}</div>
             </div>`;
         });
         if (cards.length > 6) {
