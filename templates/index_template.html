@@ -1641,23 +1641,6 @@
             .stat-value { font-size: 19px; }
         }
 
-        /* 时间轴节点脉冲动画 - 当天 */
-        .date-group:first-child .date-label::after {
-            content: '';
-            position: absolute;
-            left: -27px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: transparent;
-            border: 2px solid var(--primary);
-            animation: nodePulse 2s ease-out infinite;
-        }
-        @keyframes nodePulse {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(2); opacity: 0; }
-        }
-
         .no-results {
             text-align: center;
             padding: 40px;
