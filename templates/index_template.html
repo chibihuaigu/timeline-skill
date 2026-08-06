@@ -1303,192 +1303,6 @@
             box-shadow: 0 4px 14px var(--shadow);
         }
 
-        /* 反馈按钮 */
-        .feedback-btn {
-            position: fixed;
-            bottom: 25px;
-            right: 84px;
-            padding: 12px 20px;
-            background: var(--card-bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 2px 12px var(--shadow);
-            z-index: 1100;
-            transition: all 0.3s, bottom 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        /* TOC 吸顶时按钮上移，与左侧键盘提示一致 */
-        .feedback-btn.toc-visible {
-            bottom: 90px;
-        }
-
-        .feedback-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 18px var(--shadow);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .feedback-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* 反馈弹窗 */
-        .feedback-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .feedback-modal.active {
-            display: flex;
-        }
-
-        .feedback-content {
-            background: var(--card-bg);
-            border-radius: 16px;
-            max-width: 420px;
-            width: 100%;
-            padding: 28px;
-            position: relative;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            animation: slideUp 0.3s ease;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .feedback-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 32px;
-            height: 32px;
-            border: none;
-            background: var(--bg);
-            border-radius: 50%;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-tertiary);
-            transition: all 0.2s;
-        }
-
-        .feedback-close:hover {
-            background: var(--border);
-            color: var(--text);
-        }
-
-        .feedback-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 8px;
-        }
-
-        .feedback-desc {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .feedback-options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .feedback-option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            background: var(--bg);
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.2s;
-            border: 1px solid transparent;
-        }
-
-        .feedback-option:hover {
-            background: rgba(30, 58, 95, 0.05);
-            border-color: var(--primary);
-            transform: translateX(4px);
-        }
-
-        .feedback-option-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--card-bg);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .feedback-option-text {
-            flex: 1;
-        }
-
-        .feedback-option-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 2px;
-        }
-
-        .feedback-option-subtitle {
-            font-size: 12px;
-            color: var(--text-tertiary);
-        }
-
-        .feedback-option-arrow {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
-            .feedback-btn {
-                bottom: 60px;
-                right: 60px;
-                padding: 10px 14px;
-                font-size: 12px;
-            }
-            /* 移动端 TOC 吸顶时按钮上移避让 */
-            .feedback-btn.toc-visible {
-                bottom: 90px;
-            }
-            .feedback-btn span {
-                display: none;
-            }
-            .feedback-content {
-                padding: 22px;
-                margin: 10px;
-            }
-        }
 
         /* 阅读进度条 */
         .reading-progress {
@@ -2322,7 +2136,6 @@
                 <a href="javascript:void(0)" onclick="document.getElementById('methodologyModal').style.display='flex'">数据来源与方法论</a>
             </p>
             <p class="footer-update" id="footerUpdate"></p>
-            <p>© 2026</p>
         </div>
 
     <!-- 数据来源与方法论弹窗 -->
@@ -2475,7 +2288,7 @@
             // TOC 永远 fixed 在底部（桌面+移动统一），不依赖 toolbar 吸顶状态
             // spacer 只需反映 toolbar 吸顶（事件卡从 toolbar 底下开始），TOC 在底部不占文档位置
             // TOC 出现时，左侧键盘提示 + 右侧按钮一起上移避让（toc-visible）
-            var tocFloatEls = ['.keyboard-hint', '.feedback-btn', '.scroll-top', '.sticky-btns'];
+            var tocFloatEls = ['.keyboard-hint', '.scroll-top', '.sticky-btns'];
             var toolbarStuck = toolbarEl && toolbarEl.classList.contains('is-stuck');
             if (toolbarStuck) {
                 if (!tocEl.classList.contains('toc-stuck')) {
@@ -2658,54 +2471,7 @@ function setSort(order, btn) {
 
     </script>
 
-    <!-- 反馈按钮 -->
-    <button class="feedback-btn" onclick="openFeedback()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span>意见反馈</span>
-    </button>
-
-    <!-- 反馈弹窗 -->
-    <div class="feedback-modal" id="feedbackModal" onclick="closeFeedback(event)">
-        <div class="feedback-content" onclick="event.stopPropagation()">
-            <button class="feedback-close" onclick="closeFeedback()">&times;</button>
-            <div class="feedback-title">💬 意见反馈</div>
-            <div class="feedback-desc">发现错误或有改进建议？欢迎随时联系</div>
-            <div class="feedback-options">
-                <a href="mailto:chibihuaigu01@outlook.com?subject=时间轴反馈&body=您好，%0A%0A我对时间轴有以下反馈：%0A%0A1. 反馈类型：□错误纠正 □功能建议 □其他%0A%0A2. 详细描述：%0A%0A3. 相关事件日期（如有）：%0A%0A感谢您的付出！" class="feedback-option">
-                    <div class="feedback-option-icon">📧</div>
-                    <div class="feedback-option-text">
-                        <div class="feedback-option-title">发送邮件</div>
-                        <div class="feedback-option-subtitle">chibihuaigu01@outlook.com</div>
-                    </div>
-                    <div class="feedback-option-arrow">→</div>
-                </a>
-                            </div>
-        </div>
-    </div>
-
     <script>
-        // 反馈弹窗控制
-        function openFeedback() {
-            document.getElementById('feedbackModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeFeedback(event) {
-            if (!event || event.target.id === 'feedbackModal') {
-                document.getElementById('feedbackModal').classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        }
-
-        // ESC键关闭弹窗
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeFeedback();
-            }
-        });
-
         // 主题切换功能
         // 固定工具栏显示/隐藏
         function toggleTheme() {
@@ -2960,7 +2726,6 @@ function setSort(order, btn) {
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                closeFeedback();
                 var modals = document.querySelectorAll('.modal-overlay');
                 modals.forEach(function(m) { m.style.display = 'none'; });
                 return;
