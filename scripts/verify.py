@@ -80,6 +80,10 @@ def verify(timeline, config):
             if ev.get('disputed') and len(sources) < 2:
                 errors.append(f'争议事件来源 <2: {ev.get("title", "?")[:30]}')
 
+            # 人物/概念模式：time 必须带年份（弱校验，WARN 级）
+            if mode != 'event' and ev.get('time') and not re.match(r'^\d{4}', str(ev.get('time'))):
+                warnings.append(f'人物/概念模式 time 缺年份: "{ev.get("time")}"（{ev.get("title", "?")[:30]}）')
+
     # 3. 顺序检查（事件模式：按 order；人物/概念：年份弱校验）
     if mode == 'event':
         if len(parsed_dates) > 1:

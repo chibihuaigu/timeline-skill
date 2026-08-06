@@ -84,3 +84,16 @@ class TestVerify(unittest.TestCase):
         tl['groups'][0]['events'][0]['sources'] = [{'url': '', 'name': '内置知识', 'level': 0}]
         r = verify(tl, CFG)
         self.assertEqual(r['errors'], [])
+
+    def test_person_time_without_year_warning(self):
+        tl = _tl(mode='person')
+        tl['groups'][0]['events'][0]['time'] = '12月11日'
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('缺年份' in w for w in r['warnings']))
+
+    def test_person_time_with_year_ok(self):
+        tl = _tl(mode='person')
+        tl['groups'][0]['events'][0]['time'] = '1929.9'
+        r = verify(tl, CFG)
+        self.assertFalse(any('缺年份' in w for w in r['warnings']))

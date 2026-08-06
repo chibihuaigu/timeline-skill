@@ -3,6 +3,7 @@ name: timeline-skill
 description: |
   通用时间轴生成器 Skill：任何主题（事件/人物/概念）一键生成里程碑时间轴，且支持持续更新。
   触发："建XX时间线" / "生成XX年表" / "做XX大事记" / "人物生平时间轴" / "概念发展史" / "更新XX时间线" / "续更XX" / "补上XX最近几天" 等。
+  使用方式：收到触发请求后，通读 SKILL.md 执行手册全文，从步骤 0 开始按序执行，每步按手册要求的"报告格式"向用户汇报。
   版本：v1.0
 ---
 
@@ -113,8 +114,8 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
    已有：俄乌战争（最后更新 2026.8.6，共 158 组 / 509 条事件）
    → 要【A. 续更】（推荐，只补新内容）还是【B. 重新创建】？
    ```
-   - 用户选 A → 走第 4 节更新流程（U1-U4）
-   - 用户选 B → 正常新建（旧文件保留，新文件写入同目录需提示"将覆盖/另存"）
+   - 用户选 A → 走第 4 节更新流程（U0-U4）
+   - 用户选 B → 正常新建；**旧文件保留不动**，新文件默认写入新文件夹（如 `俄乌战争-v2/`），仅当用户明确要求覆盖时才写入原文件夹
    - 用户没明确说"更新"但主题重复时，**默认推荐续更**（大多数人意图是续更），但必须询问确认
 4. **未匹配** → 正常新建流程
 
@@ -141,6 +142,8 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | 排序 | 默认 event=`desc`（最新在前）、person/concept=`asc`（从前往后） | 用户可改，写入 config.json `order` |
 
 **产出：制作单 → 展示给用户 → 确认后才进入步骤 2。**
+
+**确认合并**：小主题（预估节点 <15 个）时，步骤 2（信源分级清单）与步骤 3（节点清单）可合并为**一次确认**（先侦察信源并构建骨架，然后把"信源分级 + 节点清单"一起展示）；大主题保持分开确认。
 
 **报告格式（制作单）：**
 ```
@@ -178,7 +181,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 **产出：** 定制好的 `source_levels`（仅 level 1/2 条目 + 站点域名清单）写入 config.json → **完整展示给用户过目** → 用户确认或提出调整后执行。
 
-**source_levels 写入约定**：config.json 的 `source_levels` 只写 level 1/2 条目；黑名单/禁用的站点不写进 `source_levels`（在对应条目 desc 中注明或省略）；`level 0` 仅用于 timeline.json 事件的"内置知识"来源标记，不在 config 中出现。
+**source_levels 写入约定**：config.json 的 `source_levels` **只写 level 1/2 条目**；黑名单/禁用的站点不写进 `source_levels`（在对应条目 desc 中注明或省略）；`level 0` 仅用于 timeline.json 事件的"内置知识"来源标记，不在 config 中出现。**注意区分**：下方展示清单（含立场媒体/黑名单）是给用户过目的完整分级；**写入 config.json 时只写 level 1/2 条目**，两者不一致是正常的。
 
 **报告格式（信源分级清单）：**
 ```
@@ -225,6 +228,8 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 每节点验证通过后记录：来源 URL + 等级 + 日期证据。验证失败的节点（无白名单来源）暂缓收录并列入问题清单，**禁止用跳过开关绕过**。
 
+**暂缓节点回访**：暂缓的节点记录到问题清单（含原因与尝试过的搜索词）；更新流程（第 4 节）的"最后日期重新验证"机制会自动覆盖它们（下次更新时重搜验证）；一次性主题则明确告知用户"以下节点本次未收录（原因），如需可稍后单独补"。
+
 **报告格式（验证摘要）：**
 ```
 【验证摘要】
@@ -249,7 +254,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | `sources` | 每项 `{ url, name, level }`，level ∈ {0,1,2}（R4） |
 | `star` | 重要节点 `star: true`；**AI 判断"该不该标"**——战争类严格按 `references/war-topic-reference.md` §3 的 6 类必标标准与去重/密度约束执行 |
 | `disputed` | 争议事件：`disputed: true` + content 两边口径都写 + sources ≥2 且含双方来源 |
-| `stats` | 每条必带 `sources`（值出处）与 `label`（展示名）；`note` 写多口径/争议说明（可选）；`key` 仅用于更新定位 |
+| `stats` | 每条必带 `sources`（值出处）与 `label`（展示名）；`note` 写多口径/争议说明（可选）；`key` 仅用于更新定位，**禁止使用 `lastUpdated`**（该 key 是模板保留字，用于 footer 展示，不渲染成卡片） |
 
 **`topic.image` 头像获取规则（仅人物模式；概念/事件模式不写 image）：**
 
@@ -283,7 +288,7 @@ stats N 条（均已带 sources）
    python3 scripts/verify.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json
    ```
    退出码：0=全过 / 1=有错误（必须修复后重跑）/ 2=仅警告（可继续，但每条警告要说明）。
-2. **跑全量单测**（验证引擎/模板/推送脚本无回归，秒级）：
+2. **全量单测**（仅"本次会话修改过 `scripts/` 或 `templates/`"或"发布前"时必跑；纯制作/更新数据时引擎代码未变，可跳过）：
    ```
    python3 tests/run_all_tests.py
    ```
@@ -327,10 +332,7 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 - **默认跳过**，不主动推送；本步骤结束时告知用户"推送已跳过"。
 - 用户明确要求推送时：
   1. 询问目标仓库地址（`owner/repo` 格式）；
-  2. 引导用户设置环境变量（令牌 = 访问 GitHub 的私人钥匙；只写入本次终端，不落盘、不写进任何文件）：
-     ```
-     export GITHUB_TOKEN=你的令牌
-     ```
+  2. 引导用户提供 GitHub 个人访问令牌（令牌 = 访问 GitHub 的私人钥匙）。**令牌传递方式**：请用户把令牌粘贴到本对话（或用户在自己终端运行 `export GITHUB_TOKEN=你的令牌` 后告知"已设置"）；若用户在自己终端设置，**AI 必须确认自己的 bash 能读到**（`echo $GITHUB_TOKEN` 非空）——用户终端与 AI 终端可能是不同进程，读不到时请用户把令牌粘贴给 AI，由 AI 在会话内 `export` 后运行。令牌只用于本次推送，不写入任何文件、不写进代码、不打印。
   3. 运行（从 Skill 仓库根目录，`--dir` 指向主题文件夹，见第 2 节"运行目录约定"）：
      ```
      python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
@@ -368,6 +370,7 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 
 | 步 | 动作 |
 |---|---|
+| U0 | **快速能力探测**（不输出完整报告）：确认本次会话可用工具与上次一致；模式变化（降级）时告知用户并注明影响 |
 | U1 | **定位旧数据**：当前目录 → `~/timelines/` → 找不到才问用户（确认主题文件夹） |
 | U2 | 读 `config.json`：确认 `update.mode`；若为 `manual` 则向用户确认"这是追踪型主题吗？"再继续 |
 | U3 | 读 `timeline.json`：按 `order` 定位最后日期（`desc` 取首组、`asc` 取末组 label），告诉用户"上次更新到 X" |
@@ -459,16 +462,16 @@ verify：通过（0 ERROR）
 | 4 | 选边站 | 争议事件两边都记录（disputed: true + 双方来源），不站任何一边 |
 | 5 | 跳过步骤 0 能力探测 | 开工前必做，选定模式并告知用户 |
 | 6 | 跳过 verify | 步骤 6 必跑 `scripts/verify.py`，有错误必须修复 |
-| 7 | 跳过全量单测 | 步骤 6 必跑 `tests/run_all_tests.py`，exit=1 必须修复 |
-| 7 | 跳过落盘 | 每写完一个 group 立即落盘 timeline.json（R5） |
-| 8 | 用百度百科作事件来源 | 百度百科仅用于事实核查，不作 sources 引用 |
-| 9 | 把报道日期当发生日期 | 事件日期用发生日期（按 config 时区换算），不是报道日期 |
-| 10 | 猜时区 | 不确定用"全天"兜底 |
-| 11 | 用中文引号 | content 内一律英文引号（R3） |
-| 12 | 合并不同事件 / 拆分同一事件 | 同一事件同日进展可合并（按时间顺序），不同事件禁止合并 |
-| 13 | 为凑数降低收录标准 | 空天允许（无符合标准的事件就不写），严禁塞评论/分析/预测 |
-| 14 | 写未经核验的精确数字 | 数字必须标来源；多口径按 `references/war-topic-reference.md` §8 规则记录 |
-| 15 | 默认推送 | 推送是可选步骤（步骤 8），默认跳过，仅用户明确要求时执行 |
+| 7 | 跳过全量单测 | 修改过 scripts/templates 或发布前必跑 `tests/run_all_tests.py`，exit=1 必须修复 |
+| 8 | 跳过落盘 | 每写完一个 group 立即落盘 timeline.json（R5） |
+| 9 | 用百度百科作事件来源 | 百度百科仅用于事实核查，不作 sources 引用 |
+| 10 | 把报道日期当发生日期 | 事件日期用发生日期（按 config 时区换算），不是报道日期 |
+| 11 | 猜时区 | 不确定用"全天"兜底 |
+| 12 | 用中文引号 | content 内一律英文引号（R3） |
+| 13 | 合并不同事件 / 拆分同一事件 | 同一事件同日进展可合并（按时间顺序），不同事件禁止合并 |
+| 14 | 为凑数降低收录标准 | 空天允许（无符合标准的事件就不写），严禁塞评论/分析/预测 |
+| 15 | 写未经核验的精确数字 | 数字必须标来源；多口径按 `references/war-topic-reference.md` §8 规则记录 |
+| 16 | 默认推送 | 推送是可选步骤（步骤 8），默认跳过，仅用户明确要求时执行 |
 
 ---
 
