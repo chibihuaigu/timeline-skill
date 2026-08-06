@@ -8,8 +8,6 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from generate_html import generate_html, resolve_order
 
-FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
-
 class TestGenerateHtml(unittest.TestCase):
     def _write(self, tmp, name, obj):
         p = os.path.join(tmp, name)
@@ -32,7 +30,8 @@ class TestGenerateHtml(unittest.TestCase):
             out = os.path.join(tmp, 'index.html')
             result = generate_html(tl, cfg, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'templates', 'index_template.html'), out)
             self.assertEqual(result['events'], 1)
-            content = open(out, encoding='utf-8').read()
+            with open(out, encoding='utf-8') as f:
+                content = f.read()
             self.assertIn('事件A', content)
             self.assertIn('2022年2月24日', content)
 
@@ -49,8 +48,9 @@ class TestGenerateHtml(unittest.TestCase):
             cfg = self._write(tmp, 'cfg.json', {'categories': {'军事': '#c0392b'}})
             out = os.path.join(tmp, 'index.html')
             generate_html(tl, cfg, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'templates', 'index_template.html'), out)
-            content = open(out, encoding='utf-8').read()
-            self.assertIn('<\/script>', content)
+            with open(out, encoding='utf-8') as f:
+                content = f.read()
+            self.assertIn(r'<\/script>', content)
             self.assertNotIn('</script><script>alert', content)
 
     def test_resolve_order_defaults(self):
@@ -71,5 +71,6 @@ class TestGenerateHtml(unittest.TestCase):
             cfg = self._write(tmp, 'cfg.json', {'categories': {}})
             out = os.path.join(tmp, 'index.html')
             generate_html(tl, cfg, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'templates', 'index_template.html'), out)
-            content = open(out, encoding='utf-8').read()
+            with open(out, encoding='utf-8') as f:
+                content = f.read()
             self.assertLess(content.index('2022年2月25日'), content.index('2022年2月24日'))
