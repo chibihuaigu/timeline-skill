@@ -53,6 +53,14 @@ description: |
 | 7 | 生成 | index.html | 成品完整路径 |
 | 8 | 可选推送 | 分享链接 | 链接或"已跳过" |
 
+**运行目录约定**：所有 `scripts/` 命令一律从 Skill 仓库根目录运行；数据文件参数写主题文件夹的完整路径（绝对路径最稳妥）。数据在 `~/Documents/俄乌战争/` 时，三条命令的写法为：
+
+```
+python3 scripts/verify.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json
+python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json -o ~/Documents/俄乌战争/index.html
+python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
+```
+
 ### 2.1 步骤 0：能力探测
 
 开工前先探测本次会话可用哪些联网能力，选定工作模式并告知用户。**禁止跳过**。
@@ -77,6 +85,7 @@ description: |
   1. 步骤 3 用内置知识构建骨架；
   2. 每条 `content` 首句标注 `[依据内置知识，未经联网核验]`，`sources` 写 `{ "url": "", "name": "内置知识", "level": 0 }`；
   3. 只写定性叙述：时间粒度放宽到阶段/年份（如"1955年""1930年代"），不写无法核验的精确日。
+     > 注：年份级分组在此模式下属预期——若用事件模式，verify.py 会对 label 报格式错误，可在问题清单注明"纯内置知识模式，年份级粒度"后接受；建议改用人物/概念模式的分组写法规避。
 - **最新事件类**（如"本周热点""最近战况"）→ **暂停并解释**：没有搜索能力无法核实最新事件，硬做必然编造；建议改用有联网工具的 AI 执行。
 
 **报告格式（能力探测报告）：**
@@ -127,7 +136,7 @@ description: |
 3. **战争/冲突/时政类：优先整份套用 `references/war-topic-reference.md`**——10 级信源、信源数量门控、星标 6 类、时间标签、时区换算、多视角报告、事件写作细则、伤亡多口径全部照用，仅按当前冲突参与方增量调整域名（政府/军事机构与立场媒体域名）。
 4. **匹配不上画像 → 现场侦察**：用"权威性三问"（发布方是谁 / 内容能否被第三方核实 / 是否原始出处）给每个候选站点定级：机构发布+可核实+一手=一级；机构发布+部分核实=二级；立场组织/自媒体=立场媒体或黑名单。
 
-**通用基线（所有主题适用，来自 `references/source-profiles.md`）：**
+**通用基线（所有主题适用；前 3 条来自 `references/source-profiles.md`，第 4 条来自 `references/war-topic-reference.md` §1.6）：**
 - 0 个来源禁止写入；1 个来源必须是一级；2 个及以上任意白名单；
 - 不补假信源：有几个信源写几个；
 - 百科类（维基百科、百度百科等）仅用于事实核查，不作为事件来源；
@@ -223,9 +232,9 @@ stats N 条（均已带 sources）
 
 ### 2.7 步骤 6：验证
 
-1. 运行：
+1. 运行（从 Skill 仓库根目录，数据文件带主题文件夹路径，见第 2 节"运行目录约定"）：
    ```
-   python3 scripts/verify.py timeline.json config.json
+   python3 scripts/verify.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json
    ```
    退出码：0=全过 / 1=有错误（必须修复后重跑）/ 2=仅警告（可继续，但每条警告要说明）。
 2. 按第 3 节**质量清单 10 项自查**——程序查不到的（内容编造、星标质量、视角平衡）由 AI 人工自查。
@@ -248,9 +257,9 @@ stats N 条（均已带 sources）
 
 ### 2.8 步骤 7：生成
 
-运行：
+运行（从 Skill 仓库根目录，见第 2 节"运行目录约定"）：
 ```
-python3 scripts/generate_html.py timeline.json config.json -o index.html
+python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json -o ~/Documents/俄乌战争/index.html
 ```
 （默认模板 `templates/index_template.html`，AI 不修改模板；产出单文件 HTML，数据全内嵌。）
 
@@ -271,9 +280,9 @@ python3 scripts/generate_html.py timeline.json config.json -o index.html
      ```
      export GITHUB_TOKEN=你的令牌
      ```
-  3. 运行：
+  3. 运行（从 Skill 仓库根目录，`--dir` 指向主题文件夹，见第 2 节"运行目录约定"）：
      ```
-     python3 scripts/push_github.py --repo owner/repo --dir <主题目录>
+     python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
      ```
      （推送 timeline.json / config.json / index.html 三个文件，失败自动重试并在结束时列出失败项。）
   4. 给用户分享链接。
