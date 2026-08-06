@@ -242,11 +242,6 @@
             letter-spacing: 0.3px;
         }
 
-        .header .header-actions {
-            position: relative;
-            z-index: 10;
-        }
-
         .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -752,7 +747,7 @@
 
         .timeline {
             position: relative;
-            padding-left: 180px;
+            padding-left: 56px;
         }
 
         .timeline::before {
@@ -885,7 +880,7 @@
         .event-card::before {
             content: '';
             position: absolute;
-            left: -29px;
+            left: -51px;
             top: 22px;
             width: 10px;
             height: 10px;
@@ -953,7 +948,7 @@
             padding: 4px 10px;
             border-radius: 12px;
             white-space: nowrap;
-            max-width: 130px;
+            max-width: 120px;
             overflow: hidden;
             text-overflow: ellipsis;
             position: absolute;
@@ -1018,7 +1013,7 @@
                 margin-left: 8px;
             }
             .event-card::before {
-                left: -19px;
+                left: -28px;
                 width: 8px;
                 height: 8px;
                 top: 20px;
@@ -1280,6 +1275,16 @@
             object-fit: cover;
             border: 2px solid rgba(255, 255, 255, 0.5);
             flex-shrink: 0;
+        }
+        .bio-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 30px;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
         .bio-text {
             flex: 1;
@@ -1799,8 +1804,6 @@
 
 
             /* 操作按钮行 */
-            .header-actions { gap: 6px; margin-top: 12px; padding-top: 12px; }
-            .header-btn { padding: 6px 10px; font-size: 11px; gap: 4px; border-radius: 14px; }
 
             /* 控制栏 */
             .controls { padding: 8px 10px; border-radius: 10px; }
@@ -1918,10 +1921,10 @@
         }
 
         /* 按钮悬停动效 */
-        .header-btn, .filter-btn, .toc-link {
+        .filter-btn, .toc-link {
             transition: all 0.2s ease;
         }
-        .header-btn:hover, .filter-btn:hover, .toc-link:hover {
+        .filter-btn:hover, .toc-link:hover {
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
@@ -1983,12 +1986,12 @@
         }
 
         /* 点击反馈 */
-        .header-btn:active, .filter-btn:active, .toc-link:active {
+        .filter-btn:active, .toc-link:active {
             transform: scale(0.98);
         }
 
         /* 焦点样式 */
-        .search-input:focus, .header-btn:focus, .filter-btn:focus {
+        .search-input:focus, .filter-btn:focus {
             outline: 2px solid var(--primary);
             outline-offset: 2px;
         }
@@ -2007,39 +2010,6 @@
         }
         ::-webkit-scrollbar-thumb:hover {
             background: var(--text-muted);
-        }
-
-        /* 新增按钮样式 */
-        .header-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            justify-content: center;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 10;
-        }
-        .header-btn {
-            padding: 8px 16px;
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            position: relative;
-            z-index: 10;
-            pointer-events: auto;
-        }
-        .header-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: translateY(-2px);
         }
 
         /* 弹窗样式 */
@@ -2181,10 +2151,11 @@
     <!-- 阅读进度条 -->
     <div class="reading-progress" id="readingProgress"></div>
 
-    <!-- 固定按钮组 -->
+    <!-- 固定按钮组（右上角：主题/字号/分享） -->
     <div class="sticky-btns" id="stickyBtns">
         <button class="ctrl-btn" onclick="toggleTheme()" title="切换主题">🌙</button>
         <button class="ctrl-btn" onclick="toggleFontSize()" title="字体大小">A</button>
+        <button class="ctrl-btn" onclick="sharePage()" title="分享此时间轴">🔗</button>
     </div>
     <div class="container">
         <div class="header">
@@ -2193,9 +2164,6 @@
             <div class="update-info">
                 <span class="update-time" id="update-time">📅 最后更新：加载中...</span>
                 <span class="update-stats" id="update-stats">📊 已收录 ... 条权威事件</span>
-            </div>
-            <div class="header-actions">
-                <button type="button" class="header-btn share-btn" onclick="sharePage()">🔗 分享</button>
             </div>
             <!-- 统计卡片由 renderStats() 从 TIMELINE_DATA.stats 动态渲染 -->
             <div class="stats"></div>
@@ -2687,6 +2655,15 @@ function setSort(order, btn) {
             }, 0);
         }
 
+        // 简介卡头像加载失败 → 首字圆形占位
+        function bioAvatarFallback(img) {
+            const initial = (img.getAttribute('alt') || '?').charAt(0);
+            const span = document.createElement('span');
+            span.className = 'bio-avatar bio-fallback';
+            span.textContent = initial;
+            if (img.parentNode) img.parentNode.replaceChild(span, img);
+        }
+
         // 统计卡片图标（ⓘ 来源 / ⚠️ 多口径）：data-sources 渲染来源链接，data-note/data-tip 追加说明
         function showStatTip(el) {
             var html = '';
@@ -3117,9 +3094,12 @@ function setSort(order, btn) {
                     <b>${s.value}</b><em>${s.label}</em>
                 </span>`;
             }).join('');
+            const avatarHtml = topic.image
+                ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="bioAvatarFallback(this)">`
+                : `<span class="bio-avatar bio-fallback">${(topic.title || '?').charAt(0)}</span>`;
             container.innerHTML = `
                 <div class="bio-card">
-                    ${topic.image ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="this.style.display='none'">` : ''}
+                    ${avatarHtml}
                     <div class="bio-text">${topic.intro}</div>
                     <div class="bio-badges">${badges}</div>
                 </div>`;
