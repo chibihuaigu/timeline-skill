@@ -29,10 +29,11 @@
 - **描述**：国际知名媒体、权威研究机构、政府官网及多国主流媒体。立场各异但均属一级，使用时需注意其视角倾向，用其他一级来源平衡。
 - **域名**：bbc.com、aljazeera.com、understandingwar.org（ISW 战争研究所）、criticalthreats.org（CTP 关键威胁项目）、news.un.org（联合国新闻）、npr.org、theguardian.com、washingtonpost.com、nytimes.com、fortune.com、lemonde.fr、pbs.org、upi.com、haaretz.com、usembassy.gov（美国大使馆）、trtworld.com、alarabiya.net、kremlin.ru（克里姆林宫官网）、unocha.org（联合国人道协调厅）、un.org、wam.ae、spa.gov.sa、gov.uk、khaleejtimes.com、omanobserver.om、thehill.com、globalsecurity.org、britannica.com、ewn.co.za
 
-#### 百科参考（仅核查，不作事件来源）
+#### 百科参考（维基百科可作来源，百度百科仅核查）
 
 - **域名**：en.wikipedia.org、zh.wikipedia.org（维基百科）、baike.baidu.com（百度百科）
-- **硬规则**：百科类**仅用于事实核查与背景确认，不作为事件的 sources 引用**。事件来源必须落到可核实的报道/官方页面。
+- **维基百科**：可作为事件的 sources 引用，等级由信源分级判断（内容可核实、可交叉验证时按一级/二级计）。
+- **百度百科**：仅用于事实核查与背景确认，不作为事件的 sources 引用。事件来源必须落到可核实的报道/官方页面。
 
 ### 1.2 二级信源（tier2）
 
@@ -98,7 +99,7 @@
 1. **不补假信源**：有几个信源就写几个。1 个一级即可通过（标注 `single_authoritative`），2 个及以上白名单来源即可通过（标注 `verified`）。非白名单域名会被自动过滤并告警。
 2. **立场媒体不能单独通过验证**（见 1.3 通用规则）。
 3. **同一政府控制的媒体只算 1 个来源**（如某官方媒体 + 其子站视为 1 个），必须再补独立来源。
-4. **百科类不作为事件来源**，仅作事实核查。
+4. **百度百科不作为事件来源**，仅作事实核查；维基百科可作为来源（等级按信源分级判断）。
 5. 写入前必须逐一检查来源是否在白名单；搜索结果中没有白名单来源时，必须返回搜索补充，**禁止用任何跳过开关绕过此检查**。
 6. 推荐组合：每个事件至少 2 个独立来源，尽量 1 个中国官方 + 1 个国际通讯社。
 
