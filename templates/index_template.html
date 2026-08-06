@@ -385,7 +385,7 @@
         }
         .toolbar-spacer.active {
             display: block;
-            height: 58px;
+            height: var(--sticky-h, 58px);
         }
         .toolbar .search-box {
             flex: 1 1 220px;
@@ -782,7 +782,7 @@
 
         .date-label {
             position: sticky;
-            top: 58px;
+            top: var(--sticky-h, 58px);
             z-index: 90;
             display: inline-flex;
             align-items: center;
@@ -997,7 +997,7 @@
             .timeline::before { left: 0; width: 2px; }
             .date-label {
                 position: sticky !important;
-                top: 88px !important;
+                top: var(--sticky-h, 88px) !important;
                 z-index: 90 !important;
                 margin-left: -12px;
                 font-size: 13px;
@@ -2290,7 +2290,6 @@
                 toolbarAnchor = toolbarEl.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop);
             }
             measureToolbarAnchor();
-            window.addEventListener('resize', measureToolbarAnchor);
 
             function updateToolbarStuck() {
                 var scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -2300,11 +2299,21 @@
                 if (shouldStick && !isStuck) {
                     toolbarEl.classList.add('is-stuck');
                     if (toolbarSpacer) toolbarSpacer.classList.add('active');
+                    updateStickyHeight();
                 } else if (!shouldStick && isStuck) {
                     toolbarEl.classList.remove('is-stuck');
                     if (toolbarSpacer) toolbarSpacer.classList.remove('active');
                 }
             }
+            // 动态计算吸顶工具栏高度（筛选标签多时可能两行），供吸顶日期胶囊与 spacer 避让
+            function updateStickyHeight() {
+                var h = toolbarEl.offsetHeight + 6;
+                document.documentElement.style.setProperty('--sticky-h', h + 'px');
+            }
+            window.addEventListener('resize', function() {
+                measureToolbarAnchor();
+                updateStickyHeight();
+            });
             window.addEventListener('scroll', function() {
                 updateToolbarStuck();
             }, { passive: true });
