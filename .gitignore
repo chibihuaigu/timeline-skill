@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 敏感信息
+.env
+
+# macOS
+.DS_Store
+
+# 浏览器自动化产物
+.playwright-mcp/
+screenshots/
