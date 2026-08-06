@@ -25,10 +25,10 @@
           "category": "外交",
           "major": false,
           "title": "联合国安理会紧急会议未能通过谴责决议",
-          "content": "联合国安理会就乌克兰局势召开紧急会议，美国等11国提出谴责俄罗斯并立即撤军的决议草案，俄罗斯行使否决权予以否决，中国投弃权票。表决后多国代表表示失望，决议草案随后被移送联合国大会讨论，为联大第ES-11/1号决议（要求俄撤军）的通过埋下伏笔，体现出安理会因常任理事国否决权而难以在重大冲突上形成一致行动的机制困境。",
+          "content": "联合国安理会就乌克兰局势召开紧急会议，美国与阿尔巴尼亚联合起草的谴责决议草案获11票赞成，仍遭俄罗斯一票否决，中国、印度、阿联酋弃权。表决后多国代表表示失望，决议草案随后被移送联合国大会讨论，为联大第ES-11/1号决议（要求俄撤军）的通过埋下伏笔，体现出安理会因常任理事国否决权而难以在重大冲突上形成一致行动的机制困境。",
           "sources": [
             { "url": "https://news.un.org/en/story/2022/02/1112592", "name": "联合国新闻", "level": 1 },
-            { "url": "https://www.bbc.com/news/world-us-canada-60539928", "name": "BBC", "level": 2 }
+            { "url": "https://www.bbc.com/news/world-europe-60530171", "name": "BBC", "level": 2 }
           ]
         }
       ]
@@ -46,7 +46,23 @@
           "sources": [
             { "url": "https://www.reuters.com/world/europe/russia-says-takes-full-control-bakhmut-ukraine-denies-2023-05-20/", "name": "路透社（综合双方口径）", "level": 1 },
             { "url": "https://en.wikipedia.org/wiki/Battle_of_Bakhmut", "name": "维基百科（战役全过程记录）", "level": 1 },
-            { "url": "https://www.bbc.com/news/world-europe-65639290", "name": "BBC（战况核实报道）", "level": 2 }
+            { "url": "https://www.bbc.com/news/world-europe-65567143", "name": "BBC（巴赫穆特战况报道）", "level": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2024年8月6日",
+      "events": [
+        {
+          "time": "2024年8月6日",
+          "category": "军事",
+          "major": false,
+          "title": "乌军越境突入库尔斯克州",
+          "content": "乌军机械化部队越境突入俄罗斯库尔斯克州苏贾方向，数日内控制上千平方公里领土，这是二战以来外国军队首次进入俄本土作战。俄方宣布该州部分地区进入反恐行动状态并紧急抽调兵力回防，称突入部队已遭阻滞。乌方称此举旨在牵制俄军乌东攻势、改善谈判筹码，双方对控制面积与伤亡的口径差异显著。此后俄军逐步收复大部分失地，但乌军仍在库尔斯克边境地带保持存在。",
+          "sources": [
+            { "url": "https://en.wikipedia.org/wiki/Kursk_offensive_(2024)", "name": "维基百科（库尔斯克攻势条目）", "level": 1 },
+            { "url": "https://www.bbc.com/news/articles/cvgepevvn47o", "name": "BBC（库尔斯克战况追踪报道）", "level": 2 }
           ]
         }
       ]
@@ -56,8 +72,8 @@
     {
       "key": "duration",
       "label": "冲突持续时间",
-      "value": "900+ 天",
-      "note": "以2022年2月24日为起点的官方口径；部分媒体以2014年克里米亚危机为起点，口径不同导致数值差异",
+      "value": "1600+ 天",
+      "note": "以2022年2月24日为起点的官方口径（截至2026年8月）；部分媒体以2014年克里米亚危机为起点，口径不同导致数值差异",
       "sources": [
         { "url": "https://www.reuters.com/world/europe/russia-invades-ukraine-2022-02-24/", "name": "路透社" },
         { "url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_War", "name": "维基百科" }
@@ -68,8 +84,7 @@
       "label": "流离失所人数",
       "value": "约 800 万（海外）+ 数百万（境内）",
       "sources": [
-        { "url": "https://data.unhcr.org/en/situations/ukraine", "name": "联合国难民署" },
-        { "url": "https://news.un.org/", "name": "联合国新闻" }
+        { "url": "https://data.unhcr.org/en/situations/ukraine", "name": "联合国难民署" }
       ]
     }
   ]

@@ -42,7 +42,7 @@
           "title": "参与创建喷气推进实验室（JPL）",
           "content": "钱学森与冯·卡门、马利纳等加州理工学院师生共同创立喷气推进实验室（JPL）前身——古根海姆航空实验室的火箭研究小组，该机构后来发展为美国航天局（NASA）旗下最重要的深空探测机构。钱学森在组内承担火箭弹道理论与空气动力学核心计算工作，1940年代与冯·卡门合著的论文为超声速飞行奠定了理论基础。",
           "sources": [
-            { "url": "https://www.jpl.nasa.gov/about/history/", "name": "NASA喷气推进实验室", "level": 1 },
+            { "url": "https://www.jpl.nasa.gov/about/history", "name": "NASA喷气推进实验室", "level": 1 },
             { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 }
           ]
         },
@@ -56,15 +56,15 @@
           "sources": [
             { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 },
             { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 },
-            { "url": "https://www.bbc.com/news/world-asia-60545371", "name": "BBC", "level": 2 }
+            { "url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2 }
           ]
         },
         {
-          "time": "1955年10月8日",
+          "time": "1955年10月",
           "category": "社会",
           "major": false,
           "title": "历经波折，回国效力",
-          "content": "依据内置知识，未经联网核验。1955年10月8日钱学森与家人乘克利夫兰总统号邮轮经香港抵达广州，正式结束在美国二十年的生涯回到祖国。他在归国途中感叹\"终于可以回自己的国家工作了\"，此后将全部精力投入新中国国防科技事业，这一事件被视为新中国航天事业起步的标志性节点。",
+          "content": "依据内置知识，未经联网核验。1950年代中期，钱学森在被美方限制离境数年后冲破重重阻力，携家人乘船回到祖国。此后他将全部精力投入新中国国防科技事业，这一事件被视为新中国航天事业起步的标志性节点。",
           "sources": [
             { "url": "", "name": "内置知识", "level": 0 }
           ]
@@ -82,7 +82,7 @@
           "content": "钱学森回国后受命筹建中国科学院力学研究所并任所长，1956年2月向中央提交《建立我国国防航空工业的意见书》，系统提出导弹与火箭事业的规划方案，这份文件被公认为中国导弹航天事业的顶层设计蓝图。同年10月国防部第五研究院成立，他出任首任院长，中国导弹研制自此正式起步。",
           "sources": [
             { "url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1 },
-            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 2 }
+            { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 }
           ]
         },
         {
@@ -93,7 +93,7 @@
           "content": "1966年10月27日，中国在本国境内成功进行导弹核武器两弹结合飞行试验，核弹头随中近程导弹飞行约900公里后命中罗布泊靶区并成功起爆，标志着中国具备了实战威慑能力。钱学森作为技术总负责人全程坐镇指挥，这次试验的成功使他主持的导弹工程体系经受住了最严峻的实战检验。",
           "sources": [
             { "url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1 },
-            { "url": "https://www.bbc.com/news/world-asia-60545371", "name": "BBC", "level": 2 }
+            { "url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2 }
           ]
         }
       ]

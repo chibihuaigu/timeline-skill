@@ -3,7 +3,7 @@
   "timezone": "UTC+8",
   "source_levels": [
     { "level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["reuters.com", "un.org", "wikipedia.org"] },
-    { "level": 2, "desc": "主流媒体/可信参考", "sites": ["bbc.com", "entertainment平台"] }
+    { "level": 2, "desc": "主流媒体/可信参考", "sites": ["bbc.com", "thepaper.cn"] }
   ],
   "categories": { "军事": "#c0392b", "外交": "#2980b9", "政治": "#8e44ad", "学术": "#2980b9", "教育": "#388e3c", "社会": "#7f8c8d" }
 }

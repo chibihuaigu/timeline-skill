@@ -43,7 +43,7 @@
           "content": "爱因斯坦在普鲁士科学院作报告，正式给出广义相对论的引力场方程，将引力解释为时空弯曲，完成了从狭义相对论（仅适用于惯性系）到涵盖加速系与引力的一般理论的跨越。此前他在1915年11月4日至18日连续作报告迭代方程形式，期间与数学家希尔伯特围绕方程形式存在竞争关系，最终以各自独立途径得出等价的场方程。",
           "sources": [
             { "url": "https://www.britannica.com/science/general-relativity", "name": "大英百科全书", "level": 1 },
-            { "url": "https://en.wikipedia.org/wiki/General_relativity", "name": "维基百科", "level": 2 }
+            { "url": "https://en.wikipedia.org/wiki/General_relativity", "name": "维基百科", "level": 1 }
           ]
         },
         {
@@ -54,9 +54,9 @@
           "title": "场方程优先权之争：爱因斯坦与希尔伯特",
           "content": "爱因斯坦方口径：他自1912年起研究引力理论，1915年11月4日起在普鲁士科学院连续作报告推进场方程，并率先给出正确的运动方程与三大验证预言，主张优先权属于自己。希尔伯特方口径：数学家大卫·希尔伯特于1915年11月20日向哥廷根科学院提交了基于变分原理的场方程版本，其手稿曾被部分学者认为早于爱因斯坦的最终形式。当代科学史考证认为两人在1915年11月的交流中相互启发、独立得出等价结果，现代文献通常将方程命名为爱因斯坦场方程，但优先权之争作为科学史上著名的平行发现案例被广泛讨论。",
           "sources": [
-            { "url": "https://en.wikipedia.org/wiki/Priority_dispute_between_Einstein_and_Hilbert", "name": "维基百科（优先权之争专题条目）", "level": 1 },
+            { "url": "https://en.wikipedia.org/wiki/General_relativity_priority_dispute", "name": "维基百科（优先权之争专题条目）", "level": 1 },
             { "url": "https://www.britannica.com/science/general-relativity", "name": "大英百科全书（广义相对论条目）", "level": 1 },
-            { "url": "https://www.bbc.com/news/science-environment-25059103", "name": "BBC（科学史报道）", "level": 2 }
+            { "url": "https://www.bbc.com/news/science-environment-48369980", "name": "BBC（爱丁顿验证报道）", "level": 2 }
           ]
         }
       ]
@@ -71,9 +71,9 @@
           "title": "日全食观测验证光线偏折预言",
           "content": "英国天文学家爱丁顿率两支观测队分赴西非普林西比岛与巴西索布拉尔，在日全食期间拍摄恒星位置，测量太阳引力场造成的星光偏折。1919年11月6日皇家学会与皇家天文学会联合宣布观测结果与广义相对论预言吻合，泰晤士报以\"牛顿时空被颠覆\"为题报道，使爱因斯坦一夜之间成为世界级名人，广义相对论由此获得决定性实证。",
           "sources": [
-            { "url": "https://www.britannica.com/event/Eddington-expedition", "name": "大英百科全书", "level": 1 },
+            { "url": "https://www.britannica.com/story/the-solar-eclipse-that-made-albert-einstein-a-science-celebrity", "name": "大英百科全书（1919日食专文）", "level": 1 },
             { "url": "https://en.wikipedia.org/wiki/Eddington_experiment", "name": "维基百科", "level": 1 },
-            { "url": "https://www.bbc.com/news/science-environment-25059103", "name": "BBC", "level": 2 }
+            { "url": "https://www.bbc.com/news/science-environment-48369980", "name": "BBC（爱丁顿验证报道）", "level": 2 }
           ]
         }
       ]
