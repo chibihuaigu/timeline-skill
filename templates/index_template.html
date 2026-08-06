@@ -945,10 +945,12 @@
             font-size: 11px;
             color: var(--text-tertiary);
             background: var(--bg);
-            padding: 4px 10px;
+            padding: 4px 5px;
             border-radius: 12px;
             white-space: nowrap;
-            max-width: 60px;
+            letter-spacing: 0;
+            font-weight: 500;
+            max-width: 66px;
             overflow: hidden;
             text-overflow: ellipsis;
             position: absolute;
@@ -957,7 +959,6 @@
             z-index: 10;
             border: 1px solid var(--border);
             box-shadow: 0 2px 5px var(--shadow);
-            font-weight: 600;
             transform: translateX(-100%);
         }
 
@@ -1533,8 +1534,7 @@
 
         /* 时间格式规范 */
         .event-time {
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.5px;
+            letter-spacing: 0;
         }
 
         /* 字体层级优化 */
