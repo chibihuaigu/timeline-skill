@@ -208,8 +208,8 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | 字段 | 要求 |
 |---|---|
 | `version` / `mode` | `"1.0"` / `event`、`person` 或 `concept`（mode 只存在于 timeline.json） |
-| `topic` | `title` + `subtitle`；可选 `intro`（人物/概念模式的简介文字）与 `image`（**仅人物模式**的头像 URL，可选） |
-| `topic.image` | **必须当场实测验证**：URL 返回 HTTP 200 且 Content-Type 为 image/* 才可写入；验证失败一律留空（模板自动显示首字圆形占位）。**教训：示例曾放过未验证的维基图片 URL（实际 404/400），违反"URL 必须真实可访问"原则，此类 URL 不得再入数据** |
+| `topic` | `title` + `subtitle`；可选 `intro`（人物/概念模式的简介文字）与 `image`（**仅人物模式**的头像 URL，可选，获取规则见下方"头像获取规则"） |
+| `topic.image` | 按"头像获取规则"执行，**禁止把未实测验证的 URL 写入数据**（教训：示例曾放过未验证的维基图片 URL，实际 404/400） |
 | `groups` | 事件模式分组 label="YYYY年M月D日"（R2）；人物=人生阶段（如"1955-2009 归国贡献"）；概念=发展阶段（如"成熟 1915"） |
 | 每条 event | `time`（三模式格式约定见第 6 节）、`category`（必须 ∈ config.categories，R6）、`major`（布尔）、`title`、`content`、`sources` |
 | `sources` | 每项 `{ url, name, level }`，level ∈ {0,1,2}（R4） |
@@ -217,9 +217,18 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | `disputed` | 争议事件：`disputed: true` + content 两边口径都写 + sources ≥2 且含双方来源 |
 | `stats` | 每条必带 `sources`（值出处）与 `label`（展示名）；`note` 写多口径/争议说明（可选）；`key` 仅用于更新定位 |
 
+**`topic.image` 头像获取规则（仅人物模式；概念/事件模式不写 image）：**
+
+1. **获取路径（最多尝试 2 条，按序，提取而非搜索）**：
+   - ① 权威百科条目主图：维基百科 API `action=query&titles=<人物名>&prop=pageimages&pithumbsize=300` 返回的 `thumbnail.source`（条目主图由百科编辑选定，代表性有背书）
+   - ② 权威媒体/机构页面配图：从人物官方介绍页（政府网站/高校官网/新华社/人民日报通稿）HTML 中提取图片 URL
+2. **验证（每条路径提取后必须实测）**：URL 返回 HTTP 200 且 Content-Type 为 `image/*`，且图片宽高 ≥100px（排除 1×1 占位图）
+3. **代表性要求**：只接受**单人正面/半身肖像**；来源必须是权威百科主图或官方通稿配图（代表性由来源背书）；**禁止**合影、剧照、模糊截图、随机搜索结果图、社交平台图
+4. **失败处理**：2 条路径全部失败或验证不过 → **`image` 留空**（模板自动显示首字圆形占位），**不无限重试**——图片是加分项，不值得消耗更多搜索配额
+5. 头像 URL 写入后不得再人工修改（发布后图源变化导致的失效由模板 onerror 首字占位兜底）
+
 **写作要求：**
-- 每条 content **60-300 字**（重要事件可更长）；
-- 战争类按 `references/war-topic-reference.md` §7 写作细则（谁/做了什么/在哪里/规模 + 各方回应；同一事件同日进展合并、跨天事件每天单记"第 N 天"）；
+- 每条 content **60-300 字**（重要事件可更长）；- 战争类按 `references/war-topic-reference.md` §7 写作细则（谁/做了什么/在哪里/规模 + 各方回应；同一事件同日进展合并、跨天事件每天单记"第 N 天"）；
 - 时间统一换算到 config 时区（第 6 节）；中文引号禁用（R3）；
 - 敏感数字按多口径规则标注（战争类见 `references/war-topic-reference.md` §8）；
 - **每写完一个 group 立即落盘 timeline.json**（R5，断点续跑）。
