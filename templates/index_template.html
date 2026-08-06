@@ -623,6 +623,14 @@
             border-color: var(--primary);
         }
 
+        .filter-btn .star-text {
+            color: #ffd700;
+        }
+
+        .filter-btn.active .star-text {
+            color: #b8860b;
+        }
+
         .toc {
             background: transparent;
             padding: 10px 16px;
@@ -3287,6 +3295,7 @@ function setSort(order, btn) {
         if (!bar) return;
         const cats = Object.keys((config && config.categories) || {});
         bar.innerHTML = '<button class="filter-btn active" data-filter="all">全部</button>' +
+            '<button class="filter-btn" data-filter="star"><span class="star-text">★</span> 星标</button>' +
             cats.map(cat =>
                 `<button class="filter-btn" data-filter="${cat}"><span class="filter-dot" style="background:${config.categories[cat]}"></span>${cat}</button>`
             ).join('');
