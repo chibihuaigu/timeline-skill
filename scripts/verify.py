@@ -1,0 +1,130 @@
+# -*- coding: utf-8 -*-
+"""verify.py — 质量验证：结构/来源/星标/日期/URL/stats/disputed
+
+用法: python3 scripts/verify.py <timeline.json> <config.json>
+退出码: 0=全过 / 1=有ERROR / 2=仅WARN
+"""
+import argparse
+import json
+import re
+import sys
+from urllib.parse import urlparse
+
+DATE_RE = re.compile(r'^(\d{4})年(\d{1,2})月(\d{1,2})日$')
+YEAR_RE = re.compile(r'(\d{4})')
+VALID_LEVELS = (0, 1, 2)
+
+
+def _date_key(label):
+    m = DATE_RE.match(label)
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def _extract_year(label):
+    m = YEAR_RE.search(label)
+    return int(m.group(1)) if m else None
+
+
+def verify(timeline, config):
+    errors, warnings = [], []
+    mode = timeline.get('mode', 'event')
+    order = config.get('order') or ('desc' if mode == 'event' else 'asc')
+    categories = config.get('categories', {})
+
+    # 1. 必填字段
+    for field in ('version', 'mode', 'topic', 'groups'):
+        if field not in timeline:
+            errors.append(f'timeline.json 缺少 {field}')
+    if 'title' not in timeline.get('topic', {}):
+        errors.append('topic 缺少 title')
+    if not timeline.get('groups'):
+        errors.append('groups 为空')
+
+    # 2. 分组与事件结构 + 日期 + 星标 + disputed + URL
+    parsed_dates = []
+    for g in timeline.get('groups', []):
+        label = g.get('label', '')
+        if mode == 'event':
+            key = _date_key(label)
+            if not key:
+                errors.append(f'事件模式分组 label 格式错误: "{label}"（须为 YYYY年M月D日）')
+            else:
+                parsed_dates.append(key)
+        else:
+            y = _extract_year(label)
+            if y:
+                parsed_dates.append((y,))
+        for ev in g.get('events', []):
+            for field in ('time', 'category', 'title', 'content'):
+                if not ev.get(field):
+                    errors.append(f'事件缺少 {field}: {ev.get("title", "?")[:30]}')
+            if ev.get('category') not in categories:
+                errors.append(f'类别不在 config 中: {ev.get("category")}')
+            if not isinstance(ev.get('major'), bool):
+                warnings.append(f'major 不是布尔值: {ev.get("title", "?")[:30]}')
+            if 'star' in ev and not isinstance(ev['star'], bool):
+                warnings.append(f'star 不是布尔值: {ev.get("title", "?")[:30]}')
+            sources = ev.get('sources', [])
+            if not sources:
+                errors.append(f'事件无来源: {ev.get("title", "?")[:30]}')
+            for s in sources:
+                if s.get('level') not in VALID_LEVELS:
+                    errors.append(f'来源等级非法({s.get("level")}): {s.get("name", "?")}')
+                if s.get('level', 0) > 0 and not s.get('url'):
+                    errors.append(f'非知识来源缺少 URL: {s.get("name", "?")}')
+                if s.get('url'):
+                    host = urlparse(s['url']).hostname
+                    if not s['url'].startswith('http') or not host or '.' not in host:
+                        errors.append(f'URL 格式非法: {s["url"]}')
+
+            if ev.get('disputed') and len(sources) < 2:
+                errors.append(f'争议事件来源 <2: {ev.get("title", "?")[:30]}')
+
+    # 3. 顺序检查（事件模式：按 order；人物/概念：年份弱校验）
+    if mode == 'event':
+        if len(parsed_dates) > 1:
+            sorted_dates = sorted(parsed_dates, reverse=(order == 'desc'))
+            if parsed_dates != sorted_dates:
+                warnings.append('分组顺序与 config.order 不符（已按缺省/配置方向检查）')
+    else:
+        if len(parsed_dates) > 1 and all(y is not None for y in parsed_dates):
+            years = [y[0] for y in parsed_dates]
+            if years != sorted(years):
+                warnings.append('人物/概念模式分组年份非升序（弱校验）')
+
+    # 4. stats 出处
+    for s in timeline.get('stats', []):
+        if not s.get('value'):
+            errors.append(f'stats 缺 value: {s.get("key", "?")}')
+        if not s.get('sources') and not s.get('note'):
+            errors.append(f'stats 缺出处（sources 或 note）: {s.get("key", "?")}')
+
+    return {'errors': errors, 'warnings': warnings}
+
+
+def main():
+    parser = argparse.ArgumentParser(description='时间轴数据质量验证')
+    parser.add_argument('timeline')
+    parser.add_argument('config')
+    args = parser.parse_args()
+    with open(args.timeline, encoding='utf-8') as f:
+        timeline = json.load(f)
+    with open(args.config, encoding='utf-8') as f:
+        config = json.load(f)
+    r = verify(timeline, config)
+    for e in r['errors']:
+        print(f'  [错误] {e}')
+    for w in r['warnings']:
+        print(f'  [警告] {w}')
+    print('=' * 40)
+    if r['errors']:
+        print(f'验证失败: {len(r["errors"])} 错误 / {len(r["warnings"])} 警告')
+        sys.exit(1)
+    if r['warnings']:
+        print(f'验证通过（{len(r["warnings"])} 警告）')
+        sys.exit(2)
+    print('验证通过')
+
+
+if __name__ == '__main__':
+    main()
