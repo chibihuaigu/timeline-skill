@@ -97,3 +97,15 @@ class TestVerify(unittest.TestCase):
         tl['groups'][0]['events'][0]['time'] = '1929.9'
         r = verify(tl, CFG)
         self.assertFalse(any('缺年份' in w for w in r['warnings']))
+
+    def test_three_digit_year_ok(self):
+        # 公元 3 位年份（如李白 701 年）不应被判"缺年份"（验证1 发现的硬冲突）
+        tl = _tl(mode='person')
+        tl['groups'][0]['events'][0]['time'] = '701'
+        r = verify(tl, CFG)
+        self.assertFalse(any('缺年份' in w for w in r['warnings']))
+        # 事件模式 3 位年份 label 也应合法
+        tl2 = _tl()
+        tl2['groups'][0]['label'] = '701年12月11日'
+        r2 = verify(tl2, CFG)
+        self.assertFalse(any('格式错误' in e for e in r2['errors']))

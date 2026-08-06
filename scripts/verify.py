@@ -10,8 +10,8 @@ import re
 import sys
 from urllib.parse import urlparse
 
-DATE_RE = re.compile(r'^(\d{4})年(\d{1,2})月(\d{1,2})日$')
-YEAR_RE = re.compile(r'(\d{4})')
+DATE_RE = re.compile(r'^(\d{3,4})年(\d{1,2})月(\d{1,2})日$')
+YEAR_RE = re.compile(r'(\d{3,4})')
 VALID_LEVELS = (0, 1, 2)
 
 
@@ -80,8 +80,8 @@ def verify(timeline, config):
             if ev.get('disputed') and len(sources) < 2:
                 errors.append(f'争议事件来源 <2: {ev.get("title", "?")[:30]}')
 
-            # 人物/概念模式：time 必须带年份（弱校验，WARN 级）
-            if mode != 'event' and ev.get('time') and not re.match(r'^\d{4}', str(ev.get('time'))):
+            # 人物/概念模式：time 必须带年份（弱校验，WARN 级；年份可为 3-4 位，如公元 701 年）
+            if mode != 'event' and ev.get('time') and not re.match(r'^\d{3,4}', str(ev.get('time'))):
                 warnings.append(f'人物/概念模式 time 缺年份: "{ev.get("time")}"（{ev.get("title", "?")[:30]}）')
 
     # 3. 顺序检查（事件模式：按 order；人物/概念：年份弱校验）
