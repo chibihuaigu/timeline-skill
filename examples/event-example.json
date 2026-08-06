@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "mode": "event",
+  "topic": {
+    "title": "俄乌战争",
+    "subtitle": "2022年2月24日 - 至今"
+  },
+  "groups": [
+    {
+      "label": "2022年2月24日",
+      "events": [
+        {
+          "time": "2022年2月24日",
+          "category": "军事",
+          "major": true,
+          "title": "俄罗斯对乌克兰发动全面军事行动",
+          "content": "俄罗斯总统普京宣布在顿巴斯地区发起特别军事行动，俄军从北部（白俄罗斯方向）、东部与南部（克里米亚方向）多线推进，当日即逼近基辅郊区。乌克兰宣布全国戒严并关闭领空，总统泽连斯基呼吁民众抵抗，欧美多国随即宣布对俄实施新一轮制裁。开战首日双方均报告大量军事目标被摧毁，国际社会普遍认定这是二战以来欧洲最大规模的陆上冲突。[日期核验: 2022年2月24日为俄方官宣开战日，路透社与联合国均按此日期记录，无口径分歧]",
+          "sources": [
+            { "url": "https://www.reuters.com/world/europe/russia-invades-ukraine-2022-02-24/", "name": "路透社", "level": 1 },
+            { "url": "https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine", "name": "维基百科", "level": 1 }
+          ]
+        },
+        {
+          "time": "2022年2月24日",
+          "category": "外交",
+          "major": false,
+          "title": "联合国安理会紧急会议未能通过谴责决议",
+          "content": "联合国安理会就乌克兰局势召开紧急会议，美国等11国提出谴责俄罗斯并立即撤军的决议草案，俄罗斯行使否决权予以否决，中国投弃权票。表决后多国代表表示失望，决议草案随后被移送联合国大会讨论，为联大第ES-11/1号决议（要求俄撤军）的通过埋下伏笔，体现出安理会因常任理事国否决权而难以在重大冲突上形成一致行动的机制困境。",
+          "sources": [
+            { "url": "https://news.un.org/en/story/2022/02/1112592", "name": "联合国新闻", "level": 1 },
+            { "url": "https://www.bbc.com/news/world-us-canada-60539928", "name": "BBC", "level": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2023年5月20日",
+      "events": [
+        {
+          "time": "2023年5月20日",
+          "category": "军事",
+          "major": false,
+          "disputed": true,
+          "title": "巴赫穆特之战：俄方宣布全城控制，乌方称仍在抵抗",
+          "content": "俄方口径：瓦格纳集团创始人普里戈任宣布已完全控制巴赫穆特，俄国防部随后证实，称这是俄军自2022年7月以来的最大战果，打通了通往顿涅茨克其他城市的补给线。乌方口径：乌克兰军方否认全城陷落，称战斗仍在城市西郊持续，并强调巴赫穆特之战的战略意义在于消耗俄军与瓦格纳的有生力量。双方对城市控制范围的表述互不承认，西方媒体指出该城最终于数日后在俄方控制下落定，但乌军侧翼防线并未崩溃。",
+          "sources": [
+            { "url": "https://www.reuters.com/world/europe/russia-says-takes-full-control-bakhmut-ukraine-denies-2023-05-20/", "name": "路透社（综合双方口径）", "level": 1 },
+            { "url": "https://en.wikipedia.org/wiki/Battle_of_Bakhmut", "name": "维基百科（战役全过程记录）", "level": 1 },
+            { "url": "https://www.bbc.com/news/world-europe-65639290", "name": "BBC（战况核实报道）", "level": 2 }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "key": "duration",
+      "label": "冲突持续时间",
+      "value": "900+ 天",
+      "note": "以2022年2月24日为起点的官方口径；部分媒体以2014年克里米亚危机为起点，口径不同导致数值差异",
+      "sources": [
+        { "url": "https://www.reuters.com/world/europe/russia-invades-ukraine-2022-02-24/", "name": "路透社" },
+        { "url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_War", "name": "维基百科" }
+      ]
+    },
+    {
+      "key": "displaced",
+      "label": "流离失所人数",
+      "value": "约 800 万（海外）+ 数百万（境内）",
+      "sources": [
+        { "url": "https://data.unhcr.org/en/situations/ukraine", "name": "联合国难民署" },
+        { "url": "https://news.un.org/", "name": "联合国新闻" }
+      ]
+    }
+  ]
+}
