@@ -3104,6 +3104,14 @@
             border-radius: 0;
             box-shadow: 0 1px 5px rgba(33, 29, 22, 0.10);
         }
+        html[data-theme="dark"] body.skin-newsprint .topic-overview,
+        html[data-theme="dark"] body.skin-newsprint .topic-representative {
+            background-color: #262119;
+            background-image: var(--news-card-fiber), var(--news-card-grain), var(--news-card-fine);
+            background-blend-mode: multiply, multiply, multiply;
+            background-size: 220px 220px, 120px 120px, 160px 160px;
+            border: 1px solid rgba(234, 224, 196, 0.22);
+        }
         body.skin-newsprint .topic-representative { border-radius: 0; }
         /* 吸底状态（toc-stuck）必须透明容器：皮肤背景特异性高于原版 .toc.toc-stuck，需显式还原 */
         body.skin-newsprint .toc.toc-stuck {
@@ -3607,6 +3615,12 @@
             background: #E9E6DF;
             border: 1px solid var(--border);
             border-radius: 16px;
+            box-shadow: var(--shadow-raised);
+        }
+        html[data-theme="dark"] body.skin-neumorph .topic-overview,
+        html[data-theme="dark"] body.skin-neumorph .topic-representative {
+            background: #2B2824;
+            border-color: var(--border);
             box-shadow: var(--shadow-raised);
         }
         body.skin-neumorph .topic-representative:hover { box-shadow: var(--shadow-raised-lg); }
