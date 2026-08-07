@@ -48,6 +48,17 @@ def verify(timeline, config):
         host = urlparse(image).hostname
         if not str(image).startswith('http') or not host or '.' not in host:
             errors.append(f'topic.image URL 格式非法: {image}')
+    overview = timeline.get('topic', {}).get('overview')
+    if overview is not None:
+        if not isinstance(overview, list) or not overview:
+            errors.append('topic.overview 必须是数组且非空')
+        else:
+            for i, item in enumerate(overview):
+                if not isinstance(item, dict) or not isinstance(item.get('label'), str) or not item.get('label').strip() \
+                        or not isinstance(item.get('text'), str) or not item.get('text').strip():
+                    errors.append(f'topic.overview[{i}] 每项必须含非空 label 与 text 字符串')
+            if len(overview) > 8:
+                warnings.append(f'topic.overview 条目过多（{len(overview)} 条，建议 3-6 条）')
     if not timeline.get('groups'):
         errors.append('groups 为空')
 
@@ -119,6 +130,13 @@ def verify(timeline, config):
             errors.append(f'stats 缺 value: {s.get("key", "?")}')
         if not s.get('sources') and not s.get('note'):
             errors.append(f'stats 缺出处（sources 或 note）: {s.get("key", "?")}')
+        # note 伪争议弱校验：正常渲染卡（lastUpdated 是模板保留字不渲染，其 note 仅作出处兜底）
+        # 真口径 note 应含分歧信号词（不同来源数字/表述差异）；纯说明性 note 会让页面误标 ⚠️
+        note = s.get('note') or ''
+        if note and s.get('key') != 'lastUpdated':
+            dispute_signals = ['称', '声称', '表示', '官方', '自称', '报道', '口径', '两种', '版本', '主张', '回应', '否认', '另有', '联合国', '卫生部', '政府', 'HRANA', 'IDF']
+            if not any(sig in note for sig in dispute_signals):
+                warnings.append(f'stats note 疑似普通说明（无口径分歧信号词，页面会误标 ⚠️）: {s.get("label", s.get("key", "?"))[:30]}')
 
     return {'errors': errors, 'warnings': warnings}
 
