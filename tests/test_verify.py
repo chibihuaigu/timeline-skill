@@ -157,3 +157,28 @@ class TestVerify(unittest.TestCase):
         r = verify(tl, bad_cfg)
         self.assertEqual(r['errors'], [])
         self.assertTrue(any('order' in w and '非法' in w for w in r['warnings']))
+
+    def test_representative_valid(self):
+        """合法 representative 不报错。"""
+        tl = _tl()
+        tl['topic']['representative'] = {
+            'type': 'video', 'url': 'https://www.bilibili.com/video/BV1xx',
+            'label': '正太扭腰舞蹈原视频', 'login': 'free', 'remote': False}
+        result = verify(tl, CFG)
+        self.assertEqual(result['errors'], [])
+
+    def test_representative_invalid(self):
+        """非法 representative 报错。"""
+        cases = [
+            {'type': 'image', 'url': 'https://e.com', 'label': 'x', 'login': 'free'},      # type 非法
+            {'type': 'video', 'url': 'not-a-url', 'label': 'x', 'login': 'free'},          # url 非法
+            {'type': 'video', 'url': 'https://e.com', 'label': 'x', 'login': 'guest'},     # login 非法
+            {'type': 'video', 'url': 'https://e.com', 'label': '', 'login': 'free'},       # label 空
+            {'type': 'video', 'url': 'https://e.com', 'label': 'x', 'login': 'free',
+             'remote': 'yes'},                                                            # remote 非布尔
+        ]
+        for rep in cases:
+            tl = _tl()
+            tl['topic']['representative'] = rep
+            result = verify(tl, CFG)
+            self.assertTrue(result['errors'], f'应报错: {rep}')

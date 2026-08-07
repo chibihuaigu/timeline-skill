@@ -59,6 +59,26 @@ def verify(timeline, config):
                     errors.append(f'topic.overview[{i}] 每项必须含非空 label 与 text 字符串')
             if len(overview) > 8:
                 warnings.append(f'topic.overview 条目过多（{len(overview)} 条，建议 3-6 条）')
+    rep = timeline.get('topic', {}).get('representative')
+    if rep is not None:
+        if not isinstance(rep, dict):
+            errors.append('topic.representative 必须是对象')
+        else:
+            if not isinstance(rep.get('label'), str) or not rep.get('label').strip():
+                errors.append('topic.representative 缺非空 label')
+            url = rep.get('url')
+            if not isinstance(url, str) or not url.startswith('http'):
+                errors.append(f'topic.representative.url 格式非法: {url}')
+            else:
+                host = urlparse(url).hostname
+                if not host or '.' not in host:
+                    errors.append(f'topic.representative.url 格式非法: {url}')
+            if rep.get('type') not in ('video', 'music'):
+                errors.append(f'topic.representative.type 必须为 video 或 music: {rep.get("type")}')
+            if rep.get('login') not in ('free', 'required'):
+                errors.append(f'topic.representative.login 必须为 free 或 required: {rep.get("login")}')
+            if 'remote' in rep and not isinstance(rep.get('remote'), bool):
+                errors.append('topic.representative.remote 必须为布尔值')
     if not timeline.get('groups'):
         errors.append('groups 为空')
 
