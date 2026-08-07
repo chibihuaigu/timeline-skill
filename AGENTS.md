@@ -1,28 +1,44 @@
 # AGENTS.md — timeline-skill 项目工作准则
 
-## 项目架构
+## 项目是什么
 
-- **`SKILL.md`**：Auto 模式执行手册（**唯一事实源**，所有逻辑规则的单一维护点）
-- **`MANUAL-MODE.md`**：Manual 模式差异说明（只写交互差异：3 个暂停点 + 中途切换）
-- **`skills-manual/SKILL.md`**：Manual 模式指针入口（引用主手册，禁止改写成完整手册）
-- **`scripts/`**：引擎（generate_html.py / verify.py / push_github.py，两模式共用）
-- **`templates/`**、**`references/`**、**`examples/`**、**`tests/`**：全局共享
-- 安装：`~/.config/opencode/skills/timeline-skill` → 主仓库（Auto）；`timeline-skill-manual` → `skills-manual` 目录（Manual 入口）
+通用时间轴生成器 AI Skill（Auto 全自动 + Manual 逐步确认双模式）。AI 写 `timeline.json` + `config.json` → `scripts/generate_html.py` 产出单文件 `index.html`。`SKILL.md` 是执行 AI 的唯一手册；本文件是**开发本仓库**的准则。
 
-## 双模式维护纪律（防止模式漂移）
+## 架构与"别乱动"清单
 
-1. **所有逻辑规则只在 `SKILL.md` 更新**（单一事实源）——改规则时不要动 `MANUAL-MODE.md` 和 `skills-manual/SKILL.md`
-2. **`MANUAL-MODE.md` 只允许写交互差异**（暂停点/切换规则/适用场景）——禁止复制或改写任何逻辑规则内容
-3. **`skills-manual/SKILL.md` 必须保持指针形式**（含"完整规则 ="引用行）——禁止改写成完整手册
-4. 改 `SKILL.md` 后跑 `python3 tests/run_all_tests.py`，`test_manual_mode.py` 会自动检查上述三条纪律是否被违反
-5. 新增/修改逻辑规则时，如果 Manual 模式需要配套的交互说明（如新增步骤需要暂停点），才更新 `MANUAL-MODE.md`，且只写"差异"
+- **`SKILL.md`**：Auto 模式执行手册，**唯一事实源**（所有逻辑规则的单一维护点）
+- **`MANUAL-MODE.md`**：只写交互差异（3 个暂停点 + 中途切换）——**禁止复制任何逻辑规则进来**
+- **`skills-manual/SKILL.md`**：Manual 指针入口——**必须保持指针形式（含"完整规则"引用行），禁止改写成完整手册**
+- **`templates/index_template.html`**：前端模板，执行 AI 不修改；**改它必须重新生成演示页面并 Playwright 实测**（数据占位符契约：`/*__TIMELINE_JSON__*/`、`/*__CONFIG_JSON__*/`，字符串替换注入）
+- **`references/`、`examples/`、`scripts/`、`tests/`**：全局共享；示例数据里出现的每个 `category` 必须都在 `examples/example-config.json` 的 `categories` 中（verify.py 会校验）
 
-## 测试
+## 关键命令（全部从仓库根目录运行）
 
-- 全量：`python3 tests/run_all_tests.py`（退出码 0=全过 / 1=有失败）
-- 权威说明：`tests/README.md`
+```bash
+python3 tests/run_all_tests.py                    # 全量测试（26 用例，秒级；0=全过 / 1=有失败）
+python3 -m unittest tests.test_verify -v          # 单文件跑法（test_generate_html / test_push_github / test_manual_mode 同理）
+python3 scripts/verify.py <timeline.json> <config.json>   # 数据校验；退出码 0=全过 / 1=错误 / 2=仅警告
+python3 scripts/generate_html.py <timeline.json> <config.json> -o <index.html>
+```
+
+- 数据校验命令中数据文件参数用**主题文件夹完整路径**（绝对路径最稳妥），不是相对仓库根的裸文件名
+- 修改 `scripts/` 或 `templates/` 后必跑全量测试；只改数据/文档时 verify.py 即可
+
+## 双模式维护纪律（防漂移，test_manual_mode.py 自动检查）
+
+1. 所有逻辑规则只在 `SKILL.md` 更新——改规则不动 `MANUAL-MODE.md` 和 `skills-manual/SKILL.md`
+2. `MANUAL-MODE.md` 只写交互差异（暂停点/切换规则）——禁止复制逻辑规则
+3. `skills-manual/SKILL.md` 必须保持指针形式
+4. 新增逻辑规则需要 Manual 配套交互时，才更新 `MANUAL-MODE.md`，且只写"差异"
+
+## 环境事实
+
+- 全局安装（符号链接，改代码立即生效）：`~/.config/opencode/skills/timeline-skill` → 本仓库；`~/.config/opencode/skills/timeline-skill-manual` → 本仓库 `skills-manual/`
+- `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
+- 测试权威说明：`tests/README.md`
 
 ## 协作纪律
 
-- 不主动 git commit/推送，用户确认后才提交
-- 修改 `templates/index_template.html` 后必须重新生成演示页面并实测
+- 不主动 git commit/推送，用户确认后才提交；不 amend、不 force-push
+- 每次改完自查：无未清理的调试文件/临时产物（演示截图等）
+- 数据模型契约（timeline.json 字段、sources level 0/1/2、time 三模式格式）以 `SKILL.md` 与 `examples/` 为准，改动必须同步手册、示例、verify.py 三方一致

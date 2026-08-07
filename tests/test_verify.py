@@ -13,7 +13,7 @@ def _tl(**over):
         'topic': {'title': 'T', 'subtitle': 'S'},
         'groups': [{'label': '2022年2月24日', 'events': [{
             'time': '凌晨', 'category': '军事', 'major': True,
-            'title': '事件A', 'content': '内容',
+            'title': '事件A', 'content': '内容[日期核验: 多源一致]',
             'sources': [{'url': 'https://e.com', 'name': '源', 'level': 1}]}]}],
         'stats': [{'key': 'k', 'label': 'L', 'value': 'v', 'sources': [{'url': 'https://e.com', 'name': '源'}]}],
     }
@@ -109,3 +109,51 @@ class TestVerify(unittest.TestCase):
         tl2['groups'][0]['label'] = '701年12月11日'
         r2 = verify(tl2, CFG)
         self.assertFalse(any('格式错误' in e for e in r2['errors']))
+
+    def test_disputed_without_both_sides_signal_warning(self):
+        # 标了 disputed 但 content 只有单方叙述 → 警告（验证2 发现：演示数据 3 条单方叙述 disputed）
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '某方发动打击，造成伤亡。'
+        ev['sources'] = [{'url': 'https://e.com', 'name': '甲', 'level': 1},
+                         {'url': 'https://e2.com', 'name': '乙', 'level': 1}]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('双方口径' in w for w in r['warnings']))
+
+    def test_disputed_with_both_sides_signal_ok(self):
+        # content 呈现双方口径（A 方称 X，B 方回应/否认）→ 无警告
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '甲称命中目标，乙方否认，双方口径不一。'
+        ev['sources'] = [{'url': 'https://e.com', 'name': '甲', 'level': 1},
+                         {'url': 'https://e2.com', 'name': '乙', 'level': 1}]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertFalse(any('双方口径' in w for w in r['warnings']))
+
+    def test_event_missing_date_verify_marker_warning(self):
+        # 事件模式 content 缺 [日期核验] 标注 → 警告（审查 P1-5 新增）
+        tl = _tl()
+        tl['groups'][0]['events'][0]['content'] = '没有核验标注的内容'
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('日期核验' in w for w in r['warnings']))
+
+    def test_topic_image_bad_url_error(self):
+        # topic.image 非 http 或无 host → 错误（审查 P1-6 新增）
+        tl = _tl()
+        tl['topic']['image'] = 'not-a-url'
+        r = verify(tl, CFG)
+        self.assertTrue(any('image' in e and 'URL' in e for e in r['errors']))
+
+    def test_config_order_invalid_warning(self):
+        # config.order 非法值 → 警告并按缺省方向处理（审查 P2-12 新增）
+        tl = _tl()
+        bad_cfg = dict(CFG)
+        bad_cfg['order'] = 'foo'
+        r = verify(tl, bad_cfg)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('order' in w and '非法' in w for w in r['warnings']))

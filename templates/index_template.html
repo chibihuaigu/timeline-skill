@@ -1260,11 +1260,11 @@
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 14px;
-            padding: 18px 20px;
+            padding: 20px 22px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             text-align: left;
             width: 100%;
             box-sizing: border-box;
@@ -1273,6 +1273,14 @@
             width: 72px;
             height: 72px;
             border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            flex-shrink: 0;
+        }
+        .bio-figure {
+            width: 96px;
+            height: 96px;
+            border-radius: 12px;
             object-fit: cover;
             border: 2px solid rgba(255, 255, 255, 0.5);
             flex-shrink: 0;
@@ -1290,8 +1298,9 @@
         .bio-text {
             flex: 1;
             min-width: 200px;
-            font-size: 13.5px;
-            line-height: 1.75;
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 500;
             color: rgba(255, 255, 255, 0.95);
         }
         .bio-badges {
@@ -1304,25 +1313,40 @@
             display: inline-flex;
             align-items: baseline;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
-            padding: 5px 14px;
-            font-size: 12px;
+            padding: 4px 12px;
+            font-size: 11px;
             color: rgba(255, 255, 255, 0.95);
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, border-color 0.2s;
         }
         .bio-badge:hover {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.3);
         }
         .bio-badge b {
-            font-size: 15px;
+            font-size: 14px;
             color: #fff;
         }
         .bio-badge em {
             font-style: normal;
             opacity: 0.85;
+        }
+        .bio-note-warn {
+            font-size: 11px;
+            opacity: 0.95;
+            margin-left: 2px;
+        }
+        .bio-extra {
+            display: none;
+            width: 100%;
+        }
+        .bio-extra.expanded {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
         .category-tag {
             display: inline-block;
@@ -2649,6 +2673,10 @@ function setSort(order, btn) {
 
         // 简介卡头像加载失败 → 首字圆形占位
         function bioAvatarFallback(img) {
+            if (img.classList.contains('bio-figure')) {
+                if (img.parentNode) img.parentNode.removeChild(img);
+                return;
+            }
             const initial = (img.getAttribute('alt') || '?').charAt(0);
             const span = document.createElement('span');
             span.className = 'bio-avatar bio-fallback';
@@ -3077,31 +3105,42 @@ function setSort(order, btn) {
         const mode = data.mode || 'event';
         const topic = data.topic || {};
 
-        // 人物/概念模式且有简介 → 渲染简介卡（人物模式带头像，概念模式仅文字+徽章）
-        if ((mode === 'person' || mode === 'concept') && topic.intro) {
-            const badges = stats.map((s, i) => {
+        // 有简介（三模式通用）→ 渲染简介卡（人物模式带头像，事件/概念模式纯文字+徽章）
+        if (topic.intro) {
+            const badgeItems = stats.map((s, i) => {
                 const srcJson = JSON.stringify(s.sources || []).replace(/"/g, '&quot;');
+                const warnIcon = s.note ? '<span class="bio-note-warn" title="多口径/争议说明">⚠️</span>' : '';
                 return `
                 <span class="bio-badge" id="stat-${i}" data-sources="${srcJson}" data-note="${s.note || ''}" onclick="showStatTip(this)">
-                    <b>${s.value}</b><em>${s.label}</em>
+                    <b>${s.value}</b><em>${s.label}</em>${warnIcon}
                 </span>`;
-            }).join('');
-            // 头像仅人物模式渲染：有可用图片显示真图，否则首字圆形占位；概念模式不渲染头像
-            const avatarHtml = mode === 'person'
-                ? (topic.image
-                    ? `<img class="bio-avatar" src="${topic.image}" alt="${topic.title}" onerror="bioAvatarFallback(this)">`
-                    : `<span class="bio-avatar bio-fallback">${(topic.title || '?').charAt(0)}</span>`)
-                : '';
+            });
+            // 徽章折叠与统计网格分支统一：超过 6 个时折叠，复用 toggleStatsExpand
+            let badgesHtml;
+            if (badgeItems.length > 6) {
+                badgesHtml = badgeItems.slice(0, 6).join('') +
+                    '<span class="bio-badge" id="statsToggle" onclick="toggleStatsExpand()">更多 ▾</span>' +
+                    `<span class="bio-extra" id="statsExtra">${badgeItems.slice(6).join('')}</span>`;
+            } else {
+                badgesHtml = badgeItems.join('');
+            }
+            // 图片样式按模式区分：person 用圆形头像（bio-avatar）；concept/event 用方形圆角主题图（bio-figure）
+            const avatarCls = mode === 'person' ? 'bio-avatar' : 'bio-figure';
+            const avatarHtml = topic.image
+                ? `<img class="${avatarCls}" src="${topic.image}" alt="${topic.title}" onerror="bioAvatarFallback(this)">`
+                : (mode === 'person'
+                    ? `<span class="bio-avatar bio-fallback">${(topic.title || '?').charAt(0)}</span>`
+                    : '');
             container.innerHTML = `
                 <div class="bio-card">
                     ${avatarHtml}
                     <div class="bio-text">${topic.intro}</div>
-                    <div class="bio-badges">${badges}</div>
+                    <div class="bio-badges">${badgesHtml}</div>
                 </div>`;
             return;
         }
 
-        // 事件模式（或无简介）→ 统计卡片网格（来源 ⓘ / 多口径 ⚠️ 图标置右上角）
+        // 无简介 → 统计卡片网格（来源 ⓘ / 多口径 ⚠️ 图标置右上角）
         const cards = stats.map((s, i) => {
             const srcJson = JSON.stringify(s.sources || []).replace(/"/g, '&quot;');
             const icons = [];

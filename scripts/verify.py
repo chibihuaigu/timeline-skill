@@ -29,6 +29,9 @@ def verify(timeline, config):
     errors, warnings = [], []
     mode = timeline.get('mode', 'event')
     order = config.get('order') or ('desc' if mode == 'event' else 'asc')
+    if order not in ('asc', 'desc'):
+        warnings.append(f'config.order 非法值: "{order}"（应为 asc/desc，已按缺省方向处理）')
+        order = 'desc' if mode == 'event' else 'asc'
     categories = config.get('categories', {})
 
     # 1. 必填字段
@@ -37,6 +40,14 @@ def verify(timeline, config):
             errors.append(f'timeline.json 缺少 {field}')
     if 'title' not in timeline.get('topic', {}):
         errors.append('topic 缺少 title')
+    intro = timeline.get('topic', {}).get('intro')
+    if intro is not None and (not isinstance(intro, str) or not intro.strip()):
+        errors.append('topic.intro 若存在必须为非空字符串')
+    image = timeline.get('topic', {}).get('image')
+    if image:
+        host = urlparse(image).hostname
+        if not str(image).startswith('http') or not host or '.' not in host:
+            errors.append(f'topic.image URL 格式非法: {image}')
     if not timeline.get('groups'):
         errors.append('groups 为空')
 
@@ -79,6 +90,12 @@ def verify(timeline, config):
 
             if ev.get('disputed') and len(sources) < 2:
                 errors.append(f'争议事件来源 <2: {ev.get("title", "?")[:30]}')
+            if ev.get('disputed'):
+                content = ev.get('content', '')
+                if not any(w in content for w in ('称', '回应', '否认', '声称', '质疑', '反驳', '双方', '口径', '各执', '未回应', '说法不一')):
+                    warnings.append(f'争议事件 content 未呈现双方口径（缺"称/回应/否认/双方"等信号词）: {ev.get("title", "?")[:30]}')
+            if mode == 'event' and '[日期核验' not in ev.get('content', ''):
+                warnings.append(f'事件模式 content 缺 [日期核验] 标注: {ev.get("title", "?")[:30]}')
 
             # 人物/概念模式：time 必须带年份（弱校验，WARN 级；年份可为 3-4 位，如公元 701 年）
             if mode != 'event' and ev.get('time') and not re.match(r'^\d{3,4}', str(ev.get('time'))):
