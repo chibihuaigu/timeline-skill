@@ -1445,6 +1445,10 @@
             box-shadow: 0 2px 12px var(--shadow);
             transition: box-shadow 0.2s ease;
         }
+        /* 错误态（数据缺失）时容器为空，不显示空边框卡 */
+        .topic-representative:empty {
+            display: none;
+        }
         [data-theme="dark"] .topic-representative {
             border-color: rgba(255, 255, 255, 0.1);
         }
