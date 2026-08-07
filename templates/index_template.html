@@ -4964,6 +4964,36 @@ function setSort(order, btn) {
     }
 
     /**
+     * 本主题代表作（topic.representative）：overview 下方的感官入口横条。
+     * login="required" 显示"需登录可看"；remote=true 显示"海外平台"——诚实标注。
+     * 无数据时容器隐藏，不影响布局。
+     */
+    function renderRepresentative() {
+        const container = document.getElementById('topicRepresentative');
+        if (!container) return;
+        const data = window.TIMELINE_DATA;
+        const rep = (data.topic && data.topic.representative) || null;
+        if (!rep || !rep.url) {
+            container.style.display = 'none';
+            return;
+        }
+        container.style.display = '';
+        let tags = '';
+        if (rep.login === 'required') {
+            tags += '<span class="topic-representative-tag">需登录可看</span>';
+        }
+        if (rep.remote) {
+            tags += '<span class="topic-representative-tag">海外平台</span>';
+        }
+        const playMark = rep.type === 'music' ? '🎵' : '▶';
+        container.innerHTML =
+            '<div class="topic-representative-title">本主题代表作</div>' +
+            '<a class="topic-representative-link" href="' + escapeHtml(rep.url) + '" target="_blank" rel="noopener">' +
+            playMark + ' ' + escapeHtml(rep.label || '') + tags +
+            '</a>';
+    }
+
+    /**
      * 筛选按钮动态生成（config.categories → 按钮，含色点；"全部"保留）
      */
     function renderFilters(config) {
@@ -5074,6 +5104,7 @@ function setSort(order, btn) {
         renderTimeline(data, config);
         renderStats(config);
         renderOverview();
+        renderRepresentative();
         renderFilters(config);
         updateHeader(data);
         console.log('[时间线] 初始化完成');
