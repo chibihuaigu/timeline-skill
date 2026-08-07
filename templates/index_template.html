@@ -1435,6 +1435,55 @@
             line-height: 1.6;
             color: var(--text-secondary);
         }
+        /* 本主题代表作（topic.representative）：overview 下方的感官入口横条 */
+        .topic-representative {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 10px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+            transition: box-shadow 0.2s ease;
+        }
+        [data-theme="dark"] .topic-representative {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .topic-representative:hover {
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+        .topic-representative-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .topic-representative-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .topic-representative-link:hover {
+            text-decoration: underline;
+        }
+        .topic-representative-tag {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+            padding: 0 6px;
+        }
+        [data-theme="dark"] .topic-representative-tag {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        /* 皮肤圆角适配 */
+        body.skin-kraft .topic-representative { border-radius: 8px; }
+        body.skin-newsprint .topic-representative { border-radius: 0; }
+        body.skin-neumorph .topic-representative { border-radius: 16px; }
         /* footer 底部留白给吸底 TOC 让位（toc-stuck 滚动到底时 fixed 贴底，避免遮挡链接） */
         @media (max-width: 768px) {
             .footer {
@@ -3876,6 +3925,9 @@
 
         <!-- 主题概览（topic.overview 渲染位） -->
         <div class="topic-overview" id="topicOverview"></div>
+
+        <!-- 本主题代表作（topic.representative 渲染位） -->
+        <div class="topic-representative" id="topicRepresentative"></div>
 
         <!-- 搜索与筛选工具栏 -->
         <div class="toolbar" id="mainToolbar">
