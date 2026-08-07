@@ -15,6 +15,13 @@
         "text": "3-6 条为宜，读者扫一眼即知主题全貌。"
       }
     ],
+    "representative": {
+      "type": "video",
+      "url": "https://www.bilibili.com/video/BV1xx411c7mD",
+      "label": "示例：主题代表视频（实际填写时按决策门实测）",
+      "login": "free",
+      "remote": false
+    },
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/330px-Black_hole_-_Messier_87_crop_max_res.jpg"
   },
   "groups": [

@@ -14,7 +14,14 @@
         "label": "阶段二示例",
         "text": "3-6 条为宜，读者扫一眼即知主题全貌。"
       }
-    ]
+    ],
+    "representative": {
+      "type": "video",
+      "url": "https://www.bilibili.com/video/BV1xx411c7mD",
+      "label": "示例：主题代表视频（实际填写时按决策门实测）",
+      "login": "free",
+      "remote": false
+    }
   },
   "groups": [
     {
