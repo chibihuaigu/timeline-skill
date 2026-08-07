@@ -78,25 +78,30 @@ def upload_htmltolink(filepath):
         files={'file': ('htmltolink-upload.zip', 'application/zip', buf.getvalue())},
     )
     _, resp = _http('POST', f'{BASE}/api/skill/deploy', data=body,
-                    headers={'Content-Type': content_type}, timeout=60)
+                    headers={'Content-Type': content_type})
     data = json.loads(resp)
     if not data.get('success'):
         raise RuntimeError(f'htmlto.link 部署失败: {data}')
+    if not data.get('shareUrl'):
+        raise RuntimeError('htmlto.link 响应缺少 shareUrl')
 
-    return {'url': data.get('shareUrl') or f'{BASE}/temp_{data.get("versionNo", "")}',
-            'expires_at': data.get('expiresAt')}
+    expires_at = data.get('expiresAt')
+    if not expires_at:
+        expires_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 86400))
+
+    return {'url': data['shareUrl'], 'expires_at': expires_at}
 
 
-def verify_link(url, title):
-    """实测链接可访问：HTTP 200 且页面含预期标题。失败返回 False。"""
+def verify_link(url):
+    """实测链接可访问：HTTP 200 且页面含时间轴特征标记（<!DOCTYPE html> + TIMELINE_DATA）。"""
     try:
         req = urllib.request.Request(url, method='GET',
                                      headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
             if resp.status != 200:
                 return False
-            html = resp.read(5000).decode('utf-8', 'ignore')
-            return title[:20] in html
+            html = resp.read().decode('utf-8', 'ignore')
+            return '<!DOCTYPE html>' in html and 'TIMELINE_DATA' in html
     except Exception:
         return False
 
@@ -134,7 +139,7 @@ def main(argv):
     try:
         result = upload_htmltolink(filepath)
         # 实测链接（防传坏文件）
-        if verify_link(result['url'], os.path.basename(filepath).rsplit('.', 1)[0]):
+        if verify_link(result['url']):
             links.append(result)
         else:
             failures.append('htmlto.link 上传成功但链接实测不可访问（可能被拦截/审核中），未展示')

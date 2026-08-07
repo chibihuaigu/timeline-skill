@@ -421,6 +421,8 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 
 ### 2.8.5 步骤 7.5：临时预览上传（可选，快速分享）
 
+**触发条件**：默认自动执行（生成完成后即上传）；**涉及敏感/隐私/未公开主题时，先询问用户再上传**（上传会把内容公开到第三方平台 24 小时）。
+
 生成 index.html 后运行（从 Skill 仓库根目录）：
 
 ```

@@ -43,7 +43,7 @@ class TestUploadHtmltolink(unittest.TestCase):
         calls = []
 
         def fake_urlopen(req, timeout=None):
-            calls.append((req.method, req.full_url, timeout))
+            calls.append((req.method, req.full_url, req.data, timeout))
             if req.full_url.endswith('/api/skill/deploy') and req.method == 'POST':
                 return FakeResponse(200, {'success': True, 'shareUrl': 'https://htmlto.link/temp_abc1234',
                                           'expiresAt': '2026-08-09T00:00:00.000Z',
@@ -56,9 +56,14 @@ class TestUploadHtmltolink(unittest.TestCase):
         self.assertEqual(result['url'], 'https://htmlto.link/temp_abc1234')
         self.assertIn('expires_at', result)
         self.assertGreaterEqual(len(calls), 1)
+        method, full_url, body, timeout = calls[0]
+        self.assertIsInstance(body, bytes)
+        self.assertIn(b'name="entry_file"', body)
+        self.assertIn(b'name="file"', body)
+        self.assertEqual(timeout, 15)
 
     def test_failure_retries_twice_then_gives_up(self):
-        """OSS STS 持续失败 → 重试 ≤2 次后放弃，抛异常。"""
+        """上传请求持续失败 → 重试 ≤2 次后放弃，抛异常。"""
         tmp, p = make_file()
         with mock.patch('urllib.request.urlopen', side_effect=OSError('net down')):
             with self.assertRaises(RuntimeError) as ctx:
@@ -72,7 +77,8 @@ class TestUploadHtmltolink(unittest.TestCase):
                 return FakeResponse(200, {'success': True, 'shareUrl': 'https://htmlto.link/temp_abc1234',
                                           'expiresAt': '2026-08-09T00:00:00.000Z',
                                           'versionNo': 1})
-            return FakeResponse(200, '<!DOCTYPE html><html><head><title>index</title></head></html>')
+            return FakeResponse(200, '<!DOCTYPE html><html><head><title>index</title></head>'
+                                     '<body><script>window.TIMELINE_DATA = {};</script></body></html>')
 
         tmp, p = make_file()
         with mock.patch('urllib.request.urlopen', side_effect=fake_urlopen):
