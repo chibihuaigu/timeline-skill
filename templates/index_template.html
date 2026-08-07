@@ -2775,7 +2775,14 @@
 
         body.skin-kraft .event-card { border-radius: 8px; }
         body.skin-kraft .toc { border-radius: 8px; }
-        body.skin-kraft .topic-overview { border-radius: 8px; }
+        body.skin-kraft .topic-overview,
+        body.skin-kraft .topic-representative {
+            background-color: var(--card-bg);
+            background-image: var(--kraft-card-fold), var(--kraft-card-grain), var(--kraft-card-fine);
+            background-blend-mode: multiply, multiply, multiply;
+            background-size: 300px 300px, 120px 120px, 160px 160px;
+            border-radius: 8px;
+        }
         body.skin-kraft .topic-representative { border-radius: 8px; }
         body.skin-kraft .toc-link { background: var(--card-bg); border-radius: 8px; }
         /* kraft：TOC 激活项 = 朱砂印章底米字（原版 .toc-link.active 带 !important，须同带） */
@@ -3087,7 +3094,16 @@
             border: 1px solid rgba(58, 52, 42, 0.5);
             border-radius: 0;
         }
-        body.skin-newsprint .topic-overview { border-radius: 0; }
+        body.skin-newsprint .topic-overview,
+        body.skin-newsprint .topic-representative {
+            background-color: #F3EDDB;
+            background-image: var(--news-card-fold), var(--news-card-grain), var(--news-card-fine);
+            background-blend-mode: multiply, multiply, multiply;
+            background-size: 300px 300px, 120px 120px, 160px 160px;
+            border: 1px solid rgba(58, 52, 42, 0.5);
+            border-radius: 0;
+            box-shadow: 0 1px 5px rgba(33, 29, 22, 0.10);
+        }
         body.skin-newsprint .topic-representative { border-radius: 0; }
         /* 吸底状态（toc-stuck）必须透明容器：皮肤背景特异性高于原版 .toc.toc-stuck，需显式还原 */
         body.skin-newsprint .toc.toc-stuck {
@@ -3586,7 +3602,14 @@
         html[data-theme="dark"] body.skin-neumorph .search-result-count { color: #96917F; }
 
         /* ===== 快速导航：平底 hover 凸起；toc-link 平 / hover 微凸 / active 凹入 ===== */
-        body.skin-neumorph .topic-overview { border-radius: 16px; }
+        body.skin-neumorph .topic-overview,
+        body.skin-neumorph .topic-representative {
+            background: #E9E6DF;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-raised);
+        }
+        body.skin-neumorph .topic-representative:hover { box-shadow: var(--shadow-raised-lg); }
         body.skin-neumorph .topic-representative { border-radius: 16px; }
         body.skin-neumorph .toc {
             background: #E9E6DF;
