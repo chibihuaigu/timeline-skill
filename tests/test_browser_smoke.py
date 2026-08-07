@@ -232,6 +232,54 @@ class TestBrowserSmoke(unittest.TestCase):
             import shutil
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_representative_renders_and_hides(self):
+        """有 representative 渲染横条；无数据时隐藏。"""
+        # 无 representative → 隐藏（SAMPLE_DATA 默认无）
+        page = self._new_page(self.url_normal)
+        rep = page.locator('#topicRepresentative')
+        self.assertEqual(rep.evaluate('el => getComputedStyle(el).display'), 'none')
+        page.close()
+        # 带 representative → 渲染链接 + 标注
+        data = json.loads(json.dumps(SAMPLE_DATA))
+        data['topic']['representative'] = {
+            'type': 'video', 'url': 'https://www.bilibili.com/video/BV1test',
+            'label': '正太扭腰舞蹈原视频', 'login': 'required', 'remote': True}
+        tmp, url = _build_page(data)
+        page2 = None
+        try:
+            page2 = self._new_page(url)
+            rep2 = page2.locator('#topicRepresentative')
+            self.assertNotEqual(rep2.evaluate('el => getComputedStyle(el).display'), 'none')
+            link = rep2.locator('.topic-representative-link')
+            self.assertEqual(link.get_attribute('href'), 'https://www.bilibili.com/video/BV1test')
+            self.assertIn('正太扭腰舞蹈原视频', link.text_content())
+            self.assertIn('需登录可看', rep2.text_content())
+            self.assertIn('海外平台', rep2.text_content())
+        finally:
+            if page2:
+                page2.close()
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_representative_music_uses_play_mark(self):
+        """music 类型使用 🎵 标记。"""
+        data = json.loads(json.dumps(SAMPLE_DATA))
+        data['topic']['representative'] = {
+            'type': 'music', 'url': 'https://music.163.com/song/1',
+            'label': '原曲', 'login': 'free'}
+        tmp, url = _build_page(data)
+        page = None
+        try:
+            page = self._new_page(url)
+            link = page.locator('#topicRepresentative .topic-representative-link')
+            self.assertIn('🎵', link.text_content())
+            self.assertNotIn('需登录可看', page.locator('#topicRepresentative').text_content())
+        finally:
+            if page:
+                page.close()
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_footer_button_not_covered(self):
         """footer 按钮不被吸底 TOC 遮挡（elementFromPoint 命中按钮本身）。"""
         page = self._new_page(self.url_normal)
