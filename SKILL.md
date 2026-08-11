@@ -449,13 +449,19 @@ python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
 - **默认跳过**，不主动推送；本步骤结束时告知用户"推送已跳过"。
 - 用户明确要求推送时：
   1. 询问目标仓库地址（`owner/repo` 格式）；
-  2. 引导用户提供 GitHub 个人访问令牌（令牌 = 访问 GitHub 的私人钥匙）。**令牌传递方式**：请用户把令牌粘贴到本对话（或用户在自己终端运行 `export GITHUB_TOKEN=你的令牌` 后告知"已设置"）；若用户在自己终端设置，**AI 必须确认自己的 bash 能读到**（`echo $GITHUB_TOKEN` 非空）——用户终端与 AI 终端可能是不同进程，读不到时请用户把令牌粘贴给 AI，由 AI 在会话内 `export` 后运行。令牌只用于本次推送，不写入任何文件、不写进代码、不打印。
-  3. 运行（从 Skill 仓库根目录，`--dir` 指向主题文件夹，见第 2 节"运行目录约定"）：
+  2. 引导用户提供 GitHub 个人访问令牌（令牌 = 访问 GitHub 的私人钥匙，需勾选 `repo` 写权限）。**令牌传递方式**：请用户把令牌粘贴到本对话（或用户在自己终端运行 `export GITHUB_TOKEN=你的令牌` 后告知"已设置"）。
+  3. **令牌必须与命令放同一条命令行执行**（实战教训，2026-08-08）：
      ```
-     python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
+     export GITHUB_TOKEN='你的令牌' && python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
      ```
-     （推送 timeline.json / config.json / index.html 三个文件，失败自动重试并在结束时列出失败项。）
-  4. 给用户分享链接。
+     ⚠️ **bash 命令之间环境变量不持久**——先 `export` 再另起一行运行，下一条命令里 `$GITHUB_TOKEN` 会是空的（静默认证失败，曾实发）。**禁止"会话内先 export 再单独运行"**。用户在自己终端设置的 token，AI 的 bash 读不到（不同进程），必须以"export && 命令"同条形式由 AI 执行。令牌只用于本次推送，不写入任何文件、不写进代码、不打印。
+  4. **仓库不存在时先创建**（`--repo owner/repo` 需已存在）：
+     ```
+     curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/user/repos -d '{"name":"<仓库名>","description":"<描述>","public":true}'
+     ```
+     ⚠️ GitHub API 一律用 `Authorization: Bearer` 头（`token` 头部分端点会 Bad credentials）。创建后可能有**瞬时限流**（Bad credentials/429）——等 60 秒重试一次，仍失败则如实报告（与步骤 7.5 同纪律，不无限重试）。
+  5. 运行推送（同第 3 步的"export && 命令"格式），推送 timeline.json / config.json / index.html 三个文件，失败自动重试并在结束时列出失败项。
+  6. 给用户分享链接。
 
 **报告格式：**
 ```

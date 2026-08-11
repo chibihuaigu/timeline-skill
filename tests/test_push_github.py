@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
-from push_github import push_files, _build_url
+from push_github import push_files, _build_url, main as push_github_main
 
 class TestPushGithub(unittest.TestCase):
     def setUp(self):
@@ -43,6 +43,17 @@ class TestPushGithub(unittest.TestCase):
         self.assertEqual(r['success'], [])
         self.assertEqual(len(r['failed']), 1)
         self.assertEqual(req.call_count, 6)  # 3 轮重试 ×（GET 探 sha + PUT）
+
+    def test_main_missing_token_exits(self):
+        """未设置 GITHUB_TOKEN 时 main 报错退出（退出码 1）。"""
+        import io
+        with mock.patch.dict('os.environ', {}, clear=True):
+            with mock.patch.object(sys, 'argv', ['push_github.py', '--repo', 'a/b', '--dir', '.']):
+                with mock.patch('sys.stderr', new_callable=io.StringIO) as err:
+                    with self.assertRaises(SystemExit) as ctx:
+                        push_github_main()
+        self.assertEqual(ctx.exception.code, 1)
+        self.assertIn('GITHUB_TOKEN', err.getvalue())
 
     @mock.patch('push_github._http_request')
     def test_push_existing_file_sends_sha(self, req):
