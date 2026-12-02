@@ -25,6 +25,7 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 
 - 数据校验命令中数据文件参数用**主题文件夹完整路径**（绝对路径最稳妥），不是相对仓库根的裸文件名
 - 修改 `scripts/` 或 `templates/` 后必跑全量测试；只改数据/文档时 verify.py 即可
+- **链接体检按需手动跑，不进测试套件**（2026-12 决定）：`check_links.py` 依赖外网，受限网络下会常年误报（维基/BBC/Britannica 不可达 ≠ 链接失效），把测试变成"狼来了"。需要时手动执行，或另做定期任务，不阻塞 `run_all_tests.py`
 
 ## 双模式维护纪律（防漂移，test_manual_mode.py 自动检查）
 
