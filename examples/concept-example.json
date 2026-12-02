@@ -7,22 +7,18 @@
     "intro": "相对论是爱因斯坦于20世纪初创立的两大时空理论：1905年狭义相对论统一了电动力学与力学，1915年广义相对论将引力解释为时空弯曲，1919年日全食观测证实光线偏折，奠定了现代物理学的基础。",
     "overview": [
       {
-        "label": "阶段一示例",
-        "text": "一句话概括该阶段/主线，如“萌芽 1905：狭义相对论诞生”。"
+        "label": "起源 1905",
+        "text": "狭义相对论统一电动力学与力学，时间与空间不再是绝对的。"
       },
       {
-        "label": "阶段二示例",
-        "text": "3-6 条为宜，读者扫一眼即知主题全貌。"
+        "label": "成熟 1915",
+        "text": "场方程完成，引力被解释为时空弯曲。"
+      },
+      {
+        "label": "验证 1919",
+        "text": "日全食观测确认星光偏折，理论获得决定性证据。"
       }
-    ],
-    "representative": {
-      "type": "video",
-      "url": "https://www.bilibili.com/video/BV1xx411c7mD",
-      "label": "示例：主题代表视频（实际填写时按决策门实测）",
-      "login": "free",
-      "remote": false
-    },
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/330px-Black_hole_-_Messier_87_crop_max_res.jpg"
+    ]
   },
   "groups": [
     {
