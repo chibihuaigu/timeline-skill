@@ -2214,6 +2214,10 @@
             padding: 6px 14px;
             border-radius: 20px;
         }
+        /* 数据未提供 stats[key=lastUpdated] 时 JS 会清空文本；空胶囊（含 ::before 圆点）不该占据版面 */
+        .update-time:empty {
+            display: none;
+        }
         .update-time::before {
             content: '';
             width: 8px;
@@ -2466,6 +2470,13 @@
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             font-family: inherit;
+        }
+        /* 窄屏避让：吸顶工具栏（top:0）与吸顶日期胶囊（top:var(--sticky-h)）会占满左侧竖向空间，
+           皮肤下拉若保持 fixed 必然遮挡其一；故窄屏改为随页面滚动（页面顶部外观不变，滚动时让位） */
+        @media (max-width: 1120px) {
+            .skin-select {
+                position: absolute;
+            }
         }
 
         /* ===== SKIN: kraft（牛皮纸）——body.skin-kraft 时启用 =====
