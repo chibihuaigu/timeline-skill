@@ -20,7 +20,8 @@ TEMPLATE = os.path.join(ROOT, 'templates', 'index_template.html')
 DEMOS = [
     ('spaceflight', 'spaceflight.json', 'spaceflight-config.json'),
     ('person', 'person.json', 'person-config.json'),
-    ('concept', 'meme.json', 'config.json'),
+    ('relativity', 'relativity.json', 'relativity-config.json'),
+    ('meme', 'meme.json', 'meme-config.json'),
 ]
 
 

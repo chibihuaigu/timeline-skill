@@ -10,7 +10,8 @@
 |---|---|---|
 | 事件 | [中国航天大事记](demo/spaceflight.html) | 14 个节点，来源以新华社/国家航天局/人民日报为主 |
 | 人物 | [钱学森](demo/person.html) | 按人生阶段分组，含一条「有争议」节点的双方口径 |
-| 概念 | [正太扭腰](demo/concept.html) | 一个网络梗从起源到沉淀的完整生命周期 |
+| 概念 | [相对论](demo/relativity.html) | 1905-2019，从时空革命到引力波与黑洞照片 |
+| 热点 | [正太扭腰](demo/meme.html) | 彩蛋：一个网络梗从起源到沉淀的完整生命周期 |
 
 示例页由引擎直接生成，改模板或示例数据后运行 `python3 scripts/build_demos.py` 重建；
 `tests/test_demos.py` 会检查 demo 是否过期（防馊）。
