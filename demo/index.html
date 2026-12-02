@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>timeline-skill 示例</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2c5282;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #2d3748;
+    --muted: #718096;
+    --border: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #16294a 0%, var(--primary) 55%, var(--primary-light) 100%);
+    color: #fff; border-radius: 16px; padding: 34px 28px; margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(30, 58, 95, .28);
+  }
+  header h1 { font-size: 25px; letter-spacing: .5px; margin-bottom: 8px; }
+  header p { font-size: 14px; opacity: .88; }
+  .grid { display: flex; flex-direction: column; gap: 14px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,58,95,.12); border-color: #c9d6e4; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .4px;
+    color: #fff; background: var(--primary); border-radius: 10px; padding: 2px 9px;
+    margin-bottom: 8px;
+  }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: var(--muted); }
+  .meta { font-size: 12px; color: #a0aec0; margin-top: 8px; }
+  footer { margin-top: 26px; font-size: 12px; color: var(--muted); text-align: center; }
+  footer a { color: var(--primary-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>timeline-skill 示例</h1>
+    <p>同一个引擎，三种模式。每个页面都是单文件 HTML，数据全部内嵌，可离线打开。</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="spaceflight.html">
+      <span class="tag">事件模式</span>
+      <h2>中国航天大事记</h2>
+      <p>1956-2026，14 个转折点，按日期倒序排列。来源以新华社、国家航天局、人民日报为主，可点开每条来源核对。</p>
+      <div class="meta">14 组 / 14 条事件 · 最新在前</div>
+    </a>
+
+    <a class="card" href="person.html">
+      <span class="tag">人物模式</span>
+      <h2>钱学森</h2>
+      <p>1911-2009，按人生阶段分组。含一条标注"有争议"的节点（麦卡锡时期调查），演示双方口径并列的写法。</p>
+      <div class="meta">3 组 / 8 条事件 · 从前往后</div>
+    </a>
+
+    <a class="card" href="concept.html">
+      <span class="tag">概念模式</span>
+      <h2>正太扭腰</h2>
+      <p>一个网络梗的完整生命周期：起源、绑定 BGM、模板化、争议、系列化。热搜类主题也能用同一套结构讲清楚。</p>
+      <div class="meta">5 组 / 8 条事件 · 从前往后</div>
+    </a>
+  </div>
+
+  <footer>
+    由 <a href="https://github.com/chibihuaigu/timeline-skill">timeline-skill</a> 生成 · 支持 5 套皮肤与深浅双主题，可在页面左上角切换
+  </footer>
+</div>
+</body>
+</html>
