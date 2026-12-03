@@ -1626,9 +1626,8 @@
             color: var(--text-secondary);
         }
 
-        .event-card.disputed {
-            border-left-color: var(--text-tertiary) !important;
-        }
+        /* 注：事件卡的边框色由分类（config.categories）决定，争议状态只由
+           「有争议」徽章表达 —— 不设 .event-card.disputed 样式，避免两个维度抢同一属性 */
 
         /* 存档链接提示 */
         .archive-hint {
@@ -3203,7 +3202,6 @@
             box-shadow: 0 1px 5px rgba(33, 29, 22, 0.10);
         }
         body.skin-newsprint .event-card:hover { box-shadow: 0 6px 18px rgba(33, 29, 22, 0.14); }
-        body.skin-newsprint .event-card.disputed { border-color: rgba(156, 59, 46, 0.55); }
         html[data-theme="dark"] body.skin-newsprint .event-card {
             background-color: #262119;
             background-image: var(--news-card-fiber), var(--news-card-grain), var(--news-card-fine);
@@ -3719,7 +3717,6 @@
             box-shadow: var(--shadow-raised);
         }
         body.skin-neumorph .event-card:hover { box-shadow: var(--shadow-raised-lg); }
-        body.skin-neumorph .event-card.disputed { border-color: rgba(138, 90, 51, 0.5); }
         body.skin-neumorph .event-card::before {
             background: #E9E6DF;
             border: 2px solid #C7C3B8;
