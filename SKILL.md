@@ -27,7 +27,7 @@ description: |
 | 主题画像 | `references/source-profiles.md` | 步骤 2：5 类主题的信源特征/典型坑/视角要求 |
 | 战争类完整参考 | `references/war-topic-reference.md` | 步骤 2-6：战争/冲突类的 10 级信源、星标 6 类、时区、多视角、写作细则 |
 | 数据示例 | `examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json` | 步骤 5：timeline.json 三模式 schema 范本 |
-| 配置示例 | `examples/example-config.json` | 步骤 2/5：config.json 范本 |
+| 配置示例 | `examples/example-config.json`（event/person）、`examples/concept-config.json`（concept，分支分类） | 步骤 2/5：config.json 范本 |
 | 引擎 | `scripts/generate_html.py`、`scripts/verify.py`、`scripts/push_github.py`、`scripts/check_links.py` | 步骤 6/7/8（check_links 为链接体检） |
 | 模板 | `templates/index_template.html` | 步骤 7：固定前端模板，AI 不修改 |
 
@@ -40,7 +40,7 @@ description: |
 | R3 | **中文引号禁用** | `content` 内一律用英文引号 `" "`，不用中文引号 `" "` 或直角引号 `「 」` |
 | R4 | **来源等级必标** | 每条 `sources` 项必带 `level`：`1`=一级权威（官方机构/国际通讯社/领域权威）、`2`=二级参考（主流媒体/可信参考）、`0`=内置知识（无 URL）；等级口径与 config.json 的 `source_levels` 一致 |
 | R5 | **每写完一个 group 立即落盘 timeline.json** | 断点续跑机制：中断后从已写到的最后日期续跑，无需额外进度文件 |
-| R6 | **类别必须都在 config.categories** | 每条事件的 `category` 必须是 config.json `categories` 的 key；新增类别先加进 config 再用 |
+| R6 | **类别必须都在 config.categories** | 每条事件的 `category` 必须是 config.json `categories` 的 key；新增类别先加进 config 再用；**分类维度必须与 groups 正交**（见步骤 5「分类维度选择」） |
 
 **R1 例外（仅两种，均须显式标注）：**
 
@@ -296,7 +296,22 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 ### 2.6 步骤 5：撰写
 
-按 schema 填写 timeline.json（schema 范本：`examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json`；config 范本：`examples/example-config.json`）。**topic.overview（主题概览）建议默认写**——它是全景预研成果的产品化：3-6 条阶段/主线（label+text），读者扫一眼即知主题全貌。建议在主题文件夹内操作（默认在当前工作目录下建主题文件夹，如 `~/Documents/俄乌战争/`），timeline.json / config.json / index.html 三个文件都在其中。
+按 schema 填写 timeline.json（schema 范本：`examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json`；config 范本：`examples/example-config.json`（event/person）、`examples/concept-config.json`（concept，分支分类））。**topic.overview（主题概览）建议默认写**——它是全景预研成果的产品化：3-6 条阶段/主线（label+text），读者扫一眼即知主题全貌。建议在主题文件夹内操作（默认在当前工作目录下建主题文件夹，如 `~/Documents/俄乌战争/`），timeline.json / config.json / index.html 三个文件都在其中。
+
+**分类维度选择（config.categories，R6 的展开）**
+
+1. **正交原则（硬性）**：分组（`groups`）已承担"时间"维度，分类必须承担**另一个**维度，不得与分组重复。重复等于把时间轴切两遍，筛选栏没有信息增量。
+2. **各模式默认维度**：
+
+   | 模式 | groups（时间） | categories（另一维度） |
+   |---|---|---|
+   | event | 日期 | **领域**：军事 / 外交 / 经济 / 人道 |
+   | person | 人生阶段 | **领域或角色**：学术 / 军事 / 社会 / 荣誉 |
+   | concept | 发展阶段 | **分支**：理论分支 / 技术路线 / 领域方向（如"狭义相对论 / 广义相对论"，多线主题筛选栏即分支导航） |
+
+3. **概念模式何时不用分支**：主题本身单线（只有 1 个分支）时，分支分类退化为一个按钮，无意义 → 改用研究性质（理论 / 实验 / 应用）。
+4. **`争议` 不作为分类**：模板对 `disputed: true` 事件已有独立样式（灰边框 + 「有争议」徽章），再设一个"争议"分类是把同一语义表达两遍，还会把"分支"维度污染成混合维度。**用 `disputed` 字段表达争议，不用 category。**
+5. **分类数量 2-6 个**：超过 6 个筛选栏会拥挤，且通常说明分类维度选得太细——考虑并入更大的分支。
 
 **timeline.json 要点：**
 

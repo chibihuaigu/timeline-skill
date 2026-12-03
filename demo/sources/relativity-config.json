@@ -1,14 +1,30 @@
 {
-  "update": { "mode": "manual" },
+  "update": {
+    "mode": "manual"
+  },
   "timezone": "UTC+8",
   "order": "asc",
   "source_levels": [
-    { "level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["britannica.com", "wikipedia.org", "ligo.caltech.edu", "cas.cn", "people.com.cn", "bbc.com"] },
-    { "level": 2, "desc": "主流媒体/可信参考", "sites": [] }
+    {
+      "level": 1,
+      "desc": "官方机构/国际通讯社/领域权威",
+      "sites": [
+        "britannica.com",
+        "wikipedia.org",
+        "ligo.caltech.edu",
+        "cas.cn",
+        "people.com.cn",
+        "bbc.com"
+      ]
+    },
+    {
+      "level": 2,
+      "desc": "主流媒体/可信参考",
+      "sites": []
+    }
   ],
   "categories": {
-    "理论": "#1e3a5f",
-    "检验": "#e67e22",
-    "争议": "#7f8c8d"
+    "狭义相对论": "#2980b9",
+    "广义相对论": "#8e44ad"
   }
 }
