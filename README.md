@@ -54,6 +54,7 @@
 | `SKILL.md` | 执行 AI 的唯一手册（所有逻辑规则的单一事实源） |
 | `MANUAL-MODE.md` | Manual 模式的交互差异说明 |
 | `INSTALL.md` | 安装、使用、常见问题 |
+| `CHANGELOG.md` | 版本更新日志（v1.1 起） |
 | `tests/README.md` | 测试运行与用例说明 |
 | `SKIN-GUIDE.md` | 皮肤系统开发规范（开发者向） |
 | `docs/superpowers/specs/` | 设计文档（历史快照，执行以 SKILL.md 为准） |

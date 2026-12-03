@@ -16,7 +16,7 @@
 ## 关键命令（全部从仓库根目录运行）
 
 ```bash
-python3 tests/run_all_tests.py                    # 全量测试（63 用例，秒级；0=全过 / 1=有失败）
+python3 tests/run_all_tests.py                    # 全量测试（65 用例，秒级；0=全过 / 1=有失败）
 python3 -m unittest tests.test_verify -v          # 单文件跑法（test_generate_html / test_push_github / test_manual_mode 同理）
 python3 scripts/verify.py <timeline.json> <config.json>   # 数据校验；退出码 0=全过 / 1=错误 / 2=仅警告
 python3 scripts/check_links.py <timeline.json>            # 链接体检（可达/反爬/连接失败/疑似失效 + 来源集中度）；1=有疑似失效需人工复核
