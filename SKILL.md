@@ -27,7 +27,7 @@ description: |
 | 主题画像 | `references/source-profiles.md` | 步骤 2：5 类主题的信源特征/典型坑/视角要求 |
 | 战争类完整参考 | `references/war-topic-reference.md` | 步骤 2-6：战争/冲突类的 10 级信源、星标 6 类、时区、多视角、写作细则 |
 | 数据示例 | `examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json` | 步骤 5：timeline.json 三模式 schema 范本 |
-| 配置示例 | `examples/example-config.json`（event/person）、`examples/concept-config.json`（concept，分支分类） | 步骤 2/5：config.json 范本 |
+| 配置示例 | `examples/example-config.json`（event）、`examples/person-config.json`（person）、`examples/concept-config.json`（concept，分支分类） | 步骤 2/5：config.json 范本 |
 | 引擎 | `scripts/generate_html.py`、`scripts/verify.py`、`scripts/push_github.py`、`scripts/check_links.py` | 步骤 6/7/8（check_links 为链接体检） |
 | 模板 | `templates/index_template.html` | 步骤 7：固定前端模板，AI 不修改 |
 
@@ -66,12 +66,12 @@ description: |
 | 7.5 | 临时预览上传（可选） | 临时预览链接 + 到期时间标注 | 【临时预览】报告 |
 | 8 | 可选推送 | 分享链接 | 链接或"已跳过" |
 
-**运行目录约定**：所有 `scripts/` 命令一律从 Skill 仓库根目录运行；数据文件参数写主题文件夹的完整路径（绝对路径最稳妥）。数据在 `~/Documents/俄乌战争/` 时，三条命令的写法为：
+**运行目录约定**：所有 `scripts/` 命令一律从 Skill 仓库根目录运行；数据文件参数写主题文件夹的完整路径（绝对路径最稳妥）。数据在 `~/Documents/中国航天大事记/` 时，三条命令的写法为：
 
 ```
-python3 scripts/verify.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json
-python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json -o ~/Documents/俄乌战争/index.html
-python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
+python3 scripts/verify.py ~/Documents/中国航天大事记/timeline.json ~/Documents/中国航天大事记/config.json
+python3 scripts/generate_html.py ~/Documents/中国航天大事记/timeline.json ~/Documents/中国航天大事记/config.json -o ~/Documents/中国航天大事记/index.html
+python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/中国航天大事记
 ```
 
 ### 2.1 步骤 0：能力探测
@@ -117,17 +117,17 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 1. **定位已有数据**：在定位目录（当前目录 → `~/timelines/`）查找已有 `timeline.json`；存在多个时列出供用户选择
 2. **主题匹配判定**（AI 语义判断，不只比字符串）：
-   - 标题精确匹配：如用户说"俄乌战争"、已有"俄乌战争" ✓
-   - **语义等价**：如"俄罗斯和乌克兰的仗" = "俄乌战争"；"爱因斯坦的事迹" = "爱因斯坦生平"；"那个打仗的东西"（结合上文）= 已有主题 ✓
-   - 范围/视角明显不同的（如"俄乌战争" vs "俄乌战争中的无人机战术"）→ **不视为同一主题**，走新建
+   - 标题精确匹配：如用户说"中国航天大事记"、已有"中国航天大事记" ✓
+   - **语义等价**：如"航天那些事儿" = "中国航天大事记"；"爱因斯坦的事迹" = "爱因斯坦生平"；"那个上天的事儿"（结合上文）= 已有主题 ✓
+   - 范围/视角明显不同的（如"中国航天大事记" vs "中国航天中的商业航天"）→ **不视为同一主题**，走新建
 3. **匹配到已有主题 → 询问用户**（不擅自决定）：
    ```
    【检测到已有时间线】
-   已有：俄乌战争（最后更新 2026.8.6，共 158 组 / 509 条事件）
+   已有：中国航天大事记（最后更新 2026.12.3，共 14 组 / 14 条事件）
    → 要【A. 续更】（推荐，只补新内容）还是【B. 重新创建】？
    ```
    - 用户选 A → 走第 4 节更新流程（U0-U4）
-   - 用户选 B → 正常新建；**旧文件保留不动**，新文件默认写入新文件夹（如 `俄乌战争-v2/`），仅当用户明确要求覆盖时才写入原文件夹
+   - 用户选 B → 正常新建；**旧文件保留不动**，新文件默认写入新文件夹（如 `中国航天大事记-v2/`），仅当用户明确要求覆盖时才写入原文件夹
    - 用户没明确说"更新"但主题重复时，**默认推荐续更**（大多数人意图是续更），但必须询问确认
 4. **未匹配** → 正常新建流程
 
@@ -137,7 +137,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 2. **按模式套标题惯例**（言简意赅，建议 ≤15 字）：
    - `person` 人物 → "XX生平"（如"钱学森生平"）
    - `concept` 概念 → "XX发展史"（如"相对论发展史"）
-   - `event` 事件 → 直接用规范名称（"俄乌战争""2026 世界杯大事记"）
+   - `event` 事件 → 直接用规范名称（"中国航天大事记""2026 世界杯大事记"）
 3. **规范要求**：书面语、不含口语词（"那个""弄个""啥的"）、不缩写歧义、人名用全名（"爱因斯坦"不用"爱因"）
 4. **拟定后作为"启动声明"展示**（不等待确认即继续执行，见执行哲学）；title 写入 timeline.json，subtitle 由 AI 拟（如"1911-2009 · 中国航天事业奠基人"）。**只有主题多义或关键参数无法从语境推断时才停下来问**（见下方"必须停下来问用户的情形"）
 
@@ -145,13 +145,13 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 | 项 | 取值 | 说明 |
 |---|---|---|
-| 主题名称 | 如"俄乌战争" | **AI 按上方规则提炼拟定，不是照抄用户原话** |
+| 主题名称 | 如"中国航天大事记" | **AI 按上方规则提炼拟定，不是照抄用户原话** |
 | 工作模式 | `event` / `person` / `concept` | event=事件时间轴（分组单位=日期）；person=单人生平（分组单位=人生阶段）；concept=概念/技术发展史（分组单位=发展阶段） |
 | 时间范围 | 起止时间或"至今" | — |
-| 空间/领域范围 | 如"乌克兰全境""全球科技界" | — |
+| 空间/领域范围 | 如"中国全境""全球科技界" | — |
 | 更新模式 | `daily`（追踪型）/ `manual`（一次性） | 战争、热点等持续演变的主题用 daily，写入 config.json `update.mode`；daily 主题的后续更新走本手册第 4 节 |
 | 时区 | 默认 UTC+8（北京时间） | 用户特殊要求才改，写入 config.json `timezone` |
-| 排序 | 默认 event=`desc`（最新在前）、person/concept=`asc`（从前往后） | 用户可改，写入 config.json `order` |
+| 排序 | **由用途决定**：`update.mode = daily`（追踪型，读者反复回来看新增）→ `desc` 最新在前；`= manual`（回顾型，一次性读完）→ `asc` 从前往后。显式 `config.order` 优先 | 写入 config.json `order`（省略则按上述推导）。**判据是"条目独立还是成叙事"，不是"模式"**——同为 event，"还在打的战争"要倒序，"已完结的航天史"要正序 |
 
 **产出：制作单作为"启动声明"展示 → 直接进入步骤 2（不等待确认，见执行哲学）。**
 
@@ -170,14 +170,14 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 **报告格式（制作单）：**
 ```
 【制作单】
-状态：新建（无已有数据）| 续更（已有：俄乌战争，最后更新 2026.8.6）
-主题名称：俄乌战争
+状态：新建（无已有数据）| 续更（已有：中国航天大事记，最后更新 2026.12.3）
+主题名称：中国航天大事记
 工作模式：event（事件时间轴）
-时间范围：2022.2.24 - 至今
-空间范围：乌克兰全境（含国际反应）
-更新模式：daily（追踪型）
+时间范围：1956.10.8 - 2024.6.25
+空间范围：中国大陆航天工程（含国际载荷合作）
+更新模式：manual（一次性·回顾型）
 时区：UTC+8
-排序：desc（最新在前）
+排序：asc（从前往后，由 update.mode=manual 推导）
 → 我按此理解开始制作；如需调整可随时打断我
 ```
 
@@ -196,7 +196,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 **口语输入提炼示例：**
 - 用户："帮我弄个爱因斯坦的" → 多义追问（生平 or 相对论）→ 用户答后拟"爱因斯坦生平"
-- 用户："做一下那个打仗的东西" → 追问"哪个战争？" → 用户答"俄乌" → 拟"俄乌战争"
+- 用户："搞一下那个上天的" → 追问"哪个？航天还是航空？无人民航也算吗？" → 用户答"就中国航天" → 拟"中国航天大事记"
 - 用户："搞个中国航天的大事记" → 范围模糊：拟"中国航天大事记"（event 模式），制作单确认默认范围（1956 年至今）与粒度
 
 ### 2.3 步骤 2：信源侦察
@@ -296,7 +296,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 
 ### 2.6 步骤 5：撰写
 
-按 schema 填写 timeline.json（schema 范本：`examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json`；config 范本：`examples/example-config.json`（event/person）、`examples/concept-config.json`（concept，分支分类））。**topic.overview（主题概览）建议默认写**——它是全景预研成果的产品化：3-6 条阶段/主线（label+text），读者扫一眼即知主题全貌。建议在主题文件夹内操作（默认在当前工作目录下建主题文件夹，如 `~/Documents/俄乌战争/`），timeline.json / config.json / index.html 三个文件都在其中。
+按 schema 填写 timeline.json（schema 范本：`examples/event-example.json`、`examples/person-example.json`、`examples/concept-example.json`；config 范本：`examples/example-config.json`（event）、`examples/person-config.json`（person）、`examples/concept-config.json`（concept，分支分类））。**topic.overview（主题概览）建议默认写**——它是全景预研成果的产品化：3-6 条阶段/主线（label+text），读者扫一眼即知主题全貌。建议在主题文件夹内操作（默认在当前工作目录下建主题文件夹，如 `~/Documents/中国航天大事记/`），timeline.json / config.json / index.html 三个文件都在其中。
 
 **分类维度选择（config.categories，R6 的展开）**
 
@@ -318,7 +318,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
 | 字段 | 要求 |
 |---|---|
 | `version` / `mode` | `"1.0"` / `event`、`person` 或 `concept`（mode 只存在于 timeline.json） |
-| `topic` | `title` + `subtitle`；可选 `intro`（**三模式通用**的简介文字：1-3 句话说明这是什么主题/时间线、范围与看点，用户打开页面一眼可懂；**可分段落（用空行分隔，页面按段渲染）**，建议 1-3 段：第一段是什么/第二段范围与看点。**分工纪律：intro 是"故事钩子"（是什么、为什么值得看），禁止在 intro 里列举阶段/主线（那是 overview 的职责）**——intro 写"本时间线按 N 个阶段梳理…"这类阶段列举就是与 overview 重复（实发案例：相对论 intro 曾列举 5 阶段与 overview 撞车）；无 intro 时页面只显示统计卡，故**建议默认写**）、`overview`（**三模式通用的"主题概览"数组**：3-6 条阶段/主线条目，每条 `{ label, text }`——label 为阶段名/主线名（如"成熟 1915-1916"），text 一句话概括该阶段/主线。**作用：让毫不相干的人先见森林再见树木**——把步骤 3 全景预研的成果沉淀进页面，展示在时间轴顶部。写 overview 时对照分组：每条 overview 应对应一个或多个分组阶段，读者扫一眼即知主题全貌）与 `image`（**三模式通用**的图片 URL，可选，获取规则见下方"图片获取规则"）。**subtitle 方向提示**：事件模式（默认 desc 最新在前）subtitle 末尾加 `· 最新在前`（如 `2022年2月24日 - 至今 · 最新在前`），避免用户误读方向；人物/概念模式（asc 从前往后）符合年表直觉，**不加**方向提示 |
+| `topic` | `title` + `subtitle`；可选 `intro`（**三模式通用**的简介文字：1-3 句话说明这是什么主题/时间线、范围与看点，用户打开页面一眼可懂；**可分段落（用空行分隔，页面按段渲染）**，建议 1-3 段：第一段是什么/第二段范围与看点。**分工纪律：intro 是"故事钩子"（是什么、为什么值得看），禁止在 intro 里列举阶段/主线（那是 overview 的职责）**——intro 写"本时间线按 N 个阶段梳理…"这类阶段列举就是与 overview 重复（实发案例：相对论 intro 曾列举 5 阶段与 overview 撞车）；无 intro 时页面只显示统计卡，故**建议默认写**）、`overview`（**三模式通用的"主题概览"数组**：3-6 条阶段/主线条目，每条 `{ label, text }`——label 为阶段名/主线名（如"成熟 1915-1916"），text 一句话概括该阶段/主线。**作用：让毫不相干的人先见森林再见树木**——把步骤 3 全景预研的成果沉淀进页面，展示在时间轴顶部。写 overview 时对照分组：每条 overview 应对应一个或多个分组阶段，读者扫一眼即知主题全貌）与 `image`（**三模式通用**的图片 URL，可选，获取规则见下方"图片获取规则"）。**subtitle 方向提示**：`order = desc`（最新在前）时 subtitle 末尾加 `· 最新在前`（如 `2022年2月24日 - 至今 · 最新在前`），避免用户误读方向；`order = asc` 符合年表直觉，**不加**方向提示 |
 | `topic.representative` | **三模式通用的"代表作"媒资入口（可选）**：`{ type: "video"\|"music", url, label, login: "free"\|"required", remote?: bool }`——读者"点开即懂"主题的感官入口（视频/音乐）。配不配由 AI 按"代表作决策门"判断（见步骤 5），冲突/时政类禁止；**交付的链接必须实测有效**（验证阶梯见步骤 5）；`login="required"` 或 `remote=true` 时页面自动标注"需登录可看"/"海外平台" |
 | `topic.image` | 按"图片获取规则"执行；来源须权威（维基百科条目主图 / 官方机构页），优先实测；**无法实测时保留并列入质量报告「未实测链接」**；拼接或虚构 URL 一律禁止（见"链接实测纪律"） |
 | `groups` | 事件模式分组 label="YYYY年M月D日"（R2）；人物=人生阶段（如"1955-2009 归国贡献"）；概念=发展阶段（如"成熟 1915"） |
@@ -427,12 +427,12 @@ stats N 条（均已带 sources）
 
 1. 运行（从 Skill 仓库根目录，数据文件带主题文件夹路径，见第 2 节"运行目录约定"）：
    ```
-   python3 scripts/verify.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json
+   python3 scripts/verify.py ~/Documents/中国航天大事记/timeline.json ~/Documents/中国航天大事记/config.json
    ```
    退出码：0=全过 / 1=有错误（必须修复后重跑）/ 2=仅警告（可继续，但每条警告要说明）。
 2. **链接体检**（推荐，尤其更新旧时间线时）：
    ```
-   python3 scripts/check_links.py ~/Documents/俄乌战争/timeline.json
+   python3 scripts/check_links.py ~/Documents/中国航天大事记/timeline.json
    ```
    输出「可达 / 反爬或限流 / 连接失败 / 疑似失效」四类 + **来源集中度**。疑似失效（退出码 1）要按「判死三步法」人工复核，**不得据此自动删链接**；结果并入质量报告「未实测链接」与「来源集中度」两栏。
 2. **全量单测**（仅"本次会话修改过 `scripts/` 或 `templates/`"时必跑；纯制作/更新数据时引擎代码未变，可跳过）：
@@ -446,17 +446,17 @@ stats N 条（均已带 sources）
 **报告格式（质量报告，固定格式）：**
 ```
 【质量报告】
-主题：俄乌战争（event）
+主题：中国航天大事记（event）
 规模：N 组 / N 条事件 / 星标 N 条
-时间覆盖：2022.2.24 - 2026.8.6
+时间覆盖：1956.10.8 - 2024.6.25
 覆盖率：覆盖 X 个期段 / 共 Y 个期段（未覆盖：...）
-  期段口径：事件模式按"有事件的天数 / 时间跨度总天数"（如 158 组 / 160 天 = 98.8%）；人物/概念按"有事件的阶段数 / 总阶段数"；无法分期的主题写"—（不适用）"
+  期段口径：事件模式按"有事件的天数 / 时间跨度总天数"（如按年计事件：68 年跨度内 5 个有事件年份 = 5 / 69 = 7%，不代表缺失，需结合主题性质解读）；人物/概念按"有事件的阶段数 / 总阶段数"；无法分期的主题写"—（不适用）"
 信源分级（供审阅）：等级 1 = ...（站点：...）| 等级 2 = ... | 立场媒体 = ... | 黑名单 = ...
 节点清单（供审阅）：共 N 个节点（详见下方或附件）
 问题清单：
   - [错误] 事件"..."缺来源
   - [警告] 分组顺序与 order 不符
-来源多样性：国际中立 X% / 冲突各方 X% / 大国外交 X% / 人道组织 X% / 研究机构 X%
+来源多样性：官方机构 X% / 主流媒体 X% / 研究机构 X% / 其他 X%（按主题定制归属类别，如战争类用"冲突各方/国际中立"）
   计算口径：按事件条数统计各事件 sources 的域名归属类别（每事件以 level 最高的来源计 1 次），占比保留整数；无法归属的计"其他"并列出
   （单一视角 >60% 时标注：视角偏移风险）
 主题概览：已写（N 条阶段/主线）/ 未写（原因：...）
@@ -473,7 +473,7 @@ stats N 条（均已带 sources）
 
 运行（从 Skill 仓库根目录，见第 2 节"运行目录约定"）：
 ```
-python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Documents/俄乌战争/config.json -o ~/Documents/俄乌战争/index.html
+python3 scripts/generate_html.py ~/Documents/中国航天大事记/timeline.json ~/Documents/中国航天大事记/config.json -o ~/Documents/中国航天大事记/index.html
 ```
 （默认模板 `templates/index_template.html`，AI 不修改模板；产出单文件 HTML，数据全内嵌。）
 
@@ -481,7 +481,7 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 
 **报告格式：**
 ```
-生成完成：/Users/xxx/俄乌战争/index.html（N 组 / N 条事件）
+生成完成：/Users/xxx/中国航天大事记/index.html（N 组 / N 条事件）
 双击即可在浏览器查看；分享时只发这一个文件。
 ```
 
@@ -492,7 +492,7 @@ python3 scripts/generate_html.py ~/Documents/俄乌战争/timeline.json ~/Docume
 生成 index.html 后运行（从 Skill 仓库根目录）：
 
 ```
-python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
+python3 scripts/preview_upload.py ~/Documents/中国航天大事记/index.html
 ```
 
 - 自动上传平台：**htmlto.link**（国内可达，游客链接保留 24 小时，免登录 API）
@@ -518,7 +518,7 @@ python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
   2. 引导用户提供 GitHub 个人访问令牌（令牌 = 访问 GitHub 的私人钥匙，需勾选 `repo` 写权限）。**令牌传递方式**：请用户把令牌粘贴到本对话（或用户在自己终端运行 `export GITHUB_TOKEN=你的令牌` 后告知"已设置"）。
   3. **令牌必须与命令放同一条命令行执行**（实战教训，2026-08-08）：
      ```
-     export GITHUB_TOKEN='你的令牌' && python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/俄乌战争
+     export GITHUB_TOKEN='你的令牌' && python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/中国航天大事记
      ```
      ⚠️ **bash 命令之间环境变量不持久**——先 `export` 再另起一行运行，下一条命令里 `$GITHUB_TOKEN` 会是空的（静默认证失败，曾实发）。**禁止"会话内先 export 再单独运行"**。用户在自己终端设置的 token，AI 的 bash 读不到（不同进程），必须以"export && 命令"同条形式由 AI 执行。令牌只用于本次推送，不写入任何文件、不写进代码、不打印。
   4. **仓库不存在时先创建**（`--repo owner/repo` 需已存在）：
@@ -543,7 +543,7 @@ python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
 5. 中文引号禁用（content 内用英文引号，沿用原项目规则）
 6. 无编造（无来源不写；URL 必须来自真实搜索结果，不自己拼；"访问失败 ≠ 链接失效"，判死需多证据 + 人工确认；**"未实测 ≠ 弃用"** —— 网络受限导致无法实测时，权威来源照常写入并列入质量报告「未实测链接」，不得改用更弱的可达来源）；**来源集中度自查**：不同 URL 数 vs 引用总数，"N 条事件共用同一 URL" 不算多源
 7. 类别都在 config 里
-8. 分组顺序正确（按 config.order：事件模式默认最新在前，人物/概念默认从前往后）
+8. 分组顺序正确（按 config.order；未显式设置时由 `update.mode` 推导：`daily` → desc 最新在前，`manual` → asc 从前往后；判据是"条目独立 vs 成叙事"，不按模式一刀切）
 9. 统计卡片值有出处（stats.sources 必填，verify.py 校验；note 为多口径说明可选，**禁止写普通补充说明**）
 10. 敏感数字多口径标注；争议事件两边都记录并标 `disputed: true`（verify.py 校验 disputed 事件 sources ≥2）
 11. 配图审核（配了图才检查）：决策门与来源审核清单全部通过——图 URL 来自权威来源、代表性成立、无立场问题；**实测优先**，无法实测的权威来源须列入报告「未实测链接」；**未配图的主题在质量报告中说明原因**（如"冲突类默认不配"、"无公认代表性图"）
@@ -556,7 +556,7 @@ python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
 适用：config.json `update.mode = "daily"`（追踪型）或用户要求补充/更新已有时间线。
 
 **用户如何触发更新（对话示例）：**
-- "更新俄乌战争时间线" / "续更一下 X" / "把 X 最近几天的事件补上" / "X 今天有什么新进展，加进时间线"
+- "更新中国航天大事记时间线" / "续更一下 X" / "把 X 最近几天的事件补上" / "X 今天有什么新进展，加进时间线"
 - AI 收到后按下方流程响应，**不要从步骤 0 重来**（模式/信源分级都在 config.json 里）
 
 **AI 响应流程（更新专用）：**
@@ -577,7 +577,7 @@ python3 scripts/preview_upload.py ~/Documents/俄乌战争/index.html
 新增：3 组 / 7 条事件（含 1 条星标、1 条争议）
 最后日期：2026.8.6
 verify：通过（0 ERROR）
-已重新生成 index.html（路径：~/Documents/俄乌战争/index.html）
+已重新生成 index.html（路径：~/Documents/中国航天大事记/index.html）
 → 需要推送到 GitHub 吗？（默认跳过）
 ```
 

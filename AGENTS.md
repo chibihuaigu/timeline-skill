@@ -11,7 +11,7 @@
 - **`skills-manual/SKILL.md`**：Manual 指针入口——**必须保持指针形式（含"完整规则"引用行），禁止改写成完整手册**
 - **`templates/index_template.html`**：前端模板，执行 AI 不修改；**改它必须重新生成演示页面并 Playwright 实测**（数据占位符契约：`/*__TIMELINE_JSON__*/`、`/*__CONFIG_JSON__*/`，字符串替换注入）
 - **`demo/`**：仓库门面（示例页），由 `scripts/build_demos.py` 从 `demo/sources/*.json` 生成；**手改生成的 html 会被 `test_demos.py` 判为过期**，改数据或模板后必须重建。`demo/index.html` 是手写导航页，不受生成器覆盖
-- **`references/`、`examples/`、`scripts/`、`tests/`**：全局共享；示例数据里出现的每个 `category` 必须在其对应 config 的 `categories` 中（event/person → `examples/example-config.json`；concept → `examples/concept-config.json`，按分支分类）。`demo/sources/` 同理（各 demo 自带 config）
+- **`references/`、`examples/`、`scripts/`、`tests/`**：全局共享；示例数据里出现的每个 `category` 必须在其对应 config 的 `categories` 中（event → `examples/example-config.json`；person → `examples/person-config.json`；concept → `examples/concept-config.json`，按分支分类）。`demo/sources/` 同理（各 demo 自带 config）
 
 ## 关键命令（全部从仓库根目录运行）
 
