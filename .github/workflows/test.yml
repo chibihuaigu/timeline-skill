@@ -28,7 +28,7 @@ jobs:
 
       - name: 读取 Playwright 版本（作缓存键）
         id: pw
-        run: echo "version=$(python -c 'import playwright; print(playwright.__version__)')" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(pip show playwright | awk '/^Version:/ {print $2}')" >> "$GITHUB_OUTPUT"
 
       - name: 缓存 Chromium
         uses: actions/cache@v4
