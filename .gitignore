@@ -16,3 +16,4 @@ screenshots/
 # 开发流程内部文件（不入库）
 .superpowers/
 docs/superpowers/plans/
+test.log
