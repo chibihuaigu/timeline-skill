@@ -18,16 +18,19 @@ python3 tests/run_all_tests.py                    # 数据层测试（无需任�
 | 0 | 全部通过 |
 | 1 | 存在失败/错误，**必须修复后重跑** |
 
-## 覆盖范围（当前 39 个用例）
+## 覆盖范围（当前 63 个用例）
 
 | 文件 | 覆盖 | 用例数 |
 |---|---|---|
 | `test_helpers.py` | 夹具加载帮助函数 | 1 |
 | `test_generate_html.py` | 数据注入、`</script>` 转义、排序方向、order 缺省 | 4 |
-| `test_verify.py` | 结构/来源等级/日期格式/类别/stats 出处/disputed 来源数/顺序检查/知识来源/3 位年份 | 18 |
-| `test_push_github.py` | GitHub API 推送（mock，不真连网）：URL 构造、成功、重试、带 sha | 5 |
+| `test_verify.py` | 结构/来源等级/日期格式/类别/stats 出处/disputed 来源数/顺序检查/知识来源/3 位年份 | 20 |
+| `test_push_github.py` | GitHub API 推送（mock，不真连网）：URL 构造、成功、重试、带 sha、token 缺失 | 6 |
+| `test_preview_upload.py` | 临时预览上传（mock）：请求构造、重试、verify_link 特征标记、到期时间回退 | 4 |
 | `test_manual_mode.py` | 双模式防漂移：Manual 入口指针形式、差异文件含 3 暂停点、差异文件不含逻辑规则 | 3 |
-| `test_browser_smoke.py` | **浏览器冒烟（Playwright）**：页面渲染、XSS 转义、modal 可见性、筛选栏吸顶时机、吸底 TOC 透明、皮肤切换、分享图标、footer 按钮不被遮挡 | 8 |
+| `test_browser_smoke.py` | **浏览器冒烟（Playwright）**：页面渲染、XSS 转义、modal 可见性、筛选栏吸顶时机、吸底 TOC 透明、皮肤切换、分享图标、footer 按钮不被遮挡 | 11 |
+| `test_demos.py` | demo 防馊：文件存在、与当前模板逐字一致、示例数据过 verify | 3 |
+| `test_check_links.py` | 链接体检分类（2xx/403/404/超时）、URL 提取与去重计数、疑似失效换 UA 复核、中文 URL 编码 | 11 |
 
 ## 浏览器冒烟测试（test_browser_smoke.py）
 
