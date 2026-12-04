@@ -41,6 +41,29 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
 - 测试权威说明：`tests/README.md`
 
+## 交接（2026-12-04，v1.1.0）
+
+**当前状态**：`v1.1.0` 已打 annotated tag 并推送；CI（push/PR 自动跑 65 例）为绿；示例页在线：
+`https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
+
+**下一步（唯一大件，用户已同意延后）：网页版 P0**
+目标：手机浏览器可用、不依赖本机 Python、用户自填 Key（BYOK）。
+已定方案（尚未写设计文档、代码 0 行）：
+- 位置：本仓库新建 `web/`，现有 Skill 零改动、一键安装不受影响
+- 部署：Vercel（Root 设 `web`）；Docker 仅构建 `web`
+- 模型：仅 OpenAI 兼容（抄 Vercel AI SDK 的 `openai-compatible` 包），用户填 Base URL + Key + Model
+- 搜索：内置 Tavily / Exa / Serper / Brave，**全部 REST 直调**（Tavily·Exa 用 Bearer，Serper 用 `X-API-KEY`，Brave 用 `X-Subscription-Token`）；Key 存 localStorage
+- 引擎移植：`generate_html.py`（占位符替换 + 排序）与 `verify.py` 改写为 TS，模板仍用 `templates/index_template.html`
+- 已知取舍：不要引 4 家 SDK；代理层放 Edge Route 解决 CORS 与 Key 泄露
+
+**环境坑（会重复遇到）**
+- 推 GitHub 偶发 `Error in the HTTP2 framing layer` 或 75s 超时 → 用 `git -c http.version=HTTP/1.1 push origin main`；不要永久改 `http.version`
+- README 里指向 demo 的链接**必须写 Pages 绝对地址**：相对路径在 github.com 上打开的是源码视图，用户会以为"没部署"
+- 改 `templates/` 或 `demo/sources/` 后必须 `python3 scripts/build_demos.py`，否则 `test_demos.py` 判过期
+- `check_links.py` 按需手动跑，不进测试（受限网络会常年误报，决策见上）
+
+**验收口径**：`python3 tests/run_all_tests.py` 65 例全过；三份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+
 ## 协作纪律
 
 - 不主动 git commit/推送，用户确认后才提交；不 amend、不 force-push
