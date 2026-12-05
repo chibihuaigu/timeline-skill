@@ -41,10 +41,12 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
 - 测试权威说明：`tests/README.md`
 
-## 交接（2026-12-05，v1.3.0）
+## 交接（2026-12-05，v1.3.1）
 
-**当前状态**：v1.3.0 已提交（`f2e3d70`）、打 annotated tag 并推送；本地 136 例通过；示例页已部署：
+**当前状态**：v1.3.1 补丁已发布（annotated tag）；v1.3.0 在 `f2e3d70`；本地 136 例通过；示例页已部署：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
+
+**v1.3.1 内容**：发布流程补丁——`test_release_consistency.py`（版本号 / 测试数 / CI 标签 / 发布清单四项一致性）、CI 步骤名去掉写死测试数、`AGENTS.md` 发布检查清单。无用户可见行为变化。
 
 **v1.3.0 内容**：`sources.viewpoint` / `sources.upstream` 可选字段；质量报告拆成“来源类型 / 视角多样性 / 来源独立性”；verify 增加视角/上游警告；搜索深度改为“质量门槛 + 风险分层 + 搜索账本”。
 
