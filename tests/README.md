@@ -18,7 +18,7 @@ python3 tests/run_all_tests.py                    # 数据层测试（无需任�
 | 0 | 全部通过 |
 | 1 | 存在失败/错误，**必须修复后重跑** |
 
-## 覆盖范围（当前 132 个用例）
+## 覆盖范围（当前 136 个用例）
 
 | 文件 | 覆盖 | 用例数 |
 |---|---|---|
@@ -32,6 +32,7 @@ python3 tests/run_all_tests.py                    # 数据层测试（无需任�
 | `test_demos.py` | demo 防馊：文件存在、与当前模板逐字一致、demo/index 与源数据一致、示例数据过 verify（0 错误 0 警告） | 4 |
 | `test_check_links.py` | 链接体检分类（2xx/403/404/超时）、URL 提取与去重计数、疑似失效换 UA 复核、中文 URL 编码 | 11 |
 | `test_demo_index.py` | demo 导航页离线检查：本地链接存在、每份 demo 都有入口 | 2 |
+| `test_release_consistency.py` | 发布一致性：版本号、测试数、CI 标签、发布清单 | 4 |
 
 ## 浏览器冒烟测试（test_browser_smoke.py）
 

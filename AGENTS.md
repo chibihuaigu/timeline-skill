@@ -16,7 +16,7 @@
 ## 关键命令（全部从仓库根目录运行）
 
 ```bash
-python3 tests/run_all_tests.py                    # 全量测试（65 用例，秒级；0=全过 / 1=有失败）
+python3 tests/run_all_tests.py                    # 全量测试（秒级；0=全过 / 1=有失败）
 python3 -m unittest tests.test_verify -v          # 单文件跑法（test_generate_html / test_push_github / test_manual_mode 同理）
 python3 scripts/verify.py <timeline.json> <config.json>   # 数据校验；退出码 0=全过 / 1=错误 / 2=仅警告
 python3 scripts/check_links.py <timeline.json>            # 链接体检（可达/反爬/连接失败/疑似失效 + 来源集中度）；1=有疑似失效需人工复核
@@ -43,7 +43,7 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 
 ## 交接（2026-12-05，v1.3.0）
 
-**当前状态**：v1.3.0 已提交（`f2e3d70`）、打 annotated tag 并推送；本地 132 例通过；示例页已部署：
+**当前状态**：v1.3.0 已提交（`f2e3d70`）、打 annotated tag 并推送；本地 136 例通过；示例页已部署：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
 **v1.3.0 内容**：`sources.viewpoint` / `sources.upstream` 可选字段；质量报告拆成“来源类型 / 视角多样性 / 来源独立性”；verify 增加视角/上游警告；搜索深度改为“质量门槛 + 风险分层 + 搜索账本”。
@@ -81,11 +81,22 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 
 **环境坑（会重复遇到）**
 - 推 GitHub 偶发 `Error in the HTTP2 framing layer` 或 75s 超时 → 用 `git -c http.version=HTTP/1.1 push origin main`；不要永久改 `http.version`
+- 若 `github.com` 解析到不可达 IP（本次为 `20.247.166.64`）而 `api.github.com` 正常：用 `git -c http.curloptResolve=github.com:443:<可用IP> push`；本次可用 `140.82.114.3` / `140.82.116.3` / `140.82.113.4`，`140.82.112.3` 的 receive-pack 会卡
 - README 里指向 demo 的链接**必须写 Pages 绝对地址**：相对路径在 github.com 上打开的是源码视图，用户会以为"没部署"
 - 改 `templates/` 或 `demo/sources/` 后必须 `python3 scripts/build_demos.py`，否则 `test_demos.py` 判过期
 - `check_links.py` 按需手动跑，不进测试（受限网络会常年误报，决策见上）
 
-**验收口径**：`.venv/bin/python tests/run_all_tests.py` 132 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+**验收口径**：`.venv/bin/python tests/run_all_tests.py` 136 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+
+## 发布检查（v1.3.0 起）
+
+1. `.venv/bin/python tests/run_all_tests.py` 全绿（含 `test_release_consistency`）
+2. 改模板/demo 数据后跑 `python3 scripts/build_demos.py`
+3. `git diff --check` 干净
+4. 版本三处一致（`SKILL.md` / `skills-manual/SKILL.md` / `CHANGELOG.md`）——`test_release_consistency` 自动查
+5. 测试数三处一致（`tests/README.md` / `INSTALL.md` / `AGENTS.md`）——同上
+6. CI 步骤名不带写死测试数——同上
+7. 所有 chore 提交完再打 tag；tag 后不再补代码，除非另发补丁
 
 ## 协作纪律
 
