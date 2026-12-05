@@ -5,6 +5,7 @@
 ## 未发布
 
 - README / INSTALL 新增「把这句话发给你的 AI」安装引导：代码块一键复制 + 适用工具说明
+- 新增 MIT `LICENSE`；README 增加 License 与 version 徽章
 
 ## v1.3.1 — 2026-12-05
 

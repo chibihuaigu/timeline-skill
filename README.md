@@ -1,6 +1,8 @@
 # timeline-skill
 
 [![tests](https://github.com/chibihuaigu/timeline-skill/actions/workflows/test.yml/badge.svg)](https://github.com/chibihuaigu/timeline-skill/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![version](https://img.shields.io/github/v/tag/chibihuaigu/timeline-skill?label=version)](https://github.com/chibihuaigu/timeline-skill/tags)
 
 通用时间轴生成器 AI Skill：任何主题（事件/人物/概念）一键生成里程碑时间轴，本地单文件 HTML，可分享可更新。
 
