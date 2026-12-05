@@ -43,7 +43,7 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 
 ## 交接（2026-12-05，v1.3.0）
 
-**当前状态**：v1.3.0 规则修订已完成，**未提交、未打 tag**；本地 132 例通过；示例页已部署：
+**当前状态**：v1.3.0 已提交（`f2e3d70`）、打 annotated tag 并推送；本地 132 例通过；示例页已部署：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
 **v1.3.0 内容**：`sources.viewpoint` / `sources.upstream` 可选字段；质量报告拆成“来源类型 / 视角多样性 / 来源独立性”；verify 增加视角/上游警告；搜索深度改为“质量门槛 + 风险分层 + 搜索账本”。
