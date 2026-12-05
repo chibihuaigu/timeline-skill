@@ -149,7 +149,9 @@
             {
               "url": "https://www.britannica.com/science/general-relativity",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             },
             {
               "url": "https://en.wikipedia.org/wiki/General_relativity",
@@ -172,17 +174,23 @@
             {
               "url": "https://en.wikipedia.org/wiki/General_relativity_priority_dispute",
               "name": "维基百科（优先权之争专题条目）",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Wikipedia"
             },
             {
               "url": "https://www.britannica.com/science/general-relativity",
               "name": "大英百科全书（广义相对论条目）",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             },
             {
               "url": "https://www.bbc.com/news/science-environment-48369980",
               "name": "BBC（爱丁顿验证报道）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "international",
+              "upstream": "BBC"
             }
           ],
           "tags": []
@@ -234,7 +242,9 @@
             {
               "url": "https://www.bbc.com/news/science-environment-48369980",
               "name": "BBC（爱丁顿验证报道）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "international",
+              "upstream": "BBC"
             }
           ],
           "tags": [

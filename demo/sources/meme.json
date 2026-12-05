@@ -74,7 +74,9 @@
             {
               "url": "https://tech.china.com/articles/20260729/202607291928708.html",
               "name": "中华网（正太扭腰梗介绍）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "independent",
+              "upstream": "中华网"
             }
           ],
           "tags": [
@@ -97,7 +99,9 @@
             {
               "url": "https://tech.china.com/articles/20260729/202607291928708.html",
               "name": "中华网（正太扭腰梗介绍）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "independent",
+              "upstream": "中华网"
             },
             {
               "url": "https://cj.sina.cn/articles/view/7879776730/1d5abd9da06803qgd0",
@@ -126,7 +130,9 @@
             {
               "url": "https://tech.china.com/articles/20260729/202607291928708.html",
               "name": "中华网（正太扭腰梗介绍）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "independent",
+              "upstream": "中华网"
             }
           ],
           "tags": [
@@ -194,12 +200,16 @@
             {
               "url": "https://tech.china.com/articles/20260729/202607291928708.html",
               "name": "中华网（记录擦边与魔改质疑）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "independent",
+              "upstream": "中华网"
             },
             {
               "url": "https://news.youth.cn/sh/202505/t20250512_15994559.htm",
               "name": "中国青年网（未成年人擦边短视频调查，背景）",
-              "level": 2
+              "level": 2,
+              "viewpoint": "official",
+              "upstream": "中国青年网"
             }
           ],
           "tags": [

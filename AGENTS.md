@@ -41,12 +41,16 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
 - 测试权威说明：`tests/README.md`
 
-## 交接（2026-12-05，v1.2.0）
+## 交接（2026-12-05，v1.3.0）
 
-**当前状态**：`v1.2.0` 已打 annotated tag 并推送；CI 115 例通过；示例页已部署：
+**当前状态**：v1.3.0 规则修订已完成，**未提交、未打 tag**；本地 132 例通过；示例页已部署：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
-**C 系列（已完成）**
+**v1.3.0 内容**：`sources.viewpoint` / `sources.upstream` 可选字段；质量报告拆成“来源类型 / 视角多样性 / 来源独立性”；verify 增加视角/上游警告；搜索深度改为“质量门槛 + 风险分层 + 搜索账本”。
+
+**第二次 dogfood（2026-12-05）**：中国新能源汽车大事记（14 节点，0 错误 / 0 警告，搜索账本 14/14，10 个 major 均 2 中文 + 1 英文）；产物在 `~/Documents/中国新能源汽车大事记/`，未 commit / 未 push。
+
+**v1.2.0 历史（已完成）**
 - C0 设计稿：`docs/superpowers/specs/2026-12-04-faceted-model-design.md`（5 项决策全按推荐）
 - C1（verify）+ C2（模板 UI）：`fd00532`
 - C3（demo/文档/版本）：`251f313`；tag `v1.2.0`
@@ -81,10 +85,10 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - 改 `templates/` 或 `demo/sources/` 后必须 `python3 scripts/build_demos.py`，否则 `test_demos.py` 判过期
 - `check_links.py` 按需手动跑，不进测试（受限网络会常年误报，决策见上）
 
-**验收口径**：`python3 tests/run_all_tests.py` 115 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+**验收口径**：`.venv/bin/python tests/run_all_tests.py` 132 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
 
 ## 协作纪律
 
 - 不主动 git commit/推送，用户确认后才提交；不 amend、不 force-push
 - 每次改完自查：无未清理的调试文件/临时产物（演示截图等）
-- 数据模型契约（timeline.json 字段、sources level 0/1/2、time 三模式格式）以 `SKILL.md` 与 `examples/` 为准，改动必须同步手册、示例、verify.py 三方一致
+- 数据模型契约（timeline.json 字段、sources level 0/1/2 + viewpoint/upstream、time 三模式格式）以 `SKILL.md` 与 `examples/` 为准，改动必须同步手册、示例、verify.py 三方一致

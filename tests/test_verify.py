@@ -367,6 +367,199 @@ class TestVerify(unittest.TestCase):
         self.assertEqual(r['errors'], [])
         self.assertTrue(any('order' in w and '非法' in w for w in r['warnings']))
 
+    # --- viewpoint / upstream（v1.3.0） ---
+
+    def test_viewpoint_valid_ok(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'official', 'upstream': '新华社'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'independent', 'upstream': '财新'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertEqual(r['warnings'], [])
+
+    def test_viewpoint_invalid_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'][0]['viewpoint'] = 'gov'
+        r = verify(tl, CFG)
+        self.assertTrue(any('viewpoint' in e for e in r['errors']))
+
+    def test_upstream_empty_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'][0]['upstream'] = '  '
+        r = verify(tl, CFG)
+        self.assertTrue(any('upstream' in e for e in r['errors']))
+
+    def test_disputed_missing_viewpoint_warning(self):
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '甲称命中目标，乙方否认，双方口径不一。[日期核验: 多源一致]'
+        ev['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('viewpoint' in w for w in r['warnings']))
+
+    def test_disputed_single_viewpoint_warning(self):
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '甲称命中目标，乙方否认，双方口径不一。[日期核验: 多源一致]'
+        ev['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'official', 'upstream': '机构甲'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'official', 'upstream': '机构乙'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('单一视角' in w for w in r['warnings']))
+
+    def test_disputed_one_side_warning(self):
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '甲称命中目标，乙方否认，双方口径不一。[日期核验: 多源一致]'
+        ev['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'party_a', 'upstream': '甲方'},
+            {'url': 'https://e2.com', 'name': '中立', 'level': 1,
+             'viewpoint': 'neutral', 'upstream': '中立机构'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('party_b' in w for w in r['warnings']))
+
+    def test_disputed_both_sides_ok(self):
+        tl = _tl()
+        ev = tl['groups'][0]['events'][0]
+        ev['disputed'] = True
+        ev['content'] = '甲称命中目标，乙方否认，双方口径不一。[日期核验: 多源一致]'
+        ev['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'party_a', 'upstream': '甲方'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'party_b', 'upstream': '乙方'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertFalse(any('party_' in w or '单一视角' in w for w in r['warnings']))
+
+    def test_same_upstream_warning(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'official', 'upstream': '新华社'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'independent', 'upstream': '新华社'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('同一上游' in w or '独立上游不足' in w for w in r['warnings']))
+
+    def test_viewpoint_null_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'][0]['viewpoint'] = None
+        r = verify(tl, CFG)
+        self.assertTrue(any('viewpoint' in e for e in r['errors']))
+
+    def test_upstream_null_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'][0]['upstream'] = None
+        r = verify(tl, CFG)
+        self.assertTrue(any('upstream' in e for e in r['errors']))
+
+    def test_same_upstream_padded_warning(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'official', 'upstream': '新华社'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'independent', 'upstream': ' 新华社 '},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('同一上游' in w or '独立上游' in w for w in r['warnings']))
+
+    def test_mixed_upstream_two_xinhua_one_independent_no_warning(self):
+        # 2 条同一上游 + 1 条独立上游 = 2 个独立上游，满足独立性；不应因为出现重复就报警
+        tl = _tl()
+        tl['groups'][0]['events'][0]['sources'] = [
+            {'url': 'https://e.com', 'name': '甲', 'level': 1,
+             'viewpoint': 'official', 'upstream': '新华社'},
+            {'url': 'https://e2.com', 'name': '乙', 'level': 1,
+             'viewpoint': 'official', 'upstream': '新华社'},
+            {'url': 'https://e3.com', 'name': '丙', 'level': 1,
+             'viewpoint': 'independent', 'upstream': '财新'},
+        ]
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertFalse(any('同一上游' in w or '独立上游' in w for w in r['warnings']))
+
+    def test_global_viewpoint_four_sources_warning(self):
+        groups = []
+        for i in range(4):
+            groups.append({'label': f'2022年2月{20 + i}日', 'events': [{
+                'time': '全天', 'category': '军事', 'major': True,
+                'title': f'事件{i}', 'content': '内容[日期核验: 多源一致]',
+                'sources': [{'url': f'https://e{i}.com', 'name': '源', 'level': 1,
+                             'viewpoint': 'official', 'upstream': f'机构{i}'}],
+            }]})
+        tl = _tl(groups=groups, stats=[])
+        r = verify(tl, _cfg(order='asc'))
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('视角集中' in w for w in r['warnings']))
+
+    def test_global_viewpoint_three_sources_no_warning(self):
+        groups = []
+        for i in range(3):
+            groups.append({'label': f'2022年2月{20 + i}日', 'events': [{
+                'time': '全天', 'category': '军事', 'major': True,
+                'title': f'事件{i}', 'content': '内容[日期核验: 多源一致]',
+                'sources': [{'url': f'https://e{i}.com', 'name': '源', 'level': 1,
+                             'viewpoint': 'official', 'upstream': f'机构{i}'}],
+            }]})
+        tl = _tl(groups=groups, stats=[])
+        r = verify(tl, _cfg(order='asc'))
+        self.assertEqual(r['errors'], [])
+        self.assertFalse(any('视角集中' in w for w in r['warnings']))
+
+    def test_global_viewpoint_below_coverage_no_warning(self):
+        groups = []
+        for i in range(10):
+            source = {'url': f'https://e{i}.com', 'name': '源', 'level': 1}
+            if i < 7:
+                source['viewpoint'] = 'official'
+            groups.append({'label': f'2022年2月{10 + i}日', 'events': [{
+                'time': '全天', 'category': '军事', 'major': True,
+                'title': f'事件{i}', 'content': '内容[日期核验: 多源一致]',
+                'sources': [source],
+            }]})
+        tl = _tl(groups=groups, stats=[])
+        r = verify(tl, _cfg(order='asc'))
+        self.assertEqual(r['errors'], [])
+        self.assertFalse(any('视角集中' in w for w in r['warnings']))
+
+    def test_global_viewpoint_concentration_warning(self):
+        groups = []
+        for i in range(6):
+            groups.append({'label': f'2022年2月{20 + i}日', 'events': [{
+                'time': '全天', 'category': '军事', 'major': True,
+                'title': f'事件{i}', 'content': '内容[日期核验: 多源一致]',
+                'sources': [{'url': f'https://e{i}.com', 'name': '源', 'level': 1,
+                             'viewpoint': 'official', 'upstream': f'机构{i}'}],
+            }]})
+        tl = _tl(groups=groups, stats=[])
+        r = verify(tl, _cfg(order='asc'))
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('视角集中' in w for w in r['warnings']))
+
     def test_representative_valid(self):
         """合法 representative 不报错。"""
         tl = _tl()

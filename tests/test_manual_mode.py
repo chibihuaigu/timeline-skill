@@ -7,6 +7,7 @@
 3. MANUAL-MODE.md 不含主手册的逻辑规则内容（防止复制规则导致漂移）
 """
 import os
+import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +42,19 @@ class TestManualMode(unittest.TestCase):
         content = self._read('MANUAL-MODE.md') or ''
         leaked = [t for t in RULE_TERMS if t in content]
         self.assertEqual(leaked, [], f'MANUAL-MODE.md 疑似复制了逻辑规则内容: {leaked}')
+
+    def test_manual_version_matches_main(self):
+        """Manual 指针入口的版本号必须与主手册一致。"""
+        main = self._read('SKILL.md') or ''
+        manual = self._read('skills-manual', 'SKILL.md') or ''
+        main_match = re.search(r'版本：v([0-9.]+)', main)
+        manual_match = re.search(r'版本：v([0-9.]+)', manual)
+        changelog_match = re.search(r'## v([0-9.]+)', self._read('CHANGELOG.md') or '')
+        self.assertIsNotNone(main_match, '主手册缺版本号')
+        self.assertIsNotNone(manual_match, 'Manual 入口缺版本号')
+        self.assertIsNotNone(changelog_match, 'CHANGELOG 缺最新版本号')
+        self.assertEqual(manual_match.group(1), main_match.group(1))
+        self.assertEqual(manual_match.group(1), changelog_match.group(1))
 
 
 if __name__ == '__main__':

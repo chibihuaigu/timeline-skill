@@ -14,6 +14,15 @@ from urllib.parse import urlparse
 DATE_RE = re.compile(r'^(\d{3,4})年(\d{1,2})月(\d{1,2})日$')
 YEAR_RE = re.compile(r'(\d{3,4})')
 VALID_LEVELS = (0, 1, 2)
+VALID_VIEWPOINTS = ('official', 'independent', 'international', 'party_a', 'party_b', 'neutral')
+VIEWPOINT_LABELS = {
+    'official': '官方',
+    'independent': '独立',
+    'international': '国际',
+    'party_a': '甲方',
+    'party_b': '乙方',
+    'neutral': '中立',
+}
 
 
 def _date_key(label):
@@ -183,6 +192,9 @@ def verify(timeline, config):
     category_counts = Counter()
     category_with_major_or_star = set()
     parsed_dates = []
+    viewpoint_counts = Counter()
+    source_total = 0
+    source_with_viewpoint = 0
     for g in timeline.get('groups', []):
         label = g.get('label', '')
         if mode == 'event':
@@ -247,6 +259,7 @@ def verify(timeline, config):
             if not sources:
                 errors.append(f'事件无来源: {ev.get("title", "?")[:30]}')
             for s in sources:
+                source_total += 1
                 if s.get('level') not in VALID_LEVELS:
                     errors.append(f'来源等级非法({s.get("level")}): {s.get("name", "?")}')
                 if s.get('level', 0) > 0 and not s.get('url'):
@@ -255,6 +268,17 @@ def verify(timeline, config):
                     host = urlparse(s['url']).hostname
                     if not s['url'].startswith('http') or not host or '.' not in host:
                         errors.append(f'URL 格式非法: {s["url"]}')
+                if 'viewpoint' in s:
+                    viewpoint = s.get('viewpoint')
+                    if not isinstance(viewpoint, str) or viewpoint not in VALID_VIEWPOINTS:
+                        errors.append(f'来源 viewpoint 非法({viewpoint}): {s.get("name", "?")}（可选值: {"/".join(VALID_VIEWPOINTS)}）')
+                    else:
+                        source_with_viewpoint += 1
+                        viewpoint_counts[viewpoint] += 1
+                if 'upstream' in s:
+                    upstream = s.get('upstream')
+                    if not isinstance(upstream, str) or not upstream.strip():
+                        errors.append(f'来源 upstream 必须是非空字符串: {s.get("name", "?")}')
 
             if ev.get('disputed') and len(sources) < 2:
                 errors.append(f'争议事件来源 <2: {ev.get("title", "?")[:30]}')
@@ -262,12 +286,46 @@ def verify(timeline, config):
                 content = ev.get('content', '')
                 if not any(w in content for w in ('称', '回应', '否认', '声称', '质疑', '反驳', '双方', '口径', '各执', '未回应', '说法不一')):
                     warnings.append(f'争议事件 content 未呈现双方口径（缺"称/回应/否认/双方"等信号词）: {ev.get("title", "?")[:30]}')
+                viewpoints = [s.get('viewpoint') for s in sources
+                              if s.get('viewpoint') in VALID_VIEWPOINTS]
+                if not viewpoints:
+                    warnings.append(f'争议事件未标注 viewpoint，视角校验跳过: {ev.get("title", "?")[:30]}')
+                else:
+                    distinct = set(viewpoints)
+                    labels = '/'.join(VIEWPOINT_LABELS.get(v, v) for v in sorted(distinct))
+                    if len(distinct) < 2:
+                        warnings.append(f'争议事件只有单一视角（{labels}），无法体现双方: {ev.get("title", "?")[:30]}')
+                    if 'party_a' in distinct and 'party_b' not in distinct:
+                        warnings.append(f'争议事件缺 party_b 视角: {ev.get("title", "?")[:30]}')
+                    if 'party_b' in distinct and 'party_a' not in distinct:
+                        warnings.append(f'争议事件缺 party_a 视角: {ev.get("title", "?")[:30]}')
+
+            upstream_keys = []
+            for s in sources:
+                upstream = s.get('upstream')
+                if isinstance(upstream, str) and upstream.strip():
+                    upstream_keys.append(upstream.strip())
+                else:
+                    host = urlparse(s.get('url') or '').hostname
+                    upstream_keys.append(f'domain:{host or s.get("name", "?")}')
+            if len(sources) >= 2 and len(set(upstream_keys)) < 2:
+                warnings.append(f'来源独立上游不足（{upstream_keys[0]}），不是独立双源: {ev.get("title", "?")[:30]}')
             if mode == 'event' and '[日期核验' not in ev.get('content', ''):
                 warnings.append(f'事件模式 content 缺 [日期核验] 标注: {ev.get("title", "?")[:30]}')
 
             # 人物/概念模式：time 必须带年份（弱校验，WARN 级；年份可为 3-4 位，如公元 701 年）
             if mode != 'event' and ev.get('time') and not re.match(r'^\d{3,4}', str(ev.get('time'))):
                 warnings.append(f'人物/概念模式 time 缺年份: "{ev.get("time")}"（{ev.get("title", "?")[:30]}）')
+
+    if source_total and source_with_viewpoint / source_total >= 0.8 and source_with_viewpoint >= 4:
+        top_viewpoint, top_count = viewpoint_counts.most_common(1)[0]
+        share = top_count / source_with_viewpoint
+        if share > 0.6:
+            label = VIEWPOINT_LABELS.get(top_viewpoint, top_viewpoint)
+            warnings.append(
+                f'视角集中（视角偏移风险）：{label} {share * 100:.1f}%（{top_count}/{source_with_viewpoint}）；'
+                f'某一视角标签 >60%，考虑补充独立/国际来源'
+            )
 
     if len(categories) > 6 and not rationale:
         warnings.append(f'主分类超过 6 个（{len(categories)} 个）：考虑合并，或提供 facet_rationale 说明')

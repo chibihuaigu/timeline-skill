@@ -26,7 +26,9 @@
             {
               "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6795593/content.html",
               "name": "国家航天局（中国航天事业记事）",
-              "level": 1
+              "level": 1,
+              "viewpoint": "official",
+              "upstream": "国家航天局"
             }
           ]
         }
@@ -113,6 +115,11 @@
             {
               "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10567320/content.html",
               "name": "国家航天局（1935.3 克样品交接）",
+              "level": 1
+            },
+            {
+              "url": "http://www.news.cn/science/20240626/3187f55a99a2400092ec5bc295f97915/c.html",
+              "name": "新华网（嫦娥六号逐梦归）",
               "level": 1
             }
           ]

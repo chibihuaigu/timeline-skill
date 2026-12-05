@@ -35,12 +35,16 @@
             {
               "url": "https://www.britannica.com/biography/Qian-Xuesen",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             },
             {
               "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
               "name": "维基百科",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Wikipedia"
             }
           ]
         },
@@ -54,7 +58,9 @@
             {
               "url": "https://www.britannica.com/biography/Qian-Xuesen",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             }
           ]
         }
@@ -78,7 +84,9 @@
             {
               "url": "https://www.britannica.com/biography/Qian-Xuesen",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             }
           ]
         },
@@ -93,17 +101,23 @@
             {
               "url": "https://www.britannica.com/biography/Qian-Xuesen",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             },
             {
               "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
               "name": "维基百科",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Wikipedia"
             },
             {
               "url": "https://www.bbc.com/news/stories-54695598",
               "name": "BBC",
-              "level": 2
+              "level": 2,
+              "viewpoint": "international",
+              "upstream": "BBC"
             }
           ]
         },
@@ -146,12 +160,16 @@
             {
               "url": "https://www.britannica.com/biography/Qian-Xuesen",
               "name": "大英百科全书",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Encyclopaedia Britannica"
             },
             {
               "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
               "name": "维基百科",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Wikipedia"
             }
           ]
         },
@@ -165,12 +183,16 @@
             {
               "url": "https://en.wikipedia.org/wiki/Qian_Xuesen",
               "name": "维基百科",
-              "level": 1
+              "level": 1,
+              "viewpoint": "neutral",
+              "upstream": "Wikipedia"
             },
             {
               "url": "https://www.bbc.com/news/stories-54695598",
               "name": "BBC",
-              "level": 2
+              "level": 2,
+              "viewpoint": "international",
+              "upstream": "BBC"
             }
           ]
         }
