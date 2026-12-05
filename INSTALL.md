@@ -2,6 +2,17 @@
 
 > 一句话：把本文件夹放进你的 AI 工具的 skills 目录，之后对 AI 说"建一个 XX 时间线"，它就会自动查资料、写数据、生成一个**可双击打开的时间轴网页**。
 
+## 最快方式：把这句话发给你的 AI
+
+复制下面这段（点代码块右上角的复制图标），直接发给你的 AI：
+
+```text
+请把 https://github.com/chibihuaigu/timeline-skill 安装到你的 skills 目录
+（方法见仓库里的 INSTALL.md），文件夹名保持 timeline-skill，装好后告诉我怎么用。
+```
+
+需要能读写本地文件、能联网的 AI 助手（Claude Code、OpenCode 等）；网页版对话请用下面的手动方式。
+
 ---
 
 ## 1. Skill 本体装到哪

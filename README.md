@@ -4,6 +4,17 @@
 
 通用时间轴生成器 AI Skill：任何主题（事件/人物/概念）一键生成里程碑时间轴，本地单文件 HTML，可分享可更新。
 
+## 30 秒安装（把这句话发给你的 AI）
+
+复制下面这段（点代码块右上角的复制图标），直接发给你的 AI：
+
+```text
+请把 https://github.com/chibihuaigu/timeline-skill 安装到你的 skills 目录
+（方法见仓库里的 INSTALL.md），文件夹名保持 timeline-skill，装好后告诉我怎么用。
+```
+
+适用于能读写本地文件、能联网的 AI 助手（Claude Code、OpenCode 等）；网页版对话没有文件权限，请按 [INSTALL.md](INSTALL.md) 手动安装。
+
 ## 在线示例
 
 不想装也能先看效果：[**在线示例**](https://chibihuaigu.github.io/timeline-skill/demo/)（GitHub Pages 托管，手机也能看；本地则双击 `demo/index.html`）。
@@ -37,7 +48,7 @@
 
 ## 快速开始
 
-1. 安装：把本文件夹放进你的 AI 工具的 skills 目录（详见 [INSTALL.md](INSTALL.md)）
+1. 安装：用上面的「30 秒安装」让 AI 自己装，或按 [INSTALL.md](INSTALL.md) 手动放置文件夹
 2. 对 AI 说"**建一个XX时间线**"（Auto）或"**带确认的XX时间线**"（Manual）
 3. 在聊天工作目录拿到主题文件夹，双击 `index.html` 查看
 
