@@ -1,16 +1,49 @@
 {
-  "update": { "mode": "manual" },
+  "update": {
+    "mode": "manual"
+  },
   "timezone": "UTC+8",
   "order": "asc",
-  "facet_rationale": "衍生类仅 1 条（系列化），为定义性节点",
+  "facet_rationale": "5 类为内容形态，与时间阶段正交；AI 二创/媒体讨论各 1 条，为定义性节点",
   "source_levels": [
-    { "level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": [] },
-    { "level": 2, "desc": "主流媒体/可信参考", "sites": ["tech.china.com", "sina.cn", "ali213.net", "3dmgame.com", "kugou.com"] }
+    {
+      "level": 1,
+      "desc": "官方机构/国际通讯社/领域权威",
+      "sites": []
+    },
+    {
+      "level": 2,
+      "desc": "主流媒体/可信参考",
+      "sites": [
+        "tech.china.com",
+        "sina.cn",
+        "ali213.net",
+        "3dmgame.com",
+        "kugou.com"
+      ]
+    }
   ],
   "categories": {
-    "起源": "#8e44ad",
-    "传播": "#2980b9",
-    "二创": "#e67e22",
-    "衍生": "#16a085"
-  }
+    "音乐": "#8e44ad",
+    "真人翻跳": "#2980b9",
+    "剧情脚本": "#e67e22",
+    "AI 二创": "#16a085",
+    "媒体讨论": "#7f8c8d"
+  },
+  "facets": [
+    {
+      "name": "平台",
+      "values": [
+        "抖音",
+        "微博"
+      ]
+    },
+    {
+      "name": "话题性质",
+      "values": [
+        "网络文化",
+        "争议话题"
+      ]
+    }
+  ]
 }

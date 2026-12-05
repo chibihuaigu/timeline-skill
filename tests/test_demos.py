@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.build_demos import build_all, DEMOS
+from scripts.build_demos import build_all, build_index, DEMOS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO_DIR = os.path.join(ROOT, 'demo')
@@ -38,6 +38,21 @@ class TestDemosFresh(unittest.TestCase):
                     committed_text, fresh_text,
                     f'demo/{name}.html 已过期（模板或示例数据改过），请运行 python3 scripts/build_demos.py',
                 )
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_demo_index_matches_sources(self):
+        """demo/index.html 必须由 demo/index.json + 源数据重新生成后逐字一致。"""
+        tmp = tempfile.mkdtemp()
+        try:
+            fresh = build_index(output_dir=tmp)
+            committed = os.path.join(DEMO_DIR, 'index.html')
+            with open(fresh, encoding='utf-8') as f:
+                fresh_text = f.read()
+            with open(committed, encoding='utf-8') as f:
+                committed_text = f.read()
+            self.assertEqual(committed_text, fresh_text,
+                             'demo/index.html 已过期，请运行 python3 scripts/build_demos.py')
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

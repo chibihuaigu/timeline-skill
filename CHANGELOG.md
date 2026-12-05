@@ -2,6 +2,27 @@
 
 记录用户可感知的变化与规则改动。执行细则以 `SKILL.md` 为准。
 
+## v1.2 — 2026-12-05
+
+### 新增
+
+- **多标签 / facet 模型**：事件 = 1 个主分类 + 0-N 个标签；`config.facets` 按维度分组；同 facet OR、跨 facet AND；旧数据自动兼容
+- **模板 facet UI**：标签 chip（前 3 + 更多）、facet 面板、Top 6 + 更多、已选标签栏、清除筛选、移动端底部抽屉
+- **verify 支持**：`tags` / `facets` / `facet_rationale` / `coverage`；硬错误/软警告分开；单条分类/标签、>6 分类用 rationale 说明
+- **coverage（可选）**：`branches` / `saturation` / `uncovered`，替代“必须 20-50 条”的硬门槛
+- **demo 迁移**：meme 改为内容形态分类；person 加角色 facet；relativity 加研究性质 facet；spaceflight 保留 8 类 + rationale
+- **demo/index 生成**：文案在 `demo/index.json`，组数/条数/顺序从源数据派生，修掉导航页过期数字
+
+### 变更
+
+- `SKILL.md` 分类规则改为 facet 模型：主分类 2-6 建议，>6 需 `facet_rationale`；facet 值不设硬上限；节点数量改为“规模预估 + 覆盖/饱和”
+- 质量报告新增 facet 分布、分类例外、覆盖/饱和、争议计数
+- 质量清单第 7/14 条同步到 tags/facets
+
+### 工程
+
+- 测试 65 → 115（新增 verify tags/facets/coverage、浏览器标签/facet/OR/AND/移动端、demo/index 防馊）
+
 ## v1.1 — 2026-12-04（tag: `v1.1.0`）
 
 ### 新增

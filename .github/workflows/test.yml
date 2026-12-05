@@ -39,7 +39,7 @@ jobs:
       - name: 准备 Chromium（缓存命中则跳过下载）
         run: python -m playwright install --with-deps chromium
 
-      - name: 全量测试（114 例，含浏览器冒烟）
+      - name: 全量测试（115 例，含浏览器冒烟）
         run: python tests/run_all_tests.py 2>&1 | tee test.log
 
       - name: 失败时上传日志

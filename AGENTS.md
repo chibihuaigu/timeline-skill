@@ -41,17 +41,16 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
 - 测试权威说明：`tests/README.md`
 
-## 交接（2026-12-04，v1.1.0）
+## 交接（2026-12-05，v1.2 待发）
 
-**当前状态**：`v1.1.0` 已打 annotated tag 并推送；本地全量 114 例通过（待推送后 CI 验证）；示例页在线：
+**当前状态**：`v1.1.0` 已打 annotated tag 并推送；C1/C2 已提交（`fd00532`）；本地全量 115 例通过（C3 待提交/CI 验证）；示例页在线：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
 **当前进行中：多维分类模型 C（2026-12-04 用户确认）**
 - C0 设计稿：`docs/superpowers/specs/2026-12-04-faceted-model-design.md`（5 项决策全按推荐）
-- **C1（verify）与 C2（模板 UI）已完成**；本地 114 例通过（待推送后 CI 验证）
-- 下一步：**C3** —— demo/示例迁移、SKILL.md 重写、发版
-- 计划：`docs/superpowers/plans/2026-12-04-faceted-model-c1.md` / `...-c2.md`（计划不入库）
-- 注意：上一轮争议 + C1 + C2 均未提交；提交按 C1 计划方案 A/B，确保整棵树绿
+- **C1（verify）+ C2（模板 UI）已提交**：`fd00532`；本地全量 115 例通过
+- **C3（demo/文档/版本）已完成，工作区待提交**：meme 内容形态、person 角色、relativity 研究性质、demo/index 派生生成、SKILL.md v1.2
+- 下一步：验收 → 提交 C3 → tag `v1.2.0` → push（最后一步需用户确认）
 - 网页版 P0 顺延到 C 稳定后，避免把单分类模型固化
 
 **之后：网页版 P0（顺延）**
@@ -70,7 +69,7 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - 改 `templates/` 或 `demo/sources/` 后必须 `python3 scripts/build_demos.py`，否则 `test_demos.py` 判过期
 - `check_links.py` 按需手动跑，不进测试（受限网络会常年误报，决策见上）
 
-**验收口径**：`python3 tests/run_all_tests.py` 114 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+**验收口径**：`python3 tests/run_all_tests.py` 115 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
 
 ## 协作纪律
 

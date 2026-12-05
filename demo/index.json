@@ -1,0 +1,43 @@
+{
+  "title": "timeline-skill 示例",
+  "intro": "同一个引擎，三种模式。前三个是正经示例（事件 / 人物 / 概念），最后一个是热点题材，用同一套结构讲梗。",
+  "footer": "由 <a href=\"https://github.com/chibihuaigu/timeline-skill\">timeline-skill</a> 生成 · 支持 5 套皮肤与深浅双主题，可在页面左上角切换",
+  "cards": [
+    {
+      "file": "spaceflight.html",
+      "tag": "事件模式",
+      "tag_alt": false,
+      "title": "中国航天大事记",
+      "description": "1956-2026，从国防部五院到空间站。来源以新华社、国家航天局、人民日报为主，可点开每条来源核对。",
+      "data": "spaceflight.json",
+      "config": "spaceflight-config.json"
+    },
+    {
+      "file": "person.html",
+      "tag": "人物模式",
+      "tag_alt": false,
+      "title": "钱学森",
+      "description": "1911-2009，按人生阶段分组。含一条标注“有争议”的节点（麦卡锡时期调查），演示双方口径并列的写法。",
+      "data": "person.json",
+      "config": "person-config.json"
+    },
+    {
+      "file": "relativity.html",
+      "tag": "概念模式",
+      "tag_alt": false,
+      "title": "相对论",
+      "description": "1887-2019，从以太漂移零结果到引力波与黑洞照片。含一条标注“有争议”的节点（爱因斯坦与希尔伯特的场方程优先权之争）。",
+      "data": "relativity.json",
+      "config": "relativity-config.json"
+    },
+    {
+      "file": "meme.html",
+      "tag": "热点题材",
+      "tag_alt": true,
+      "title": "正太扭腰",
+      "description": "一个网络梗的完整生命周期：起源、绑定 BGM、模板化、争议、系列化。同样的结构也能讲清楚热搜类主题。",
+      "data": "meme.json",
+      "config": "meme-config.json"
+    }
+  ]
+}

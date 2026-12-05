@@ -1,11 +1,31 @@
 {
-  "update": { "mode": "manual" },
+  "update": {
+    "mode": "manual"
+  },
   "timezone": "UTC+8",
   "order": "asc",
   "facet_rationale": "政治类仅 1 条（麦卡锡时期调查），为定义性节点",
   "source_levels": [
-    { "level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["cas.cn", "cae.cn", "news.cn", "people.com.cn", "jpl.nasa.gov", "wikipedia.org", "caltech.edu"] },
-    { "level": 2, "desc": "主流媒体/可信参考", "sites": ["bbc.com"] }
+    {
+      "level": 1,
+      "desc": "官方机构/国际通讯社/领域权威",
+      "sites": [
+        "cas.cn",
+        "cae.cn",
+        "news.cn",
+        "people.com.cn",
+        "jpl.nasa.gov",
+        "wikipedia.org",
+        "caltech.edu"
+      ]
+    },
+    {
+      "level": 2,
+      "desc": "主流媒体/可信参考",
+      "sites": [
+        "bbc.com"
+      ]
+    }
   ],
   "categories": {
     "学术": "#2980b9",
@@ -13,5 +33,14 @@
     "社会": "#7f8c8d",
     "政治": "#8e44ad",
     "军事": "#c0392b"
-  }
+  },
+  "facets": [
+    {
+      "name": "角色",
+      "values": [
+        "科学家",
+        "社会活动家"
+      ]
+    }
+  ]
 }
