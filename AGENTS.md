@@ -41,27 +41,39 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - `.gitignore` 已忽略：`.playwright-mcp/`、`.superpowers/`（SDD 工作区）、`docs/superpowers/plans/`（**计划文档不提交**，用户明确要求）；不要 `git add -A` 把这三类带进提交
 - 测试权威说明：`tests/README.md`
 
-## 交接（2026-12-05，v1.2 待发）
+## 交接（2026-12-05，v1.2.0）
 
-**当前状态**：`v1.1.0` 已打 annotated tag 并推送；C1/C2 已提交（`fd00532`）；本地全量 115 例通过（C3 待提交/CI 验证）；示例页在线：
+**当前状态**：`v1.2.0` 已打 annotated tag 并推送；CI 115 例通过；示例页已部署：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
-**当前进行中：多维分类模型 C（2026-12-04 用户确认）**
+**C 系列（已完成）**
 - C0 设计稿：`docs/superpowers/specs/2026-12-04-faceted-model-design.md`（5 项决策全按推荐）
-- **C1（verify）+ C2（模板 UI）已提交**：`fd00532`；本地全量 115 例通过
-- **C3（demo/文档/版本）已完成，工作区待提交**：meme 内容形态、person 角色、relativity 研究性质、demo/index 派生生成、SKILL.md v1.2
-- 下一步：验收 → 提交 C3 → tag `v1.2.0` → push（最后一步需用户确认）
-- 网页版 P0 顺延到 C 稳定后，避免把单分类模型固化
+- C1（verify）+ C2（模板 UI）：`fd00532`
+- C3（demo/文档/版本）：`251f313`；tag `v1.2.0`
+- 本地 115/115；线上 5 页 200、0 console error；C2 审查的 deferred minors 留在本地 SDD ledger（不入库）
+- 后续没有排期中的功能
 
-**之后：网页版 P0（顺延）**
-目标：手机浏览器可用、不依赖本机 Python、用户自填 Key（BYOK）。
-已定方案（尚未写设计文档、代码 0 行）：
-- 位置：本仓库新建 `web/`，现有 Skill 零改动、一键安装不受影响
-- 部署：Vercel（Root 设 `web`）；Docker 仅构建 `web`
-- 模型：仅 OpenAI 兼容（抄 Vercel AI SDK 的 `openai-compatible` 包），用户填 Base URL + Key + Model
-- 搜索：内置 Tavily / Exa / Serper / Brave，**全部 REST 直调**（Tavily·Exa 用 Bearer，Serper 用 `X-API-KEY`，Brave 用 `X-Subscription-Token`）；Key 存 localStorage
-- 引擎移植：`generate_html.py`（占位符替换 + 排序）与 `verify.py` 改写为 TS，模板仍用 `templates/index_template.html`
-- 已知取舍：不要引 4 家 SDK；代理层放 Edge Route 解决 CORS 与 Key 泄露
+**暂不排期：网页版 P0（2026-12-05 决定）**
+
+结论：**不做完整 P0**。不是永远没价值，而是当前不是最优投入。
+
+原因：
+- 当前用户是已经在电脑上用 AI 工具的人；P0 解决的是“非技术/只有手机”的人群，需求未被验证
+- 成本不低：BYOK 两把 Key、引擎 TS 双实现、Key/XSS 安全、Vercel 维护，且都不提升时间线质量
+- 手机“看”已由 GitHub Pages 解决；缺的是“手机生成”，没有证据
+- C1/C2/C3 刚把手册/verify/模板/demo 对齐，没必要马上复制出第二套引擎
+
+触发条件（任一出现再启动）：
+- 5-10 个真实用户明确说“只有手机，想生成”
+- 有合作方/付费托管/API 嵌入需求
+- 手机端 demo 流量高，但几乎没人安装 Skill
+
+先做更便宜的替代：
+- 静态落地页：介绍 + 在线 demo + 一键复制安装命令/提示词，零后端
+- 安装说明再傻瓜化
+- demo 页加“复制这句话给你的 AI 就能生成”的 CTA
+
+原方案（仅备查，不启动）：`web/` + Vercel；OpenAI 兼容 BYOK；Tavily/Exa/Serper/Brave REST；`generate_html.py`/`verify.py` 移植 TS；Edge Route 代理 CORS/Key；不引 4 家 SDK。
 
 **环境坑（会重复遇到）**
 - 推 GitHub 偶发 `Error in the HTTP2 framing layer` 或 75s 超时 → 用 `git -c http.version=HTTP/1.1 push origin main`；不要永久改 `http.version`
