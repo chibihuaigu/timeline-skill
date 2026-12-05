@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from urllib.parse import urlparse
 
 DATE_RE = re.compile(r'^(\d{3,4})年(\d{1,2})月(\d{1,2})日$')
@@ -25,6 +26,89 @@ def _extract_year(label):
     return int(m.group(1)) if m else None
 
 
+def _facet_index(config):
+    """Return (value_to_facet, valid_facets, errors). Missing/empty facets -> empty."""
+    facets = config.get('facets')
+    if facets is None:
+        return {}, [], []
+    if not isinstance(facets, list):
+        return {}, [], ['config.facets 必须是数组']
+    if not facets:
+        return {}, [], []
+    value_to_facet = {}
+    valid_facets = []
+    errors = []
+    for i, facet in enumerate(facets):
+        if not isinstance(facet, dict):
+            errors.append(f'config.facets[{i}] 必须是对象')
+            continue
+        name = facet.get('name')
+        values = facet.get('values')
+        if not isinstance(name, str) or not name.strip():
+            errors.append(f'config.facets[{i}] 缺非空 name')
+            continue
+        if not isinstance(values, list) or not values:
+            errors.append(f'config.facets[{i}] 缺非空 values 数组')
+            continue
+        valid_values = []
+        facet_ok = True
+        for value in values:
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f'config.facets[{i}].values 含空值/非字符串')
+                facet_ok = False
+                continue
+            if value in value_to_facet:
+                errors.append(f'facet 值重复（必须全局唯一）: {value}')
+            value_to_facet[value] = name
+            valid_values.append(value)
+        if facet_ok:
+            valid_facets.append({**facet, 'values': valid_values})
+    for value in value_to_facet:
+        if value in config.get('categories', {}):
+            errors.append(f'主分类值不能同时作为 facet 值: {value}')
+    return value_to_facet, valid_facets, errors
+
+
+def _validate_coverage(coverage):
+    if coverage is None:
+        return []
+    if not isinstance(coverage, dict):
+        return ['coverage 必须是对象']
+    errors = []
+    branches = coverage.get('branches')
+    if not isinstance(branches, list) or not branches:
+        errors.append('coverage.branches 必须是非空数组')
+    else:
+        for i, branch in enumerate(branches):
+            if not isinstance(branch, dict):
+                errors.append(f'coverage.branches[{i}] 必须是对象')
+                continue
+            if not isinstance(branch.get('name'), str) or not branch.get('name', '').strip():
+                errors.append(f'coverage.branches[{i}] 缺非空 name')
+            for field in ('planned', 'actual'):
+                value = branch.get(field)
+                if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                    errors.append(f'coverage.branches[{i}].{field} 必须是非负整数')
+            if 'note' in branch and not isinstance(branch.get('note'), str):
+                errors.append(f'coverage.branches[{i}].note 必须是字符串')
+    if not isinstance(coverage.get('saturation'), str) or not coverage.get('saturation', '').strip():
+        errors.append('coverage.saturation 必须是非空字符串')
+    uncovered = coverage.get('uncovered')
+    if uncovered is not None:
+        if not isinstance(uncovered, list):
+            errors.append('coverage.uncovered 必须是数组')
+        else:
+            for i, item in enumerate(uncovered):
+                if not isinstance(item, dict):
+                    errors.append(f'coverage.uncovered[{i}] 必须是对象')
+                    continue
+                branch = item.get('branch')
+                reason = item.get('reason')
+                if not isinstance(branch, str) or not branch.strip() or not isinstance(reason, str) or not reason.strip():
+                    errors.append(f'coverage.uncovered[{i}] 必须含非空 branch 与 reason')
+    return errors
+
+
 def verify(timeline, config):
     errors, warnings = [], []
     mode = timeline.get('mode', 'event')
@@ -33,8 +117,18 @@ def verify(timeline, config):
         warnings.append(f'config.order 非法值: "{order}"（应为 asc/desc，已按缺省方向处理）')
         order = 'desc' if mode == 'event' else 'asc'
     categories = config.get('categories', {})
+    if '争议' in categories:
+        warnings.append('"争议" 不作为主题分类：请用 disputed 字段表达争议；筛选由页面「争议」按钮完成')
+    facet_values, facets, facet_errors = _facet_index(config)
+    errors.extend(facet_errors)
+    rationale = config.get('facet_rationale')
+    if rationale is not None and (not isinstance(rationale, str) or not rationale.strip()):
+        errors.append('config.facet_rationale 必须是非空字符串')
+    tag_counts = Counter()
+    facet_value_counts = Counter({v: 0 for f in facets for v in f.get('values', [])})
 
     # 1. 必填字段
+    errors.extend(_validate_coverage(timeline.get('coverage')))
     for field in ('version', 'mode', 'topic', 'groups'):
         if field not in timeline:
             errors.append(f'timeline.json 缺少 {field}')
@@ -83,6 +177,11 @@ def verify(timeline, config):
         errors.append('groups 为空')
 
     # 2. 分组与事件结构 + 日期 + 星标 + disputed + URL
+    warned_tags_without_facets = False
+    warned_tag_issues = set()
+    group_labels = {g.get('label') for g in timeline.get('groups', [])}
+    category_counts = Counter()
+    category_with_major_or_star = set()
     parsed_dates = []
     for g in timeline.get('groups', []):
         label = g.get('label', '')
@@ -102,10 +201,48 @@ def verify(timeline, config):
                     errors.append(f'事件缺少 {field}: {ev.get("title", "?")[:30]}')
             if ev.get('category') not in categories:
                 errors.append(f'类别不在 config 中: {ev.get("category")}')
+            tags = ev.get('tags')
+            if tags is not None:
+                if not isinstance(tags, list):
+                    errors.append(f'tags 必须是数组: {ev.get("title", "?")[:30]}')
+                else:
+                    for tag in tags:
+                        if not isinstance(tag, str) or not tag.strip():
+                            errors.append(f'tags 含空值/非字符串: {ev.get("title", "?")[:30]}')
+                    string_tags = [t for t in tags if isinstance(t, str)]
+                    if len(string_tags) != len(set(string_tags)):
+                        errors.append(f'tags 有重复: {ev.get("title", "?")[:30]}')
+                    if tags and not facets and (config.get('facets') is None or config.get('facets') == []):
+                        if not warned_tags_without_facets:
+                            warnings.append('tags 未分组：建议在 config.facets 中定义 facet；当前按“标签”单组显示')
+                            warned_tags_without_facets = True
+                    elif tags:
+                        for tag in tags:
+                            if isinstance(tag, str) and tag and tag not in facet_values:
+                                errors.append(f'标签不在任何 facet 中: {tag}')
+                    if tags:
+                        for tag in tags:
+                            if isinstance(tag, str) and tag in categories and tag not in facet_values:
+                                errors.append(f'标签与主分类重复: {tag}')
+                            if isinstance(tag, str) and tag in group_labels and ('group', tag) not in warned_tag_issues:
+                                warnings.append(f'标签与分组 label 重复（时间维度不应做标签）: {tag}')
+                                warned_tag_issues.add(('group', tag))
+                            if tag == '争议' and ('disputed', tag) not in warned_tag_issues:
+                                warnings.append('标签“争议”含义不清：事实争议用 disputed，话题性质用“争议话题”')
+                                warned_tag_issues.add(('disputed', tag))
+                            if isinstance(tag, str):
+                                tag_counts[tag] += 1
+                                if tag in facet_value_counts:
+                                    facet_value_counts[tag] += 1
+                        if len(tags) > 6:
+                            warnings.append(f'单事件标签数 >6: {ev.get("title", "?")[:30]}')
             if not isinstance(ev.get('major'), bool):
                 warnings.append(f'major 不是布尔值: {ev.get("title", "?")[:30]}')
             if 'star' in ev and not isinstance(ev['star'], bool):
                 warnings.append(f'star 不是布尔值: {ev.get("title", "?")[:30]}')
+            category_counts[ev.get('category')] += 1
+            if ev.get('major') or ev.get('star'):
+                category_with_major_or_star.add(ev.get('category'))
             sources = ev.get('sources', [])
             if not sources:
                 errors.append(f'事件无来源: {ev.get("title", "?")[:30]}')
@@ -131,6 +268,24 @@ def verify(timeline, config):
             # 人物/概念模式：time 必须带年份（弱校验，WARN 级；年份可为 3-4 位，如公元 701 年）
             if mode != 'event' and ev.get('time') and not re.match(r'^\d{3,4}', str(ev.get('time'))):
                 warnings.append(f'人物/概念模式 time 缺年份: "{ev.get("time")}"（{ev.get("title", "?")[:30]}）')
+
+    if len(categories) > 6 and not rationale:
+        warnings.append(f'主分类超过 6 个（{len(categories)} 个）：考虑合并，或提供 facet_rationale 说明')
+    if not rationale:
+        for category, count in category_counts.items():
+            if count == 1 and category not in category_with_major_or_star:
+                warnings.append(f'主分类只有 1 条事件且非星标/重大: {category}')
+    if not facet_errors:
+        for facet in facets:
+            values = facet.get('values', [])
+            if len(values) == 1:
+                warnings.append(f'facet「{facet.get("name")}」只有 1 个值，筛选意义有限')
+            for value in values:
+                if facet_value_counts[value] == 0:
+                    warnings.append(f'facet 值未使用: {value}')
+        for tag, count in tag_counts.items():
+            if count == 1 and not rationale:
+                warnings.append(f'标签只被 1 条事件使用: {tag}')
 
     # 3. 顺序检查（事件模式：按 order；人物/概念：年份弱校验）
     if mode == 'event':

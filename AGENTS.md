@@ -43,10 +43,18 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 
 ## 交接（2026-12-04，v1.1.0）
 
-**当前状态**：`v1.1.0` 已打 annotated tag 并推送；CI（push/PR 自动跑 65 例）为绿；示例页在线：
+**当前状态**：`v1.1.0` 已打 annotated tag 并推送；本地全量 114 例通过（待推送后 CI 验证）；示例页在线：
 `https://chibihuaigu.github.io/timeline-skill/demo/`（Pages 源 = main 根目录，legacy 构建，README 自动渲染为首页）。
 
-**下一步（唯一大件，用户已同意延后）：网页版 P0**
+**当前进行中：多维分类模型 C（2026-12-04 用户确认）**
+- C0 设计稿：`docs/superpowers/specs/2026-12-04-faceted-model-design.md`（5 项决策全按推荐）
+- **C1（verify）与 C2（模板 UI）已完成**；本地 114 例通过（待推送后 CI 验证）
+- 下一步：**C3** —— demo/示例迁移、SKILL.md 重写、发版
+- 计划：`docs/superpowers/plans/2026-12-04-faceted-model-c1.md` / `...-c2.md`（计划不入库）
+- 注意：上一轮争议 + C1 + C2 均未提交；提交按 C1 计划方案 A/B，确保整棵树绿
+- 网页版 P0 顺延到 C 稳定后，避免把单分类模型固化
+
+**之后：网页版 P0（顺延）**
 目标：手机浏览器可用、不依赖本机 Python、用户自填 Key（BYOK）。
 已定方案（尚未写设计文档、代码 0 行）：
 - 位置：本仓库新建 `web/`，现有 Skill 零改动、一键安装不受影响
@@ -62,7 +70,7 @@ python3 scripts/build_demos.py                            # 重建 demo/*.html�
 - 改 `templates/` 或 `demo/sources/` 后必须 `python3 scripts/build_demos.py`，否则 `test_demos.py` 判过期
 - `check_links.py` 按需手动跑，不进测试（受限网络会常年误报，决策见上）
 
-**验收口径**：`python3 tests/run_all_tests.py` 65 例全过；三份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
+**验收口径**：`python3 tests/run_all_tests.py` 114 例全过；四份 demo 线上 200 且首屏无控制台错误；`verify.py` 对改动数据 0 错误。
 
 ## 协作纪律
 

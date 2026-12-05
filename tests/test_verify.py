@@ -22,6 +22,13 @@ def _tl(**over):
 
 CFG = {'update': {'mode': 'manual'}, 'categories': {'军事': '#c0392b', '外交': '#2980b9'}}
 
+
+def _cfg(**over):
+    base = json.loads(json.dumps(CFG))
+    base.update(over)
+    return base
+
+
 class TestVerify(unittest.TestCase):
     def test_valid_passes(self):
         r = verify(_tl(), CFG)
@@ -47,6 +54,208 @@ class TestVerify(unittest.TestCase):
         tl = _tl()
         tl['groups'][0]['events'][0]['category'] = '核'
         self.assertTrue(verify(tl, CFG)['errors'])
+
+    def test_disputed_category_warning(self):
+        cfg = dict(CFG)
+        cfg['categories'] = dict(CFG['categories'], 争议='#7f8c8d')
+        tl = _tl()
+        tl['groups'][0]['events'][0]['category'] = '争议'
+        r = verify(tl, cfg)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('争议' in w and '分类' in w for w in r['warnings']))
+
+    def test_tags_must_be_array_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = '抖音'
+        self.assertTrue(any('tags' in e for e in verify(tl, CFG)['errors']))
+
+    def test_tags_empty_string_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['']
+        self.assertTrue(any('tags' in e for e in verify(tl, CFG)['errors']))
+
+    def test_duplicate_tags_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['抖音', '抖音']
+        self.assertTrue(any('重复' in e for e in verify(tl, CFG)['errors']))
+
+    def test_tags_non_string_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = [{'x': 1}]
+        self.assertTrue(any('tags' in e for e in verify(tl, CFG)['errors']))
+
+    def test_facets_must_be_array_error(self):
+        cfg = _cfg(facets={'平台': ['抖音']})
+        self.assertTrue(any('facets' in e for e in verify(_tl(), cfg)['errors']))
+
+    def test_facet_requires_name_and_values_error(self):
+        cfg = _cfg(facets=[{'name': '平台'}])
+        self.assertTrue(any('values' in e for e in verify(_tl(), cfg)['errors']))
+
+    def test_duplicate_facet_values_error(self):
+        cfg = _cfg(facets=[{'name': 'A', 'values': ['x']}, {'name': 'B', 'values': ['x']}])
+        self.assertTrue(any('重复' in e or '唯一' in e for e in verify(_tl(), cfg)['errors']))
+
+    def test_category_value_cannot_be_facet_value_error(self):
+        cfg = _cfg(facets=[{'name': '领域', 'values': ['军事', '外交']}])
+        self.assertTrue(any('分类' in e and 'facet' in e for e in verify(_tl(), cfg)['errors']))
+
+    def test_facet_values_unhashable_error_not_crash(self):
+        for bad in ({'x': 1}, ['抖音']):
+            with self.subTest(bad=bad):
+                cfg = _cfg(facets=[{'name': '平台', 'values': [bad, '抖音']}])
+                r = verify(_tl(), cfg)
+                self.assertTrue(any('非字符串' in e or 'facets' in e for e in r['errors']))
+
+    def test_tag_not_in_any_facet_error(self):
+        cfg = _cfg(facets=[{'name': '平台', 'values': ['抖音', '微博']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['快手']
+        self.assertTrue(any('快手' in e for e in verify(tl, cfg)['errors']))
+
+    def test_tag_equals_category_without_facets_error(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['军事']
+        r = verify(tl, CFG)
+        self.assertTrue(any('主分类' in e and '标签' in e for e in r['errors']))
+
+    def test_tags_without_facets_warning(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['抖音']
+        r = verify(tl, CFG)
+        self.assertEqual(r['errors'], [])
+        self.assertTrue(any('facets' in w for w in r['warnings']))
+
+    def test_empty_facets_with_tags_warning(self):
+        cfg = _cfg(facets=[])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['抖音']
+        r = verify(tl, cfg)
+        self.assertTrue(any('facets' in w for w in r['warnings']))
+
+    def test_facet_with_single_value_warning(self):
+        cfg = _cfg(facets=[{'name': '研究性质', 'values': ['理论']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['理论']
+        r = verify(tl, cfg)
+        self.assertTrue(any('只有一个值' in w or '1 个值' in w for w in r['warnings']))
+
+    def test_unused_facet_value_warning(self):
+        cfg = _cfg(facets=[{'name': '研究性质', 'values': ['理论', '实验']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['理论']
+        r = verify(tl, cfg)
+        self.assertTrue(any('实验' in w and '未使用' in w for w in r['warnings']))
+
+    def test_single_use_tag_warning_and_rationale_suppresses(self):
+        cfg = _cfg(facets=[{'name': '研究性质', 'values': ['理论', '实验']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['理论']
+        tl['groups'][0]['events'].append({
+            'time': '上午', 'category': '军事', 'major': True,
+            'title': '事件B', 'content': '内容[日期核验: 多源一致]',
+            'tags': ['实验'],
+            'sources': [{'url': 'https://e.com/b', 'name': '源B', 'level': 1}],
+        })
+        r = verify(tl, cfg)
+        self.assertTrue(any('只被 1 条' in w for w in r['warnings']))
+        cfg['facet_rationale'] = '示例：两个标签都是唯一定义性节点'
+        r2 = verify(tl, cfg)
+        self.assertFalse(any('只被 1 条' in w for w in r2['warnings']))
+
+    def test_event_tags_over_six_warning(self):
+        cfg = _cfg(facets=[{'name': '标签', 'values': [f't{i}' for i in range(7)]}],
+                   facet_rationale='示例：展示多标签上限')
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = [f't{i}' for i in range(7)]
+        r = verify(tl, cfg)
+        self.assertTrue(any('标签' in w and '6' in w for w in r['warnings']))
+
+    def test_more_than_six_categories_warning(self):
+        cfg = _cfg(categories={f'类{i}': '#000' for i in range(7)})
+        tl = _tl()
+        tl['groups'][0]['events'][0]['category'] = '类0'
+        r = verify(tl, cfg)
+        self.assertTrue(any('6' in w and '分类' in w for w in r['warnings']))
+
+    def test_more_than_six_categories_with_rationale_clean(self):
+        cfg = _cfg(categories={f'类{i}': '#000' for i in range(7)},
+                   facet_rationale='示例：7 类均为独立分支')
+        tl = _tl()
+        tl['groups'][0]['events'][0]['category'] = '类0'
+        self.assertEqual(verify(tl, cfg)['warnings'], [])
+
+    def test_one_event_category_warning(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['major'] = False
+        r = verify(tl, CFG)
+        self.assertTrue(any('只有 1 条' in w or '1 条事件' in w for w in r['warnings']))
+
+    def test_one_event_category_with_star_clean(self):
+        tl = _tl()
+        tl['groups'][0]['events'][0]['major'] = False
+        tl['groups'][0]['events'][0]['star'] = True
+        r = verify(tl, CFG)
+        self.assertFalse(any('只有 1 条' in w or '1 条事件' in w for w in r['warnings']))
+
+    def test_tag_equals_group_label_warning(self):
+        cfg = _cfg(facets=[{'name': '时间', 'values': ['2022年2月24日', '其他']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['2022年2月24日']
+        r = verify(tl, cfg)
+        self.assertTrue(any('分组' in w or '时间' in w for w in r['warnings']))
+
+    def test_tag_disputed_warning(self):
+        cfg = _cfg(facets=[{'name': '话题性质', 'values': ['争议', '争议话题']}])
+        tl = _tl()
+        tl['groups'][0]['events'][0]['tags'] = ['争议']
+        r = verify(tl, cfg)
+        self.assertTrue(any('disputed' in w for w in r['warnings']))
+
+    def test_coverage_valid_passes(self):
+        tl = _tl(coverage={
+            'branches': [{'name': '分支A', 'planned': 1, 'actual': 1, 'note': ''}],
+            'saturation': '两批来源无新增 major 节点',
+            'uncovered': [],
+        })
+        self.assertEqual(verify(tl, CFG)['errors'], [])
+
+    def test_coverage_not_object_error(self):
+        tl = _tl(coverage='bad')
+        self.assertTrue(verify(tl, CFG)['errors'])
+
+    def test_coverage_missing_branches_error(self):
+        tl = _tl(coverage={'saturation': 'x'})
+        self.assertTrue(verify(tl, CFG)['errors'])
+
+    def test_coverage_branch_or_uncovered_invalid_error(self):
+        tl = _tl(coverage={
+            'branches': [{'name': 'x', 'planned': -1, 'actual': '2'}],
+            'saturation': 'x',
+            'uncovered': [{'branch': 'x'}],
+        })
+        self.assertGreaterEqual(len(verify(tl, CFG)['errors']), 2)
+
+    def test_facet_rationale_must_be_nonempty_string_error(self):
+        self.assertTrue(verify(_tl(), _cfg(facet_rationale=123))['errors'])
+        self.assertTrue(verify(_tl(), _cfg(facet_rationale=''))['errors'])
+
+    def test_all_examples_verify_clean(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        pairs = [
+            ('event-example.json', 'example-config.json'),
+            ('person-example.json', 'person-config.json'),
+            ('concept-example.json', 'concept-config.json'),
+        ]
+        for data_file, config_file in pairs:
+            with self.subTest(example=data_file):
+                with open(os.path.join(root, 'examples', data_file), encoding='utf-8') as f:
+                    timeline = json.load(f)
+                with open(os.path.join(root, 'examples', config_file), encoding='utf-8') as f:
+                    config = json.load(f)
+                r = verify(timeline, config)
+                self.assertEqual(r['errors'], [])
+                self.assertEqual(r['warnings'], [])
 
     def test_stats_without_source_or_note_error(self):
         tl = _tl()

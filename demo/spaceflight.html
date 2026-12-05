@@ -387,6 +387,178 @@
             display: block;
             height: var(--sticky-h, 58px);
         }
+
+        .facet-panel {
+            position: fixed;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(760px, calc(100vw - 24px));
+            max-height: 70vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 16px 48px var(--shadow);
+            padding: 16px;
+            z-index: 400;
+        }
+
+        .facet-panel[hidden] {
+            display: none;
+        }
+
+        .facet-panel {
+            padding-bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+
+        body.facet-open .toc,
+        body.facet-open .sticky-btns,
+        body.facet-open .scroll-top {
+            display: none !important;
+        }
+
+        .facet-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .facet-panel-close {
+            border: none;
+            background: transparent;
+            color: var(--text-tertiary);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            min-width: 32px;
+            min-height: 32px;
+        }
+
+        .facet-group {
+            margin-bottom: 14px;
+        }
+
+        .facet-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .facet-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .facet-value {
+            min-height: 34px;
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .facet-value.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .facet-value-count {
+            opacity: 0.65;
+            margin-left: 4px;
+            font-size: 11px;
+        }
+
+        .active-tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 4px;
+        }
+
+        .active-tags[hidden] {
+            display: none;
+        }
+
+        .active-tags-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .active-tag,
+        .active-tags-clear {
+            min-height: 30px;
+            padding: 3px 10px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .active-tag {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .facet-panel-foot {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .facet-clear {
+            min-height: 34px;
+            padding: 4px 14px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .facet-panel {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                transform: none;
+                width: auto;
+                border-radius: 16px 16px 0 0;
+                max-height: 70vh;
+            }
+
+            .facet-value {
+                min-height: 44px;
+            }
+
+            .facet-clear,
+            .facet-panel-close,
+            .active-tag,
+            .active-tags-clear,
+            #facetToggle {
+                min-height: 44px;
+            }
+
+            .facet-panel-close {
+                min-width: 44px;
+            }
+        }
         .toolbar .search-box {
             flex: 1 1 220px;
             min-width: 180px;
@@ -1666,6 +1838,37 @@
         .event-content {
             line-height: 1.8;
             text-align: justify;
+        }
+
+        .event-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .event-tag,
+        .event-tag-more {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            line-height: 1.6;
+            padding: 1px 8px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        [data-theme="dark"] .event-tag,
+        [data-theme="dark"] .event-tag-more {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .event-tag-more {
+            color: var(--text-tertiary);
         }
 
         .stat-value {
@@ -3940,7 +4143,7 @@
     </select>
     <!-- 数据注入（generate_html.py 替换占位符后即为 timeline.json / config.json 内容） -->
     <script>window.TIMELINE_DATA = {"version": "1.0", "mode": "event", "topic": {"title": "中国航天大事记", "subtitle": "1956 - 2026", "intro": "从 1956 年国防部第五研究院成立算起，中国航天走过了七十年。这条时间线挑出其中的 14 个转折点：第一颗卫星、第一艘飞船、第一次载人、第一次月背软着陆、第一次月背采样返回，一直到 2026 年首次有外籍航天员进入中国空间站。\n\n每个节点都标注了日期核验来源，主要依据新华社与国家航天局的公开报道。适合想快速建立整体脉络、又不想从头读完整部航天史的读者。", "overview": [{"label": "起步 1956-1975", "text": "从五院成立到东方红一号、返回式卫星，解决有无问题。"}, {"label": "载人 1999-2013", "text": "神舟系列从无人到载人，最终掌握出舱与交会对接技术。"}, {"label": "探月 2007-2024", "text": "嫦娥工程从绕月到落月，再到人类首次月背采样返回。"}, {"label": "深空与导航 2020", "text": "天问一号开启行星际探测，北斗三号建成全球导航系统。"}, {"label": "空间站 2021-2026", "text": "从核心舱发射到 T 字构型建成，2026 年首次迎来外籍航天员。"}]}, "groups": [{"label": "1956年10月8日", "events": [{"time": "1956年10月8日", "category": "创业", "major": true, "title": "国防部第五研究院成立，中国航天事业起步", "content": "1956 年 10 月 8 日，中国第一个火箭导弹研制机构国防部第五研究院成立，钱学森任院长，这一天被视为中国航天事业的起点。五院成立时，中国工业基础薄弱，连一枚像样的导弹都没有造过，研究人员平均年龄不到三十岁。此后十年间，中国完成了从仿制到自行设计的跨越，1960 年第一枚导弹发射试验成功，1964 年第一枚内载小白鼠的生物火箭发射成功，为 1970 年发射卫星积累了技术。七十周年时，官方叙事把 1956 年作为整条时间线的零点。[日期核验: 国家航天局《中国航天事业记事》与新华社 70周年时间线均记为 1956年10月8日]", "sources": [{"url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6795593/content.html", "name": "国家航天局（中国航天事业记事）", "level": 1}, {"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "1970年4月24日", "events": [{"time": "1970年4月24日", "category": "卫星", "major": true, "star": true, "title": "东方红一号发射，中国成为第五个自主发射卫星的国家", "content": "1970 年 4 月 24 日，中国第一颗人造地球卫星东方红一号在酒泉卫星发射中心由长征一号运载火箭发射成功，中国成为世界上第五个能够自主发射卫星的国家。卫星重 173 千克，在轨播放《东方红》乐曲，通过地面转播让全世界听到了中国的声音。这颗卫星的研制条件极为有限，计算靠手摇计算机与算盘，测试靠土法上马，它的成功使中国在航天领域进入世界前列，也使 4 月 24 日后来成为中国航天日。[日期核验: 新华社 70周年时间线与国家航天局记事均记为 1970年4月24日]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6795593/content.html", "name": "国家航天局（中国航天事业记事）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758968/n6758972/c10004149/content.html", "name": "国家航天局（中国第一颗人造卫星 东方红一号）", "level": 1}]}]}, {"label": "1975年11月26日", "events": [{"time": "1975年11月26日", "category": "卫星", "major": true, "title": "首颗返回式卫星发射并成功回收", "content": "1975 年 11 月 26 日，中国第一颗返回式卫星被准确送入预定轨道，在轨运行 3 天后，回收舱成功返回地面，中国成为世界上第三个掌握卫星返回技术的国家。返回式卫星的价值在于它能把太空中的观测结果带回地面：胶片、材料样品、生物样本都需要实体回收。这项技术后来直接支撑了可返回的载人飞船研制，两者在再入防热、姿态控制、着陆回收上高度相通。[日期核验: 新华社 70周年时间线与国家航天局《中国航天事业记事》均记为 1975年11月26日发射、3天后回收]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6795593/content.html", "name": "国家航天局（中国航天事业记事）", "level": 1}]}]}, {"label": "1999年11月20日", "events": [{"time": "1999年11月20日", "category": "载人", "major": false, "title": "神舟一号无人试验飞船首飞，实现天地往返", "content": "1999 年 11 月 20 日，中国第一艘试验飞船神舟一号从酒泉卫星发射中心发射升空，在太空遨游 21 小时后返回地球，成功实现天地往返的重大突破。神舟一号是一艘无人飞船，主要验证飞船返回技术、再入防热、着陆回收等关键环节。它没有载人，但把载人航天最危险的几段流程先跑了一遍。此后到 2002 年，神舟二号至四号继续以无人状态积累数据，为神舟五号载人飞行做准备。[日期核验: 新华社 70周年时间线记录 1999年11月20日发射，在轨21小时后返回]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2003年10月15日", "events": [{"time": "2003年10月15日", "category": "载人", "major": true, "star": true, "title": "神舟五号载人飞行成功，杨利伟成为中国首位航天员", "content": "2003 年 10 月 15 日，神舟五号飞船发射成功，航天员杨利伟搭乘飞船在轨飞行 14 圈，历时 21 小时 23 分后安全返回。中国由此成为世界上第三个独立掌握载人航天技术的国家。这次飞行的分量在于它验证的是完整闭环：从火箭逃逸救生、飞船生命保障，到测控通信、着陆回收，任何一环出问题都无法载人。从 1992 年载人航天工程立项算起，到实现首次载人飞行用了十一年，其间经过四次无人飞船试验。[日期核验: 新华社 70周年时间线记录 2003年10月15日发射，在轨14圈、历时21小时23分]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}, {"url": "https://www.cmse.gov.cn/xwzx/202310/t20231015_54387.html", "name": "中国载人航天工程网（神五飞天20年）", "level": 1}]}]}, {"label": "2007年10月24日", "events": [{"time": "2007年10月24日", "category": "探月", "major": true, "title": "嫦娥一号发射，中国探月工程迈出第一步", "content": "2007 年 10 月 24 日，长征三号甲运载火箭在西昌卫星发射中心将中国首颗月球探测卫星嫦娥一号送入预定轨道。嫦娥一号完成绕月飞行，获取了全月面影像、月表元素分布等科学数据；2008 年 11 月 12 日，依据其拍摄数据制作的中国第一幅全月球影像图公布。作为探月工程三步走中绕的第一步，嫦娥一号的意义不只是科学产出，更在于验证了地月转移轨道设计、远距离测控通信等一整套深空任务所需的工程能力。[日期核验: 新华社 70周年时间线记录 2007年10月24日发射，2008年11月12日公布影像图]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2013年12月14日", "events": [{"time": "2013年12月14日", "category": "探月", "major": true, "title": "嫦娥三号月面软着陆，中国航天器首次降落在地外天体", "content": "2013 年 12 月 2 日嫦娥三号发射成功，12 月 14 日探测器成功着陆在月球虹湾地区，这是中国航天器首次在地外天体实现软着陆。嫦娥三号由着陆器与玉兔号月球车组成，着陆后开展地形地貌探测、月壤成分分析等任务。相比嫦娥一号的绕月，这一次是真正的落月，技术难度跨了一个台阶：需要解决着陆过程的自主导航、悬停避障、发动机变推力控制等一系列问题，为后来的嫦娥四号、五号、六号铺平了道路。[日期核验: 新华社 70周年时间线记录 12月2日发射、12月14日着陆]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2016年11月3日", "events": [{"time": "2016年11月3日", "category": "运载", "major": false, "title": "长征五号首飞，中国火箭运载能力进入国际先进行列", "content": "2016 年 11 月 3 日 20 时 43 分，中国最大推力的新一代运载火箭长征五号在文昌航天发射场点火升空，约 30 分钟后载荷组合体与火箭分离并进入预定轨道，首飞成功。长五采用液氢液氧与液氧煤油发动机，起飞推力超过千吨，使中国火箭的地球同步转移轨道运载能力提升到十吨级，为后续空间站舱段、嫦娥五号、天问一号等重大任务提供了运力基础。它也因此被称为中国航天进入大火箭时代的标志。[日期核验: 新华社 70周年时间线记录 2016年11月3日20时43分发射]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2020年7月23日", "events": [{"time": "2020年7月23日", "category": "深空", "major": true, "title": "天问一号发射，中国人首次自主探测火星", "content": "2020 年 7 月 23 日 12 时 41 分，首次火星探测任务天问一号探测器在文昌航天发射场由长征五号遥四运载火箭发射升空，开启中国自主行星际探测。天问一号用一次任务同时实现对火星的环绕、着陆与巡视，这在世界航天史上没有先例。2021 年 5 月，着陆巡视器成功着陆火星乌托邦平原南部，祝融号火星车开始巡视探测，中国由此成为第二个成功着陆火星的国家。任务实现了从地月系到行星际的跨越。[日期核验: 新华社 70周年时间线记录 2020年7月23日12时41分发射，着陆时间见同篇 2021 年记述]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6812001/content.html", "name": "国家航天局（首次火星探测任务着陆火星圆满成功）", "level": 1}]}]}, {"label": "2020年7月31日", "events": [{"time": "2020年7月31日", "category": "导航", "major": true, "title": "北斗三号全球卫星导航系统建成开通", "content": "2020 年 6 月 23 日，北斗三号全球卫星导航系统最后一颗组网卫星在西昌卫星发射中心发射升空；7 月 31 日，系统全面建成并正式开通服务。中国由此成为世界上第三个独立拥有全球卫星导航系统的国家。北斗三号提供定位导航授时、短报文通信、国际搜救等服务，短报文是与其他全球系统相比的差异化能力，在没有地面移动网络的区域仍可发送短消息。系统建成后广泛应用于交通、农业、防灾减灾与大众消费领域。[日期核验: 新华社 70周年时间线记录 2020年6月23日发射、7月31日建成开通]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2021年4月29日", "events": [{"time": "2021年4月29日", "category": "空间站", "major": true, "title": "天和核心舱发射成功，空间站建造全面展开", "content": "2021 年 4 月 29 日 11 时 23 分，中国空间站天和核心舱在文昌航天发射场由长征五号 B 遥二运载火箭发射升空，准确进入预定轨道。核心舱是空间站的管理与控制中心，提供航天员生活与工作空间，也是后续实验舱对接的基座。它的成功入轨标志着中国载人航天工程从载人飞船阶段、空间实验室阶段，正式跨入空间站阶段。同年 6 月，神舟十二号乘组进驻，成为空间站的第一批驻留者。[日期核验: 新华社 70周年时间线记录 2021年4月29日11时23分发射]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2022年11月3日", "events": [{"time": "2022年11月3日", "category": "空间站", "major": true, "title": "问天、梦天转位完成，空间站 T 字构型在轨组装完毕", "content": "2022 年 7 月 24 日问天实验舱发射，10 月 31 日梦天实验舱发射，11 月 3 日梦天实验舱完成转位。三个舱段以天和核心舱为中心形成 T 字基本构型，中国空间站由此具备长期有人驻留与大规模科学实验的能力。从核心舱发射到三舱构型建成，前后只用了一年半，这个速度在载人航天史上并不常见。空间站随后进入应用与发展阶段，任务重心从建造转向常态化运营与科学产出。[日期核验: 新华社 70周年时间线记为 2022 年问天、梦天相继发射并完成转位，梦天转位日期为 11月3日]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}]}]}, {"label": "2024年6月25日", "events": [{"time": "2024年6月25日", "category": "探月", "major": true, "title": "嫦娥六号携月背样品返回，人类首次", "content": "嫦娥六号返回器携带 1935.3 克月球背面样品返回地球，完成人类首次月球背面采样返回。此前人类获取的月球样品全部来自正面，嫦娥六号着陆区位于月球背面南极-艾特肯盆地，被认为可能包含月球深部物质，对研究月球早期演化具有独特价值。这一任务也验证了月背中继通信、月背起飞上升等一系列此前未被验证过的技术环节，为后续月球科研站建设积累了工程经验。[日期核验: 新华社 2026年4月24日《时光相册丨70载，中国航天箭指苍穹》记录 2024年6月25日返回]", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10565180/content.html", "name": "国家航天局（嫦娥六号任务圆满成功）", "level": 1}, {"url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10567320/content.html", "name": "国家航天局（1935.3 克样品交接）", "level": 1}]}]}, {"label": "2026年11月25日", "events": [{"time": "2026年11月25日", "category": "载人", "major": true, "star": true, "title": "神舟二十四号发射，中国空间站首次迎来外籍航天员", "content": "北京时间 2026 年 11 月 25 日 8 时 18 分，搭载神舟二十四号载人飞船的长征二号 F 遥二十四运载火箭在酒泉卫星发射中心点火升空，约 10 分钟后船箭分离并进入预定轨道。飞船于 11 时 56 分对接天和核心舱前向端口，对接历时约 3.5 小时；14 时 35 分，在轨的神舟二十三号乘组打开舱门迎接，中外航天员实现首次太空握手。这是载人航天工程立项以来的第 41 次发射，也是首次有外籍航天员参与的载人飞行任务。[日期核验: 人民日报 2026年11月26日 第01版报道，发射、对接、会师时间为北京时间]", "sources": [{"url": "http://paper.people.com.cn/rmrb/pc/content/202611/26/content_30193186.html", "name": "人民日报（2026-11-26 第01版）", "level": 1}]}]}], "stats": [{"key": "lastUpdated", "label": "最后更新", "value": "2026.12.2", "note": "演示数据，最后生成于 2026-12-02"}, {"key": "first_satellite", "label": "首颗卫星", "value": "1970 年", "sources": [{"url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6795593/content.html", "name": "国家航天局（中国航天事业记事）"}]}, {"key": "first_crewed", "label": "首次载人飞行", "value": "2003 年", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）"}]}, {"key": "space_station", "label": "空间站 T 字构型", "value": "2022 年", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）"}]}, {"key": "moon_far_side", "label": "月背采样返回", "value": "2024 年", "sources": [{"url": "https://www.news.cn/politics/20260424/b160696e9098403c8e0ad03670fa0094/c.html", "name": "新华社（中国航天70周年时间线）"}]}]};</script>
-    <script>window.TIMELINE_CONFIG = {"update": {"mode": "manual"}, "timezone": "UTC+8", "order": "asc", "source_levels": [{"level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["cnsa.gov.cn", "news.cn", "xinhuanet.com", "people.com.cn", "cmse.gov.cn"]}, {"level": 2, "desc": "主流媒体/可信参考", "sites": []}], "categories": {"创业": "#5d4037", "卫星": "#2980b9", "载人": "#c0392b", "探月": "#8e44ad", "深空": "#e67e22", "空间站": "#16a085", "导航": "#2c3e50", "运载": "#7f8c8d"}};</script>
+    <script>window.TIMELINE_CONFIG = {"update": {"mode": "manual"}, "timezone": "UTC+8", "order": "asc", "facet_rationale": "8 类为航天子领域；创业/运载/深空/导航各 1 条，均为开创性节点，保留以保留信息", "source_levels": [{"level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["cnsa.gov.cn", "news.cn", "xinhuanet.com", "people.com.cn", "cmse.gov.cn"]}, {"level": 2, "desc": "主流媒体/可信参考", "sites": []}], "categories": {"创业": "#5d4037", "卫星": "#2980b9", "载人": "#c0392b", "探月": "#8e44ad", "深空": "#e67e22", "空间站": "#16a085", "导航": "#2c3e50", "运载": "#7f8c8d"}};</script>
 
     <!-- 阅读进度条 -->
     <div class="reading-progress" id="readingProgress"></div>
@@ -3987,6 +4190,10 @@
             </div>
         </div>
         <div class="toolbar-spacer" id="toolbarSpacer"></div>
+
+        <div class="active-tags" id="activeTagBar" hidden></div>
+
+        <div class="facet-panel" id="facetPanel" hidden></div>
 
         <div class="toc">
             <div class="toc-header">
@@ -4271,60 +4478,168 @@ function scrollToSection(id) {
 
 // 筛选状态变量
 var currentFilter = 'all';
+var selectedTags = new Set();
+var facetValueToFacet = new Map();
+
+function toggleTag(tag) {
+    if (selectedTags.has(tag)) selectedTags.delete(tag);
+    else selectedTags.add(tag);
+    document.querySelectorAll('.facet-value[data-tag]').forEach(function(btn) {
+        var active = selectedTags.has(btn.getAttribute('data-tag'));
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    applyView();
+}
+
+function clearTagFilters() {
+    selectedTags.clear();
+    document.querySelectorAll('.facet-value[data-tag]').forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+    });
+    applyView();
+}
+
+function renderActiveTags() {
+    var bar = document.getElementById('activeTagBar');
+    if (!bar) return;
+    if (!selectedTags.size) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+    }
+    bar.hidden = false;
+    var chips = Array.from(selectedTags).map(function(tag) {
+        return '<button class="active-tag" type="button" data-tag="' + escapeHtml(tag) + '" aria-label="移除标签 ' + escapeHtml(tag) + '">' +
+            escapeHtml(tag) + ' <span aria-hidden="true">×</span></button>';
+    }).join('');
+    bar.innerHTML = '<span class="active-tags-label">已选标签</span>' + chips +
+        '<button class="active-tags-clear" type="button" onclick="clearTagFilters()">清除</button>';
+    bar.querySelectorAll('.active-tag').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            toggleTag(btn.getAttribute('data-tag'));
+        });
+    });
+}
+
+function cardMatchesTags(card) {
+    if (!selectedTags.size) return true;
+    var tags;
+    try {
+        tags = new Set(JSON.parse(card.getAttribute('data-tags') || '[]'));
+    } catch (e) {
+        tags = new Set();
+    }
+    var byFacet = {};
+    selectedTags.forEach(function(tag) {
+        var facet = facetValueToFacet.get(tag) || '标签';
+        if (!byFacet[facet]) byFacet[facet] = [];
+        byFacet[facet].push(tag);
+    });
+    return Object.keys(byFacet).every(function(facet) {
+        return byFacet[facet].some(function(tag) { return tags.has(tag); });
+    });
+}
 
 function filterByTag(tag, btn) {
     currentFilter = tag;
+    if (tag === 'all') {
+        selectedTags.clear();
+        document.querySelectorAll('.facet-value[data-tag]').forEach(function(b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
+    }
     document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    filterEvents();
+    applyView();
 }
 
-function filterEvents() {
+function clearHighlights(el) {
+    if (!el) return;
+    el.querySelectorAll('mark.search-highlight').forEach(function(mark) {
+        mark.parentNode.replaceChild(document.createTextNode(mark.textContent), mark);
+    });
+    el.normalize();
+}
+
+function highlightText(el, keyword) {
+    if (!el) return;
+    clearHighlights(el);
+    if (!keyword) return;
+    var lowerKeyword = keyword.toLowerCase();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) textNodes.push(node);
+    textNodes.forEach(function(textNode) {
+        var text = textNode.nodeValue;
+        var lowerText = text.toLowerCase();
+        var index = lowerText.indexOf(lowerKeyword);
+        if (index === -1) return;
+        var fragment = document.createDocumentFragment();
+        var last = 0;
+        while (index !== -1) {
+            if (index > last) fragment.appendChild(document.createTextNode(text.slice(last, index)));
+            var mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.slice(index, index + keyword.length);
+            fragment.appendChild(mark);
+            last = index + keyword.length;
+            index = lowerText.indexOf(lowerKeyword, last);
+        }
+        if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+        textNode.parentNode.replaceChild(fragment, textNode);
+    });
+}
+
+function applyView() {
+    var input = document.getElementById('searchInput');
+    var rawKeyword = input ? input.value.trim() : '';
+    var keyword = rawKeyword.toLowerCase();
+    eventCards = [];
+    currentHighlightIndex = -1;
+    document.querySelectorAll('.event-card').forEach(function(card) {
+        card.style.outline = 'none';
+    });
     var events = document.querySelectorAll('.event-card');
     var dateGroups = document.querySelectorAll('.date-group');
-    var hasVisibleEvent = false;
 
-    // data-filter 值即中文类别名，与卡片 category 文字直接相等比较
     events.forEach(function(event) {
-        var categoryMatch = currentFilter === 'all';
+        var titleEl = event.querySelector('.event-title-text');
+        var contentEl = event.querySelector('.event-content');
+        var titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+        var contentText = contentEl ? contentEl.textContent.toLowerCase() : '';
+        var searchMatch = !keyword || titleText.indexOf(keyword) !== -1 || contentText.indexOf(keyword) !== -1;
 
-        if (!categoryMatch) {
-            if (currentFilter === 'star') {
-                categoryMatch = event.classList.contains('star-event');
-            } else {
-                var tags = event.querySelectorAll('.category-tag');
-                tags.forEach(function(tag) {
-                    if (tag.textContent.trim() === currentFilter) {
-                        categoryMatch = true;
-                    }
-                });
-            }
+        var filterMatch = true;
+        if (currentFilter === 'star') {
+            filterMatch = event.getAttribute('data-star') === 'true';
+        } else if (currentFilter === 'disputed') {
+            filterMatch = event.getAttribute('data-disputed') === 'true';
+        } else if (currentFilter !== 'all') {
+            filterMatch = event.getAttribute('data-category') === currentFilter;
         }
+        if (filterMatch) filterMatch = cardMatchesTags(event);
 
-        var shouldShow = categoryMatch;
-        if (shouldShow) {
-            event.classList.remove('hidden');
-            hasVisibleEvent = true;
-        } else {
-            event.classList.add('hidden');
-        }
+        var visible = searchMatch && filterMatch;
+        event.classList.toggle('hidden', !visible);
+        event.classList.toggle('search-match', !!(searchMatch && keyword));
+        highlightText(titleEl, searchMatch ? keyword : '');
+        highlightText(contentEl, searchMatch ? keyword : '');
     });
 
-    // 更新日期组的显示状态
     dateGroups.forEach(function(group) {
         var visibleEvents = group.querySelectorAll('.event-card:not(.hidden)');
-        if (visibleEvents.length === 0) {
-            group.classList.add('hidden');
-        } else {
-            group.classList.remove('hidden');
-        }
+        group.classList.toggle('hidden', visibleEvents.length === 0);
     });
 
-    // 显示筛选结果提示
-    updateFilterResult();
+    renderActiveTags();
+    updateFilterResult(rawKeyword);
 }
 
-function updateFilterResult() {
+function updateFilterResult(keyword) {
     var visibleEvents = document.querySelectorAll('.event-card:not(.hidden)').length;
     var resultDiv = document.getElementById('filterResult');
 
@@ -4336,16 +4651,21 @@ function updateFilterResult() {
         timeline.parentNode.insertBefore(resultDiv, timeline);
     }
 
-    var filterNames = { 'all': '全部', 'star': '星标事件' };
+    var filterNames = { 'all': '全部', 'star': '星标事件', 'disputed': '争议事件' };
+    var activeFilter = currentFilter !== 'all' ? (filterNames[currentFilter] || currentFilter) : '';
+    var hasTags = selectedTags.size > 0;
 
-    var activeFilter = currentFilter !== 'all' ? (filterNames[currentFilter] || currentFilter) : null;
-
-    if (activeFilter) {
-        resultDiv.innerHTML = '当前显示：<strong>' + activeFilter + '</strong> 共 ' + visibleEvents + ' 条事件';
-        resultDiv.classList.add('show');
-    } else {
+    if (!keyword && !activeFilter && !hasTags) {
         resultDiv.classList.remove('show');
+        return;
     }
+
+    var parts = [];
+    if (keyword) parts.push('搜索 "' + escapeHtml(keyword) + '"');
+    if (activeFilter) parts.push(escapeHtml(activeFilter));
+    if (hasTags) parts.push('标签 ' + selectedTags.size + ' 个');
+    resultDiv.innerHTML = '当前显示：<strong>' + parts.join(' + ') + '</strong> 共 ' + visibleEvents + ' 条事件';
+    resultDiv.classList.add('show');
 }
 
 function setSort(order, btn) {
@@ -4662,6 +4982,11 @@ function setSort(order, btn) {
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
+                var facetPanel = document.getElementById('facetPanel');
+                if (facetPanel && !facetPanel.hidden) {
+                    toggleFacetPanel(false);
+                    return;
+                }
                 var modals = document.querySelectorAll('.modal-overlay');
                 modals.forEach(function(m) { m.style.display = 'none'; });
                 return;
@@ -4692,90 +5017,11 @@ function setSort(order, btn) {
         });
 
         document.getElementById('searchInput').addEventListener('input', function() {
-            var keyword = this.value.trim().toLowerCase();
             currentHighlightIndex = -1;
             eventCards = [];
-
-            // 搜索高亮功能
-            var allEvents = document.querySelectorAll('.event-card');
-            var hasMatch = false;
-
-            allEvents.forEach(function(event) {
-                // 移除之前的高亮（只操作标题文本与正文，不触碰 category-tag/star-badge/disputed-badge 等子元素）
-                var titleTextEl = event.querySelector('.event-title-text');
-                var contentEl = event.querySelector('.event-content');
-
-                if (titleTextEl) titleTextEl.innerHTML = titleTextEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
-                if (contentEl) contentEl.innerHTML = contentEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
-
-                if (keyword === '') {
-                    event.style.display = '';
-                    event.classList.remove('search-match');
-                    return;
-                }
-
-                var titleText = titleTextEl ? titleTextEl.textContent.toLowerCase() : '';
-                var contentText = contentEl ? contentEl.textContent.toLowerCase() : '';
-
-                if (titleText.includes(keyword) || contentText.includes(keyword)) {
-                    event.style.display = '';
-                    event.classList.add('search-match');
-                    hasMatch = true;
-
-                    // 高亮匹配文本（标题高亮只作用于 .event-title-text，避免破坏角标与类别标签）
-                    if (titleTextEl) {
-                        var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-                        titleTextEl.innerHTML = titleTextEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
-                    }
-                    if (contentEl) {
-                        var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-                        contentEl.innerHTML = contentEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
-                    }
-                } else {
-                    event.style.display = 'none';
-                    event.classList.remove('search-match');
-                }
-            });
-
-            // 更新日期组显示
-            document.querySelectorAll('.date-group').forEach(function(group) {
-                var visibleEvents = group.querySelectorAll('.event-card:not([style*="display: none"])');
-                if (visibleEvents.length === 0 && keyword !== '') {
-                    group.style.display = 'none';
-                } else {
-                    group.style.display = '';
-                }
-            });
-
-            // 显示搜索结果提示
-            updateSearchResult(keyword, hasMatch);
+            applyView();
         });
 
-        function updateSearchResult(keyword, hasMatch) {
-            var resultDiv = document.getElementById('searchResult');
-            if (!resultDiv) {
-                resultDiv = document.createElement('div');
-                resultDiv.id = 'searchResult';
-                resultDiv.className = 'search-result-count';
-                var searchBox = document.querySelector('.search-box');
-                searchBox.parentNode.insertBefore(resultDiv, searchBox.nextSibling);
-            }
-
-            if (keyword === '') {
-                resultDiv.style.display = 'none';
-                return;
-            }
-
-            var matchCount = document.querySelectorAll('.event-card.search-match').length;
-            if (hasMatch) {
-                resultDiv.innerHTML = '搜索 "<strong>' + keyword + '</strong>" 找到 ' + matchCount + ' 条结果';
-                resultDiv.className = 'search-result-count success';
-            } else {
-                resultDiv.innerHTML = '搜索 "<strong>' + keyword + '</strong>" 未找到结果';
-                resultDiv.className = 'search-result-count empty';
-            }
-            resultDiv.style.display = 'block';
-        }
     </script>
 
     <script>
@@ -4856,8 +5102,17 @@ function setSort(order, btn) {
             : '';
         const tagColorStyle = catColor ? `style="background:${catColor}"` : '';
 
+        const tags = Array.isArray(event.tags)
+            ? event.tags.filter(t => typeof t === 'string' && t.trim())
+            : [];
+        const tagHtml = tags.slice(0, 3)
+            .map(t => `<span class="event-tag">${escapeHtml(t)}</span>`).join('');
+        const moreTag = tags.length > 3
+            ? `<span class="event-tag-more" title="${escapeHtml(tags.join('、'))}">+${tags.length - 3}</span>`
+            : '';
+
         return `
-            <div class="event-card${event.star ? ' star-event' : ''} ${sourceQualityClass}" ${colorStyle} ${anchorId ? `id="${escapeHtml(anchorId)}"` : ''}>
+            <div class="event-card${event.star ? ' star-event' : ''} ${sourceQualityClass}" data-category="${escapeHtml(event.category)}" data-tags="${escapeHtml(JSON.stringify(tags))}" data-star="${event.star ? 'true' : 'false'}" data-disputed="${event.disputed ? 'true' : 'false'}" ${colorStyle} ${anchorId ? `id="${escapeHtml(anchorId)}"` : ''}>
                 <div class="event-time">${escapeHtml(event.time)}</div>
                 <div class="event-header">
                     <div class="event-title">
@@ -4869,6 +5124,7 @@ function setSort(order, btn) {
                     ${anchorId ? `<button class="event-share" onclick="shareEvent(this.dataset.aid)" data-aid="${escapeHtml(anchorId)}" title="分享此事件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>` : ''}
                 </div>
                 <div class="event-content">${escapeHtml(event.content)}</div>
+                ${tags.length ? `<div class="event-tags">${tagHtml}${moreTag}</div>` : ''}
                 ${sources.length > 0 ? `<div class="event-sources">${sourceLinks}</div>` : '<div class="event-sources no-source-warning">⚠️ 暂无来源</div>'}
             </div>
         `;
@@ -5041,6 +5297,92 @@ function setSort(order, btn) {
             '</a>';
     }
 
+    function toggleFacetPanel(force) {
+        var panel = document.getElementById('facetPanel');
+        if (!panel) return;
+        var open = typeof force === 'boolean' ? force : panel.hidden;
+        panel.hidden = !open;
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', '更多筛选');
+        document.body.classList.toggle('facet-open', open);
+        if (open && window.innerWidth > 768) {
+            var toolbar = document.getElementById('mainToolbar');
+            var top = toolbar
+                ? Math.max(8, Math.min(toolbar.getBoundingClientRect().bottom + 8, window.innerHeight - 140))
+                : 8;
+            panel.style.top = top + 'px';
+            panel.style.maxHeight = Math.max(120, window.innerHeight - top - 12) + 'px';
+        } else {
+            panel.style.top = '';
+            panel.style.maxHeight = '';
+        }
+        var btn = document.getElementById('facetToggle');
+        if (btn) {
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-controls', 'facetPanel');
+        }
+        if (open) {
+            var close = panel.querySelector('.facet-panel-close');
+            if (close) close.focus();
+        }
+    }
+
+    function renderFacetPanel(data, config) {
+        var panel = document.getElementById('facetPanel');
+        if (!panel) return;
+        var events = (data.groups || []).reduce(function(acc, g) {
+            return acc.concat(g.events || []);
+        }, []);
+        var counts = Object.create(null);
+        var allTags = [];
+        events.forEach(function(ev) {
+            (Array.isArray(ev.tags) ? ev.tags : []).forEach(function(tag) {
+                if (typeof tag !== 'string' || !tag) return;
+                if (!Object.prototype.hasOwnProperty.call(counts, tag)) {
+                    counts[tag] = 0;
+                    allTags.push(tag);
+                }
+                counts[tag] += 1;
+            });
+        });
+        var facetDefs = (config && Array.isArray(config.facets) && config.facets.length)
+            ? config.facets
+            : (allTags.length ? [{ name: '标签', values: allTags }] : []);
+        facetValueToFacet = new Map();
+        facetDefs.forEach(function(facet) {
+            (facet.values || []).forEach(function(value) {
+                facetValueToFacet.set(value, facet.name);
+            });
+        });
+        if (!facetDefs.length) return;
+
+        var groupsHtml = facetDefs.map(function(facet) {
+            var values = (facet.values || []).filter(function(v) { return counts[v]; });
+            if (!values.length) return '';
+            var shown = values.slice(0, 6);
+            var extra = values.slice(6);
+            var btn = function(v) {
+                return '<button class="facet-value" data-tag="' + escapeHtml(v) + '" data-facet="' + escapeHtml(facet.name) + '" aria-pressed="false" onclick="toggleTag(this.dataset.tag)">' +
+                    escapeHtml(v) + '<span class="facet-value-count">' + counts[v] + '</span></button>';
+            };
+            var extraHtml = extra.map(function(v) {
+                return btn(v).replace('class="facet-value"', 'class="facet-value facet-value-extra" hidden');
+            }).join('');
+            var moreBtn = extra.length
+                ? '<button class="facet-value facet-more" type="button" onclick="this.parentElement.querySelectorAll(\'.facet-value-extra\').forEach(function(b){b.hidden=false;});this.remove()">更多</button>'
+                : '';
+            return '<div class="facet-group"><div class="facet-group-title">' + escapeHtml(facet.name) + '</div>' +
+                '<div class="facet-values">' + shown.map(btn).join('') + extraHtml + moreBtn + '</div></div>';
+        }).join('');
+
+        panel.innerHTML =
+            '<div class="facet-panel-head"><strong>更多筛选</strong>' +
+            '<button class="facet-panel-close" type="button" onclick="toggleFacetPanel(false)" aria-label="关闭">×</button></div>' +
+            groupsHtml +
+            '<div class="facet-panel-foot"><button class="facet-clear" id="clearTagFilters" type="button" onclick="clearTagFilters()">清除筛选</button></div>';
+    }
+
     /**
      * 筛选按钮动态生成（config.categories → 按钮，含色点；"全部"保留）
      */
@@ -5048,8 +5390,19 @@ function setSort(order, btn) {
         const bar = document.querySelector('.filter-bar');
         if (!bar) return;
         const cats = Object.keys((config && config.categories) || {});
+        const groups = (window.TIMELINE_DATA && window.TIMELINE_DATA.groups) || [];
+        const hasDisputed = groups.some(g => (g.events || []).some(e => e.disputed));
+        const disputedBtn = hasDisputed
+            ? '<button class="filter-btn" data-filter="disputed">🔍 争议</button>'
+            : '';
+        const hasFacetData = groups.some(g => (g.events || []).some(e => Array.isArray(e.tags) && e.tags.length));
+        const facetBtn = hasFacetData
+            ? '<button class="filter-btn" id="facetToggle" aria-expanded="false" aria-controls="facetPanel" onclick="toggleFacetPanel()">更多筛选</button>'
+            : '';
         bar.innerHTML = '<button class="filter-btn active" data-filter="all">全部</button>' +
             '<button class="filter-btn" data-filter="star"><span class="star-text">★</span> 星标</button>' +
+            disputedBtn +
+            facetBtn +
             cats.map(cat =>
                 `<button class="filter-btn" data-filter="${escapeHtml(cat)}"><span class="filter-dot" style="background:${escapeHtml(config.categories[cat])}"></span>${escapeHtml(cat)}</button>`
             ).join('');
@@ -5154,6 +5507,14 @@ function setSort(order, btn) {
         renderOverview();
         renderRepresentative();
         renderFilters(config);
+        renderFacetPanel(data, config);
+        document.addEventListener('click', function(e) {
+            var panel = document.getElementById('facetPanel');
+            var toggle = document.getElementById('facetToggle');
+            if (!panel || panel.hidden) return;
+            if (panel.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+            toggleFacetPanel(false);
+        });
         updateHeader(data);
         console.log('[时间线] 初始化完成');
     }

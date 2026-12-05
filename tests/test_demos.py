@@ -42,7 +42,7 @@ class TestDemosFresh(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_demo_sources_verify_clean(self):
-        """示例数据本身必须能过 verify.py（0 错误）。"""
+        """示例数据本身必须能过 verify.py（0 错误 0 警告）。"""
         from scripts.verify import verify
         for name, data_file, config_file in DEMOS:
             with open(os.path.join(DEMO_DIR, 'sources', data_file), encoding='utf-8') as f:
@@ -51,6 +51,7 @@ class TestDemosFresh(unittest.TestCase):
                 config = json.load(f)
             r = verify(timeline, config)
             self.assertEqual(r['errors'], [], f'demo 数据 {data_file} 有错误: {r["errors"]}')
+            self.assertEqual(r['warnings'], [], f'demo 数据 {data_file} 有警告（示例应保持干净）: {r["warnings"]}')
 
 
 if __name__ == '__main__':

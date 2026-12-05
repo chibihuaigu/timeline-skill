@@ -387,6 +387,178 @@
             display: block;
             height: var(--sticky-h, 58px);
         }
+
+        .facet-panel {
+            position: fixed;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(760px, calc(100vw - 24px));
+            max-height: 70vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 16px 48px var(--shadow);
+            padding: 16px;
+            z-index: 400;
+        }
+
+        .facet-panel[hidden] {
+            display: none;
+        }
+
+        .facet-panel {
+            padding-bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+
+        body.facet-open .toc,
+        body.facet-open .sticky-btns,
+        body.facet-open .scroll-top {
+            display: none !important;
+        }
+
+        .facet-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .facet-panel-close {
+            border: none;
+            background: transparent;
+            color: var(--text-tertiary);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            min-width: 32px;
+            min-height: 32px;
+        }
+
+        .facet-group {
+            margin-bottom: 14px;
+        }
+
+        .facet-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .facet-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .facet-value {
+            min-height: 34px;
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .facet-value.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .facet-value-count {
+            opacity: 0.65;
+            margin-left: 4px;
+            font-size: 11px;
+        }
+
+        .active-tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 4px;
+        }
+
+        .active-tags[hidden] {
+            display: none;
+        }
+
+        .active-tags-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .active-tag,
+        .active-tags-clear {
+            min-height: 30px;
+            padding: 3px 10px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .active-tag {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .facet-panel-foot {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .facet-clear {
+            min-height: 34px;
+            padding: 4px 14px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .facet-panel {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                transform: none;
+                width: auto;
+                border-radius: 16px 16px 0 0;
+                max-height: 70vh;
+            }
+
+            .facet-value {
+                min-height: 44px;
+            }
+
+            .facet-clear,
+            .facet-panel-close,
+            .active-tag,
+            .active-tags-clear,
+            #facetToggle {
+                min-height: 44px;
+            }
+
+            .facet-panel-close {
+                min-width: 44px;
+            }
+        }
         .toolbar .search-box {
             flex: 1 1 220px;
             min-width: 180px;
@@ -1666,6 +1838,37 @@
         .event-content {
             line-height: 1.8;
             text-align: justify;
+        }
+
+        .event-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .event-tag,
+        .event-tag-more {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            line-height: 1.6;
+            padding: 1px 8px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        [data-theme="dark"] .event-tag,
+        [data-theme="dark"] .event-tag-more {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .event-tag-more {
+            color: var(--text-tertiary);
         }
 
         .stat-value {
@@ -3940,7 +4143,7 @@
     </select>
     <!-- 数据注入（generate_html.py 替换占位符后即为 timeline.json / config.json 内容） -->
     <script>window.TIMELINE_DATA = {"version": "1.0", "mode": "person", "topic": {"title": "钱学森", "subtitle": "1911-2009 · 中国航天事业奠基人", "intro": "钱学森（1911-2009），中国空气动力学家、系统科学家，中国航天事业奠基人。早年赴美师从冯·卡门，28岁成名；1955年冲破阻挠回国，先后主持中科院力学所与国防部第五研究院，领导两弹结合试验与东方红一号工程，被誉为\"中国航天之父\"。", "overview": [{"label": "求学期 1911-1935", "text": "上海出生，交大机械系毕业，考取清华留美公费生。"}, {"label": "留美期 1935-1955", "text": "师从冯·卡门，参与创建 JPL，其后被限制离境五年。"}, {"label": "创业期 1955-1966", "text": "回国组建五院，主持导弹与两弹结合试验。"}, {"label": "晚年 1966-2009", "text": "转向系统科学与人材培养，2009 年逝世。"}]}, "groups": [{"label": "1911-1935 早年求学", "events": [{"time": "1911.12", "category": "教育", "major": false, "title": "钱学森出生于上海", "content": "1911年12月，钱学森出生于上海一个书香门第，父亲钱均夫曾任浙江省教育厅厅长。1929年他考入交通大学机械工程学院，主修铁道机械工程，1934年以优异成绩毕业并获得公费留学资格，1935年8月赴美国麻省理工学院航空系深造。少年时期的工程训练为他日后转向航空动力学研究打下基础。", "sources": [{"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1}, {"url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1}]}, {"time": "1935.8", "category": "教育", "major": true, "title": "赴美留学，师从航空大师", "content": "钱学森于1935年8月抵达美国，先入麻省理工学院获航空工程硕士学位，1936年转入加州理工学院攻读博士学位，师从世界著名空气动力学大师西奥多·冯·卡门，此后十年两人合作开创了高速空气动力学与火箭技术研究的多个新方向。这段师承关系被视为他日后成为世界级科学家的重要转折点。", "sources": [{"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1}]}]}, {"label": "1935-1955 留美科研", "events": [{"time": "1936.10", "category": "学术", "major": true, "title": "参与创建喷气推进实验室（JPL）", "content": "1936年10月，钱学森与冯·卡门、马利纳等加州理工学院师生共同创立喷气推进实验室（JPL）前身——古根海姆航空实验室的火箭研究小组，该机构后来发展为美国航天局（NASA）旗下最重要的深空探测机构。钱学森在组内承担火箭弹道理论与空气动力学核心计算工作，1940年代与冯·卡门合著的论文为超声速飞行奠定了理论基础。", "sources": [{"url": "https://www.jpl.nasa.gov/about/history", "name": "NASA喷气推进实验室", "level": 1}, {"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1}]}, {"time": "1950.9", "category": "政治", "major": false, "disputed": true, "title": "麦卡锡时期遭调查并被软禁五年", "content": "美方口径：1950年美国联邦调查局以钱学森涉嫌共产活动为由取消其安全许可，移民局援引1940年《外侨登记法》扣留其出境手续，美司法部门称此举出于国家安全考虑。中方口径：钱学森及中国政府认为这是政治迫害，目的在于阻挠他回国效力；他在美期间被限制离境、监视居住长达五年，直至1955年日内瓦中美大使级会谈中，中方以释放美军战俘为条件换得其获准离境。双方对事件性质的定性截然相反，但对\"钱学森1950年被限制离境、1955年获准回国\"的基本事实并无争议。", "sources": [{"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1}, {"url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1}, {"url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2}]}, {"time": "1955.10", "category": "社会", "major": true, "title": "历经波折，回国效力", "content": "1955 年 9 月 17 日，钱学森携妻子蒋英和一双儿女登上克利夫兰总统号轮船，从洛杉矶启程回国，10 月 8 日抵达祖国。此前他自 1950 年起被美方限制离境，历经五年软禁与交涉；在中方交涉并释放美方被扣人员等安排后，美方于 1955 年 8 月准许其离境。回国后他受命组建国防部第五研究院并出任院长，主持导弹与航天事业的开创工作。值得注意的是，回国当年他年仅 44 岁，此后的十四年是他产出最密集的阶段。[日期核验: 新华社 2025年10月8日报道、人民日报海外版 2021年9月27日]", "sources": [{"url": "https://www.news.cn/politics/20251008/11a4dab9a571496f926d81c27d81d1ac/c.html", "name": "新华社（钱学森回国70周年）", "level": 1}, {"url": "http://paper.people.com.cn/rmrbhwb/html/2021-09/27/content_25881283.htm", "name": "人民日报海外版", "level": 1}, {"url": "https://www.cas.cn/zt/rwzt/qxsssyzn/qxsjj/", "name": "中国科学院（钱学森专题）", "level": 1}]}]}, {"label": "1955-2009 归国贡献", "events": [{"time": "1956.2", "category": "学术", "major": true, "title": "提交《建立我国国防航空工业的意见书》", "content": "1956年2月，钱学森回国后受命筹建中国科学院力学研究所并任所长，1956年2月向中央提交《建立我国国防航空工业的意见书》，系统提出导弹与火箭事业的规划方案，这份文件被公认为中国导弹航天事业的顶层设计蓝图。同年10月国防部第五研究院成立，他出任首任院长，中国导弹研制自此正式起步。", "sources": [{"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书", "level": 1}, {"url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1}]}, {"time": "1966.10", "category": "军事", "major": true, "title": "两弹结合试验成功", "content": "1966年10月27日，中国在本国境内成功进行导弹核武器两弹结合飞行试验，核弹头随中近程导弹飞行约900公里后命中罗布泊靶区并成功起爆，标志着中国具备了实战威慑能力。钱学森作为技术总负责人全程坐镇指挥，这次试验的成功使他主持的导弹工程体系经受住了最严峻的实战检验。", "sources": [{"url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科", "level": 1}, {"url": "https://www.bbc.com/news/stories-54695598", "name": "BBC", "level": 2}]}, {"time": "2009.10", "category": "社会", "major": true, "title": "在北京逝世，享年 98 岁", "content": "2009 年 10 月 31 日，钱学森在北京逝世，享年 98 岁。他生前为中国科学院、中国工程院院士，1999 年获两弹一星功勋奖章。晚年他把主要精力放在系统科学、思维科学与人才培养上，提出开放的复杂巨系统及其方法论。他去世后，官方评价其为人民科学家，中国航天事业的奠基人之一。他归国时 44 岁、去世时 98 岁，后半生的 54 年全部在国内度过。[日期核验: 中国科学院钱学森专题页、人民日报讣告报道]", "sources": [{"url": "https://www.cas.cn/zt/rwzt/qxsssyzn/qxsjj/", "name": "中国科学院（钱学森专题）", "level": 1}, {"url": "https://www.cae.cn/cae/html/main/col36/2012-02/28/20120228101138496152936_1.html", "name": "中国工程院（钱学森同志生平）", "level": 1}]}]}], "stats": [{"key": "lastUpdated", "label": "最后更新", "value": "2026.12.2", "note": "演示数据，最后生成于 2026-12-02"}, {"key": "return_year", "label": "归国年份", "value": "1955年", "sources": [{"url": "https://www.britannica.com/biography/Qian-Xuesen", "name": "大英百科全书"}]}, {"key": "two_bombs_one_satellite", "label": "两弹一星功勋奖章", "value": "23位获奖元勋之一（1999年授勋）", "sources": [{"url": "https://en.wikipedia.org/wiki/Qian_Xuesen", "name": "维基百科"}]}]};</script>
-    <script>window.TIMELINE_CONFIG = {"update": {"mode": "manual"}, "timezone": "UTC+8", "order": "asc", "source_levels": [{"level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["cas.cn", "cae.cn", "news.cn", "people.com.cn", "jpl.nasa.gov", "wikipedia.org", "caltech.edu"]}, {"level": 2, "desc": "主流媒体/可信参考", "sites": ["bbc.com"]}], "categories": {"学术": "#2980b9", "教育": "#388e3c", "社会": "#7f8c8d", "政治": "#8e44ad", "军事": "#c0392b"}};</script>
+    <script>window.TIMELINE_CONFIG = {"update": {"mode": "manual"}, "timezone": "UTC+8", "order": "asc", "facet_rationale": "政治类仅 1 条（麦卡锡时期调查），为定义性节点", "source_levels": [{"level": 1, "desc": "官方机构/国际通讯社/领域权威", "sites": ["cas.cn", "cae.cn", "news.cn", "people.com.cn", "jpl.nasa.gov", "wikipedia.org", "caltech.edu"]}, {"level": 2, "desc": "主流媒体/可信参考", "sites": ["bbc.com"]}], "categories": {"学术": "#2980b9", "教育": "#388e3c", "社会": "#7f8c8d", "政治": "#8e44ad", "军事": "#c0392b"}};</script>
 
     <!-- 阅读进度条 -->
     <div class="reading-progress" id="readingProgress"></div>
@@ -3987,6 +4190,10 @@
             </div>
         </div>
         <div class="toolbar-spacer" id="toolbarSpacer"></div>
+
+        <div class="active-tags" id="activeTagBar" hidden></div>
+
+        <div class="facet-panel" id="facetPanel" hidden></div>
 
         <div class="toc">
             <div class="toc-header">
@@ -4271,60 +4478,168 @@ function scrollToSection(id) {
 
 // 筛选状态变量
 var currentFilter = 'all';
+var selectedTags = new Set();
+var facetValueToFacet = new Map();
+
+function toggleTag(tag) {
+    if (selectedTags.has(tag)) selectedTags.delete(tag);
+    else selectedTags.add(tag);
+    document.querySelectorAll('.facet-value[data-tag]').forEach(function(btn) {
+        var active = selectedTags.has(btn.getAttribute('data-tag'));
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    applyView();
+}
+
+function clearTagFilters() {
+    selectedTags.clear();
+    document.querySelectorAll('.facet-value[data-tag]').forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+    });
+    applyView();
+}
+
+function renderActiveTags() {
+    var bar = document.getElementById('activeTagBar');
+    if (!bar) return;
+    if (!selectedTags.size) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+    }
+    bar.hidden = false;
+    var chips = Array.from(selectedTags).map(function(tag) {
+        return '<button class="active-tag" type="button" data-tag="' + escapeHtml(tag) + '" aria-label="移除标签 ' + escapeHtml(tag) + '">' +
+            escapeHtml(tag) + ' <span aria-hidden="true">×</span></button>';
+    }).join('');
+    bar.innerHTML = '<span class="active-tags-label">已选标签</span>' + chips +
+        '<button class="active-tags-clear" type="button" onclick="clearTagFilters()">清除</button>';
+    bar.querySelectorAll('.active-tag').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            toggleTag(btn.getAttribute('data-tag'));
+        });
+    });
+}
+
+function cardMatchesTags(card) {
+    if (!selectedTags.size) return true;
+    var tags;
+    try {
+        tags = new Set(JSON.parse(card.getAttribute('data-tags') || '[]'));
+    } catch (e) {
+        tags = new Set();
+    }
+    var byFacet = {};
+    selectedTags.forEach(function(tag) {
+        var facet = facetValueToFacet.get(tag) || '标签';
+        if (!byFacet[facet]) byFacet[facet] = [];
+        byFacet[facet].push(tag);
+    });
+    return Object.keys(byFacet).every(function(facet) {
+        return byFacet[facet].some(function(tag) { return tags.has(tag); });
+    });
+}
 
 function filterByTag(tag, btn) {
     currentFilter = tag;
+    if (tag === 'all') {
+        selectedTags.clear();
+        document.querySelectorAll('.facet-value[data-tag]').forEach(function(b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
+    }
     document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    filterEvents();
+    applyView();
 }
 
-function filterEvents() {
+function clearHighlights(el) {
+    if (!el) return;
+    el.querySelectorAll('mark.search-highlight').forEach(function(mark) {
+        mark.parentNode.replaceChild(document.createTextNode(mark.textContent), mark);
+    });
+    el.normalize();
+}
+
+function highlightText(el, keyword) {
+    if (!el) return;
+    clearHighlights(el);
+    if (!keyword) return;
+    var lowerKeyword = keyword.toLowerCase();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) textNodes.push(node);
+    textNodes.forEach(function(textNode) {
+        var text = textNode.nodeValue;
+        var lowerText = text.toLowerCase();
+        var index = lowerText.indexOf(lowerKeyword);
+        if (index === -1) return;
+        var fragment = document.createDocumentFragment();
+        var last = 0;
+        while (index !== -1) {
+            if (index > last) fragment.appendChild(document.createTextNode(text.slice(last, index)));
+            var mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.slice(index, index + keyword.length);
+            fragment.appendChild(mark);
+            last = index + keyword.length;
+            index = lowerText.indexOf(lowerKeyword, last);
+        }
+        if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+        textNode.parentNode.replaceChild(fragment, textNode);
+    });
+}
+
+function applyView() {
+    var input = document.getElementById('searchInput');
+    var rawKeyword = input ? input.value.trim() : '';
+    var keyword = rawKeyword.toLowerCase();
+    eventCards = [];
+    currentHighlightIndex = -1;
+    document.querySelectorAll('.event-card').forEach(function(card) {
+        card.style.outline = 'none';
+    });
     var events = document.querySelectorAll('.event-card');
     var dateGroups = document.querySelectorAll('.date-group');
-    var hasVisibleEvent = false;
 
-    // data-filter 值即中文类别名，与卡片 category 文字直接相等比较
     events.forEach(function(event) {
-        var categoryMatch = currentFilter === 'all';
+        var titleEl = event.querySelector('.event-title-text');
+        var contentEl = event.querySelector('.event-content');
+        var titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+        var contentText = contentEl ? contentEl.textContent.toLowerCase() : '';
+        var searchMatch = !keyword || titleText.indexOf(keyword) !== -1 || contentText.indexOf(keyword) !== -1;
 
-        if (!categoryMatch) {
-            if (currentFilter === 'star') {
-                categoryMatch = event.classList.contains('star-event');
-            } else {
-                var tags = event.querySelectorAll('.category-tag');
-                tags.forEach(function(tag) {
-                    if (tag.textContent.trim() === currentFilter) {
-                        categoryMatch = true;
-                    }
-                });
-            }
+        var filterMatch = true;
+        if (currentFilter === 'star') {
+            filterMatch = event.getAttribute('data-star') === 'true';
+        } else if (currentFilter === 'disputed') {
+            filterMatch = event.getAttribute('data-disputed') === 'true';
+        } else if (currentFilter !== 'all') {
+            filterMatch = event.getAttribute('data-category') === currentFilter;
         }
+        if (filterMatch) filterMatch = cardMatchesTags(event);
 
-        var shouldShow = categoryMatch;
-        if (shouldShow) {
-            event.classList.remove('hidden');
-            hasVisibleEvent = true;
-        } else {
-            event.classList.add('hidden');
-        }
+        var visible = searchMatch && filterMatch;
+        event.classList.toggle('hidden', !visible);
+        event.classList.toggle('search-match', !!(searchMatch && keyword));
+        highlightText(titleEl, searchMatch ? keyword : '');
+        highlightText(contentEl, searchMatch ? keyword : '');
     });
 
-    // 更新日期组的显示状态
     dateGroups.forEach(function(group) {
         var visibleEvents = group.querySelectorAll('.event-card:not(.hidden)');
-        if (visibleEvents.length === 0) {
-            group.classList.add('hidden');
-        } else {
-            group.classList.remove('hidden');
-        }
+        group.classList.toggle('hidden', visibleEvents.length === 0);
     });
 
-    // 显示筛选结果提示
-    updateFilterResult();
+    renderActiveTags();
+    updateFilterResult(rawKeyword);
 }
 
-function updateFilterResult() {
+function updateFilterResult(keyword) {
     var visibleEvents = document.querySelectorAll('.event-card:not(.hidden)').length;
     var resultDiv = document.getElementById('filterResult');
 
@@ -4336,16 +4651,21 @@ function updateFilterResult() {
         timeline.parentNode.insertBefore(resultDiv, timeline);
     }
 
-    var filterNames = { 'all': '全部', 'star': '星标事件' };
+    var filterNames = { 'all': '全部', 'star': '星标事件', 'disputed': '争议事件' };
+    var activeFilter = currentFilter !== 'all' ? (filterNames[currentFilter] || currentFilter) : '';
+    var hasTags = selectedTags.size > 0;
 
-    var activeFilter = currentFilter !== 'all' ? (filterNames[currentFilter] || currentFilter) : null;
-
-    if (activeFilter) {
-        resultDiv.innerHTML = '当前显示：<strong>' + activeFilter + '</strong> 共 ' + visibleEvents + ' 条事件';
-        resultDiv.classList.add('show');
-    } else {
+    if (!keyword && !activeFilter && !hasTags) {
         resultDiv.classList.remove('show');
+        return;
     }
+
+    var parts = [];
+    if (keyword) parts.push('搜索 "' + escapeHtml(keyword) + '"');
+    if (activeFilter) parts.push(escapeHtml(activeFilter));
+    if (hasTags) parts.push('标签 ' + selectedTags.size + ' 个');
+    resultDiv.innerHTML = '当前显示：<strong>' + parts.join(' + ') + '</strong> 共 ' + visibleEvents + ' 条事件';
+    resultDiv.classList.add('show');
 }
 
 function setSort(order, btn) {
@@ -4662,6 +4982,11 @@ function setSort(order, btn) {
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
+                var facetPanel = document.getElementById('facetPanel');
+                if (facetPanel && !facetPanel.hidden) {
+                    toggleFacetPanel(false);
+                    return;
+                }
                 var modals = document.querySelectorAll('.modal-overlay');
                 modals.forEach(function(m) { m.style.display = 'none'; });
                 return;
@@ -4692,90 +5017,11 @@ function setSort(order, btn) {
         });
 
         document.getElementById('searchInput').addEventListener('input', function() {
-            var keyword = this.value.trim().toLowerCase();
             currentHighlightIndex = -1;
             eventCards = [];
-
-            // 搜索高亮功能
-            var allEvents = document.querySelectorAll('.event-card');
-            var hasMatch = false;
-
-            allEvents.forEach(function(event) {
-                // 移除之前的高亮（只操作标题文本与正文，不触碰 category-tag/star-badge/disputed-badge 等子元素）
-                var titleTextEl = event.querySelector('.event-title-text');
-                var contentEl = event.querySelector('.event-content');
-
-                if (titleTextEl) titleTextEl.innerHTML = titleTextEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
-                if (contentEl) contentEl.innerHTML = contentEl.innerHTML.replace(/<mark class="search-highlight">|<\/mark>/g, '');
-
-                if (keyword === '') {
-                    event.style.display = '';
-                    event.classList.remove('search-match');
-                    return;
-                }
-
-                var titleText = titleTextEl ? titleTextEl.textContent.toLowerCase() : '';
-                var contentText = contentEl ? contentEl.textContent.toLowerCase() : '';
-
-                if (titleText.includes(keyword) || contentText.includes(keyword)) {
-                    event.style.display = '';
-                    event.classList.add('search-match');
-                    hasMatch = true;
-
-                    // 高亮匹配文本（标题高亮只作用于 .event-title-text，避免破坏角标与类别标签）
-                    if (titleTextEl) {
-                        var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-                        titleTextEl.innerHTML = titleTextEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
-                    }
-                    if (contentEl) {
-                        var regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-                        contentEl.innerHTML = contentEl.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
-                    }
-                } else {
-                    event.style.display = 'none';
-                    event.classList.remove('search-match');
-                }
-            });
-
-            // 更新日期组显示
-            document.querySelectorAll('.date-group').forEach(function(group) {
-                var visibleEvents = group.querySelectorAll('.event-card:not([style*="display: none"])');
-                if (visibleEvents.length === 0 && keyword !== '') {
-                    group.style.display = 'none';
-                } else {
-                    group.style.display = '';
-                }
-            });
-
-            // 显示搜索结果提示
-            updateSearchResult(keyword, hasMatch);
+            applyView();
         });
 
-        function updateSearchResult(keyword, hasMatch) {
-            var resultDiv = document.getElementById('searchResult');
-            if (!resultDiv) {
-                resultDiv = document.createElement('div');
-                resultDiv.id = 'searchResult';
-                resultDiv.className = 'search-result-count';
-                var searchBox = document.querySelector('.search-box');
-                searchBox.parentNode.insertBefore(resultDiv, searchBox.nextSibling);
-            }
-
-            if (keyword === '') {
-                resultDiv.style.display = 'none';
-                return;
-            }
-
-            var matchCount = document.querySelectorAll('.event-card.search-match').length;
-            if (hasMatch) {
-                resultDiv.innerHTML = '搜索 "<strong>' + keyword + '</strong>" 找到 ' + matchCount + ' 条结果';
-                resultDiv.className = 'search-result-count success';
-            } else {
-                resultDiv.innerHTML = '搜索 "<strong>' + keyword + '</strong>" 未找到结果';
-                resultDiv.className = 'search-result-count empty';
-            }
-            resultDiv.style.display = 'block';
-        }
     </script>
 
     <script>
@@ -4856,8 +5102,17 @@ function setSort(order, btn) {
             : '';
         const tagColorStyle = catColor ? `style="background:${catColor}"` : '';
 
+        const tags = Array.isArray(event.tags)
+            ? event.tags.filter(t => typeof t === 'string' && t.trim())
+            : [];
+        const tagHtml = tags.slice(0, 3)
+            .map(t => `<span class="event-tag">${escapeHtml(t)}</span>`).join('');
+        const moreTag = tags.length > 3
+            ? `<span class="event-tag-more" title="${escapeHtml(tags.join('、'))}">+${tags.length - 3}</span>`
+            : '';
+
         return `
-            <div class="event-card${event.star ? ' star-event' : ''} ${sourceQualityClass}" ${colorStyle} ${anchorId ? `id="${escapeHtml(anchorId)}"` : ''}>
+            <div class="event-card${event.star ? ' star-event' : ''} ${sourceQualityClass}" data-category="${escapeHtml(event.category)}" data-tags="${escapeHtml(JSON.stringify(tags))}" data-star="${event.star ? 'true' : 'false'}" data-disputed="${event.disputed ? 'true' : 'false'}" ${colorStyle} ${anchorId ? `id="${escapeHtml(anchorId)}"` : ''}>
                 <div class="event-time">${escapeHtml(event.time)}</div>
                 <div class="event-header">
                     <div class="event-title">
@@ -4869,6 +5124,7 @@ function setSort(order, btn) {
                     ${anchorId ? `<button class="event-share" onclick="shareEvent(this.dataset.aid)" data-aid="${escapeHtml(anchorId)}" title="分享此事件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>` : ''}
                 </div>
                 <div class="event-content">${escapeHtml(event.content)}</div>
+                ${tags.length ? `<div class="event-tags">${tagHtml}${moreTag}</div>` : ''}
                 ${sources.length > 0 ? `<div class="event-sources">${sourceLinks}</div>` : '<div class="event-sources no-source-warning">⚠️ 暂无来源</div>'}
             </div>
         `;
@@ -5041,6 +5297,92 @@ function setSort(order, btn) {
             '</a>';
     }
 
+    function toggleFacetPanel(force) {
+        var panel = document.getElementById('facetPanel');
+        if (!panel) return;
+        var open = typeof force === 'boolean' ? force : panel.hidden;
+        panel.hidden = !open;
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', '更多筛选');
+        document.body.classList.toggle('facet-open', open);
+        if (open && window.innerWidth > 768) {
+            var toolbar = document.getElementById('mainToolbar');
+            var top = toolbar
+                ? Math.max(8, Math.min(toolbar.getBoundingClientRect().bottom + 8, window.innerHeight - 140))
+                : 8;
+            panel.style.top = top + 'px';
+            panel.style.maxHeight = Math.max(120, window.innerHeight - top - 12) + 'px';
+        } else {
+            panel.style.top = '';
+            panel.style.maxHeight = '';
+        }
+        var btn = document.getElementById('facetToggle');
+        if (btn) {
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-controls', 'facetPanel');
+        }
+        if (open) {
+            var close = panel.querySelector('.facet-panel-close');
+            if (close) close.focus();
+        }
+    }
+
+    function renderFacetPanel(data, config) {
+        var panel = document.getElementById('facetPanel');
+        if (!panel) return;
+        var events = (data.groups || []).reduce(function(acc, g) {
+            return acc.concat(g.events || []);
+        }, []);
+        var counts = Object.create(null);
+        var allTags = [];
+        events.forEach(function(ev) {
+            (Array.isArray(ev.tags) ? ev.tags : []).forEach(function(tag) {
+                if (typeof tag !== 'string' || !tag) return;
+                if (!Object.prototype.hasOwnProperty.call(counts, tag)) {
+                    counts[tag] = 0;
+                    allTags.push(tag);
+                }
+                counts[tag] += 1;
+            });
+        });
+        var facetDefs = (config && Array.isArray(config.facets) && config.facets.length)
+            ? config.facets
+            : (allTags.length ? [{ name: '标签', values: allTags }] : []);
+        facetValueToFacet = new Map();
+        facetDefs.forEach(function(facet) {
+            (facet.values || []).forEach(function(value) {
+                facetValueToFacet.set(value, facet.name);
+            });
+        });
+        if (!facetDefs.length) return;
+
+        var groupsHtml = facetDefs.map(function(facet) {
+            var values = (facet.values || []).filter(function(v) { return counts[v]; });
+            if (!values.length) return '';
+            var shown = values.slice(0, 6);
+            var extra = values.slice(6);
+            var btn = function(v) {
+                return '<button class="facet-value" data-tag="' + escapeHtml(v) + '" data-facet="' + escapeHtml(facet.name) + '" aria-pressed="false" onclick="toggleTag(this.dataset.tag)">' +
+                    escapeHtml(v) + '<span class="facet-value-count">' + counts[v] + '</span></button>';
+            };
+            var extraHtml = extra.map(function(v) {
+                return btn(v).replace('class="facet-value"', 'class="facet-value facet-value-extra" hidden');
+            }).join('');
+            var moreBtn = extra.length
+                ? '<button class="facet-value facet-more" type="button" onclick="this.parentElement.querySelectorAll(\'.facet-value-extra\').forEach(function(b){b.hidden=false;});this.remove()">更多</button>'
+                : '';
+            return '<div class="facet-group"><div class="facet-group-title">' + escapeHtml(facet.name) + '</div>' +
+                '<div class="facet-values">' + shown.map(btn).join('') + extraHtml + moreBtn + '</div></div>';
+        }).join('');
+
+        panel.innerHTML =
+            '<div class="facet-panel-head"><strong>更多筛选</strong>' +
+            '<button class="facet-panel-close" type="button" onclick="toggleFacetPanel(false)" aria-label="关闭">×</button></div>' +
+            groupsHtml +
+            '<div class="facet-panel-foot"><button class="facet-clear" id="clearTagFilters" type="button" onclick="clearTagFilters()">清除筛选</button></div>';
+    }
+
     /**
      * 筛选按钮动态生成（config.categories → 按钮，含色点；"全部"保留）
      */
@@ -5048,8 +5390,19 @@ function setSort(order, btn) {
         const bar = document.querySelector('.filter-bar');
         if (!bar) return;
         const cats = Object.keys((config && config.categories) || {});
+        const groups = (window.TIMELINE_DATA && window.TIMELINE_DATA.groups) || [];
+        const hasDisputed = groups.some(g => (g.events || []).some(e => e.disputed));
+        const disputedBtn = hasDisputed
+            ? '<button class="filter-btn" data-filter="disputed">🔍 争议</button>'
+            : '';
+        const hasFacetData = groups.some(g => (g.events || []).some(e => Array.isArray(e.tags) && e.tags.length));
+        const facetBtn = hasFacetData
+            ? '<button class="filter-btn" id="facetToggle" aria-expanded="false" aria-controls="facetPanel" onclick="toggleFacetPanel()">更多筛选</button>'
+            : '';
         bar.innerHTML = '<button class="filter-btn active" data-filter="all">全部</button>' +
             '<button class="filter-btn" data-filter="star"><span class="star-text">★</span> 星标</button>' +
+            disputedBtn +
+            facetBtn +
             cats.map(cat =>
                 `<button class="filter-btn" data-filter="${escapeHtml(cat)}"><span class="filter-dot" style="background:${escapeHtml(config.categories[cat])}"></span>${escapeHtml(cat)}</button>`
             ).join('');
@@ -5154,6 +5507,14 @@ function setSort(order, btn) {
         renderOverview();
         renderRepresentative();
         renderFilters(config);
+        renderFacetPanel(data, config);
+        document.addEventListener('click', function(e) {
+            var panel = document.getElementById('facetPanel');
+            var toggle = document.getElementById('facetToggle');
+            if (!panel || panel.hidden) return;
+            if (panel.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+            toggleFacetPanel(false);
+        });
         updateHeader(data);
         console.log('[时间线] 初始化完成');
     }

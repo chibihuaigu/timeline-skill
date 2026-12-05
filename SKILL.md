@@ -40,7 +40,7 @@ description: |
 | R3 | **中文引号禁用** | `content` 内一律用英文引号 `" "`，不用中文引号 `" "` 或直角引号 `「 」` |
 | R4 | **来源等级必标** | 每条 `sources` 项必带 `level`：`1`=一级权威（官方机构/国际通讯社/领域权威）、`2`=二级参考（主流媒体/可信参考）、`0`=内置知识（无 URL）；等级口径与 config.json 的 `source_levels` 一致 |
 | R5 | **每写完一个 group 立即落盘 timeline.json** | 断点续跑机制：中断后从已写到的最后日期续跑，无需额外进度文件 |
-| R6 | **类别必须都在 config.categories** | 每条事件的 `category` 必须是 config.json `categories` 的 key；新增类别先加进 config 再用；**分类维度必须与 groups 正交**（见步骤 5「分类维度选择」） |
+| R6 | **类别必须都在 config.categories** | 每条事件的 `category` 必须是 config.json `categories` 的 key；新增类别先加进 config 再用；**分类维度必须与 groups 正交**（见步骤 5「分类维度选择」）；**`争议` 不作为主题分类，用 `disputed` 表达** |
 
 **R1 例外（仅两种，均须显式标注）：**
 
@@ -323,7 +323,7 @@ python3 scripts/push_github.py --repo owner/repo --dir ~/Documents/中国航天�
    | concept | 发展阶段 | **分支**：理论分支 / 技术路线 / 领域方向（如"狭义相对论 / 广义相对论"，多线主题筛选栏即分支导航） |
 
 3. **概念模式何时不用分支**：主题本身单线（只有 1 个分支）时，分支分类退化为一个按钮，无意义 → 改用研究性质（理论 / 实验 / 应用）。
-4. **`争议` 不作为分类**：模板对 `disputed: true` 事件已有独立样式（灰边框 + 「有争议」徽章），再设一个"争议"分类是把同一语义表达两遍，还会把"分支"维度污染成混合维度。**用 `disputed` 字段表达争议，不用 category。**
+4. **`争议` 不作为主题分类，但可以作为状态/快速筛选**：`disputed: true` 是"事实有争议"的唯一事实源（模板已有「有争议」徽章）；"争议"不是领域/分支，不要写进 `categories`。读者想筛争议时，用模板的「争议」快速筛选（由 `disputed` 派生）。若主题本身是"争议话题"，那是另一个维度（话题性质），当前 schema 不单独建字段；做 C 模型时再放 `topic_nature`，不要和 `disputed` 混用。做完整 facet 模型时，`status` facet 由 `disputed` 派生，不重复维护。
 5. **分类数量 2-6 个**：超过 6 个筛选栏会拥挤，且通常说明分类维度选得太细——考虑并入更大的分支。
 
 **timeline.json 要点：**
@@ -558,7 +558,7 @@ python3 scripts/preview_upload.py ~/Documents/中国航天大事记/index.html
 7. 类别都在 config 里
 8. 分组顺序正确（按 config.order；未显式设置时由 `update.mode` 推导：`daily` → desc 最新在前，`manual` → asc 从前往后；判据是"条目独立 vs 成叙事"，不按模式一刀切）
 9. 统计卡片值有出处（stats.sources 必填，verify.py 校验；note 为多口径说明可选，**禁止写普通补充说明**）
-10. 敏感数字多口径标注；争议事件两边都记录并标 `disputed: true`（verify.py 校验 disputed 事件 sources ≥2）；**非关键细节分歧按「分歧分级」正文回避 + 问题清单记录，不标 disputed**（避免徽章泛滥）
+10. 敏感数字多口径标注；争议事件两边都记录并标 `disputed: true`（verify.py 校验 disputed 事件 sources ≥2）；**`争议` 不写入 category，用 `disputed` + 页面「争议」快速筛选**；**非关键细节分歧按「分歧分级」正文回避 + 问题清单记录，不标 disputed**（避免徽章泛滥）
 11. 配图审核（配了图才检查）：决策门与来源审核清单全部通过——图 URL 来自权威来源、代表性成立、无立场问题；**实测优先**，无法实测的权威来源须列入报告「未实测链接」；**未配图的主题在质量报告中说明原因**（如"冲突类默认不配"、"无公认代表性图"）
 12. 主题概览（`topic.overview`，建议写）：3-6 条阶段/主线条目（label + text 一句话），与分组对应，让陌生读者先见全貌；verify.py 校验格式（数组/非空/label+text）
 13. 代表作审核（配了才检查）：决策门 7 问全部通过；链接实测有效（HTTP 200 + 登录墙检测）；`login`/`remote` 标注与实测一致；**未配的主题在质量报告说明原因**

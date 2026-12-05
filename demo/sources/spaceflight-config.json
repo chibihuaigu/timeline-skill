@@ -4,6 +4,7 @@
   },
   "timezone": "UTC+8",
   "order": "asc",
+  "facet_rationale": "8 类为航天子领域；创业/运载/深空/导航各 1 条，均为开创性节点，保留以保留信息",
   "source_levels": [
     {
       "level": 1,
